@@ -1,0 +1,30 @@
+---
+title: "Welcome to My AI Site"
+format:
+  html:
+    toc: false
+    code-fold: true
+---
+
+# Welcome
+
+I'm an aspiring State of the art Machine Learning Engineer, who aims to be one of the best in the world. This site houses my deep dives into the very frontier of AI.
+
+I write end-to-end technical breakdowns of frontier deep learning models, including:
+
+- **Diffusion Models** (e.g. MidJourney, Veo 3)
+- **JEPA & Predictive Representation Learning**
+- **AlphaFold & Protein Folding**
+- **Transformers**
+- My own model development and more.
+
+---
+
+### 🏆 Featured Work
+
+- **Ranked Above the Official DeepSeek-V2 Paper** 
+  My in-depth article on Mixture-of-Experts Transformers ranked #1 on Google — above the official release.
+
+---
+I write technical deep dives on state-of-the-art AI architectures — focusing on clarity, intuition, and precision.
+Explore my articles below ⬇️

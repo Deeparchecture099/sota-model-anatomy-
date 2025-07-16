@@ -1,0 +1,24 @@
+project:
+  type: website
+
+website:
+  title: "my-ai-site"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: DeepSeek.qmd
+        text: DeepSeek
+      - href about.qmd
+        text:about
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+  
+
+
