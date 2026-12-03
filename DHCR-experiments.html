@@ -298,6 +298,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#new-unit" id="toc-new-unit" class="nav-link" data-scroll-target="#new-unit">new unit</a></li>
   <li><a href="#transformer-integration-validation-transformer-integration-validation" id="toc-transformer-integration-validation-transformer-integration-validation" class="nav-link" data-scroll-target="#transformer-integration-validation-transformer-integration-validation">Transformer Integration Validation {Transformer-Integration-Validation}</a></li>
   <li><a href="#transformer-block-integration-depth-stress-evaluation-transformer-block-integration--depth-stress-evaluation" id="toc-transformer-block-integration-depth-stress-evaluation-transformer-block-integration--depth-stress-evaluation" class="nav-link" data-scroll-target="#transformer-block-integration-depth-stress-evaluation-transformer-block-integration--depth-stress-evaluation">Transformer Block Integration &amp; Depth-Stress Evaluation (#Transformer-Block-Integration-&amp;-Depth-Stress-Evaluation)</a></li>
+  <li><a href="#fiecgaca-empirical-research-log" id="toc-fiecgaca-empirical-research-log" class="nav-link" data-scroll-target="#fiecgaca-empirical-research-log">FIE–CGA–CA Empirical Research Log</a>
+  <ul class="collapse">
+  <li><a href="#run-1-initial-baseline-vs.-fiecgaca-v1-multi-hop-exact-depth-scm" id="toc-run-1-initial-baseline-vs.-fiecgaca-v1-multi-hop-exact-depth-scm" class="nav-link" data-scroll-target="#run-1-initial-baseline-vs.-fiecgaca-v1-multi-hop-exact-depth-scm">Run #1: Initial Baseline vs.&nbsp;FIE–CGA–CA v1 (Multi-Hop Exact-Depth SCM)</a></li>
+  <li><a href="#run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4" id="toc-run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4" class="nav-link" data-scroll-target="#run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4">Run #2: Sinusoidal Positions + Root Readout + Recurrent CA (<code>ca_steps=4</code>)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -589,8 +594,41 @@ ul.task-list li input[type="checkbox"] {
 <p>No symbolic loss pressure</p>
 <p>Mean pooling head</p>
 <p>Single task family</p>
+</section>
+<section id="fiecgaca-empirical-research-log" class="level1">
+<h1>FIE–CGA–CA Empirical Research Log</h1>
+<section id="run-1-initial-baseline-vs.-fiecgaca-v1-multi-hop-exact-depth-scm" class="level2">
+<h2 class="anchored" data-anchor-id="run-1-initial-baseline-vs.-fiecgaca-v1-multi-hop-exact-depth-scm">Run #1: Initial Baseline vs.&nbsp;FIE–CGA–CA v1 (Multi-Hop Exact-Depth SCM)</h2>
+<ul>
+<li><strong>Setup:</strong> <code>d_model=256, n_heads=4, n_layers=3, epochs=12, lr=3e-4</code>, <code>train_depth={2,3}</code>, <code>ood_depth={4,5,6}</code></li>
+<li><strong>Params:</strong> Vanilla <code>2,932,995</code> vs.&nbsp;FIE–CGA–CA <code>2,924,166</code> (<code>Delta: 0.30%</code>)</li>
+<li><strong>Vanilla Transformer (Ep 12):</strong> ID Acc <code>69.60%</code> | OOD Depth <code>50.20%</code> (<code>4: 44.42, 5: 55.00, 6: 51.60</code>) | OOD Int <code>48.20%</code> | Inv <code>63.93%</code> | CIEL <code>55.67%</code></li>
+<li><strong>FIE–CGA–CA v1 (Ep 12):</strong> ID Acc <code>68.10%</code> (peak <code>69.5%</code>) | OOD Depth <code>47.93%</code> (<code>4: 40.77, 5: 53.96, 6: 49.60</code>) | OOD Int <code>47.93%</code> | Inv <code>57.40%</code> | CIEL <strong><code>76.17%</code></strong> (peak <strong><code>85.10%</code></strong>)</li>
+<li><strong>Key Takeaways:</strong>
+<ol type="1">
+<li><code>+20.5%</code> to <code>+29.4%</code> separation on <code>CIEL</code> structural impossibility detection over the <code>FIE</code> manifold.</li>
+<li>Both models underfitted ID (<code>~69%</code>) in 12 epochs, and learned <code>nn.Embedding(384, d_model)</code> left positions <code>&gt;55</code> (all OOD depths 4–6) untrained.</li>
+<li>Single-step <code>CA</code> (<code>n_ca_steps=1</code>) lacked recurrent attractor refinement across multi-hop depths. ’@ | Set-Content -Path “fie_cga_ca_log.md”</li>
+</ol></li>
+</ul>
+</section>
+<section id="run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4" class="level2">
+<h2 class="anchored" data-anchor-id="run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4">Run #2: Sinusoidal Positions + Root Readout + Recurrent CA (<code>ca_steps=4</code>)</h2>
+<ul>
+<li><strong>Setup:</strong> <code>d_model=256, n_heads=4, n_layers=3, epochs=25, lr=5e-4 -&gt; 1e-5</code>, <code>ca_steps=4</code>, <code>train_depth={2,3}</code>, <code>ood_depth={4,5,6}</code></li>
+<li><strong>Params:</strong> Vanilla <code>2,998,979</code> vs.&nbsp;FIE–CGA–CA <code>2,949,894</code> (<code>Delta: 1.64%</code>)</li>
+<li><strong>Vanilla Transformer (Ep 25):</strong> ID Acc <code>69.70%</code> | OOD Depth <code>47.73%</code> (<code>4: 43.65, 5: 48.75, 6: 51.00</code>) | OOD Int <code>49.47%</code> | Inv <code>68.27%</code> | CIEL <code>62.87%</code></li>
+<li><strong>FIE–CGA–CA v2 (Ep 25):</strong> ID Acc <code>69.10%</code> | OOD Depth <code>49.87%</code> (<code>4: 54.62, 5: 46.46, 6: 48.20</code>) | OOD Int <code>48.73%</code> | Inv <code>54.53%</code> | CIEL <strong><code>98.93%</code></strong></li>
+<li><strong>Key Takeaways:</strong>
+<ol type="1">
+<li><code>CIEL</code> impossibility elimination jumped to <strong><code>98.93%</code></strong> (<code>+36.06%</code> over Vanilla <code>62.87%</code>), and Depth-4 OOD rose <code>+11.0%</code> (<code>54.62%</code> vs.&nbsp;<code>43.65%</code>).</li>
+<li>Both models froze at <code>~69.5%</code> ID accuracy from Epoch 10–25 because <code>_apply_nuisance_rewrite</code> applied recursive De Morgan expansion (<code>NOT(NOT(...))</code> / <code>NOT(OR(NOT(...)))</code>), secretly tripling tree depth inside <code>x_inv</code> during training.</li>
+<li><strong>Fix for Run #3:</strong> Replace recursive De Morgan expansion with depth-preserving variable renaming + branch commutation (<code>_rename_and_commute_tree</code>). ’@ | Add-Content -Path “fie_cga_ca_log.md”</li>
+</ol></li>
+</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
