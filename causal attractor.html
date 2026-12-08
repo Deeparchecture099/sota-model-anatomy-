@@ -74,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -291,7 +320,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#causal-attractor-casual-attractor" id="toc-causal-attractor-casual-attractor" class="nav-link active" data-scroll-target="#causal-attractor-casual-attractor">Causal attractor {## casual-attractor}</a></li>
+  <li><a href="#the-fiecgaca-causal-architecture" id="toc-the-fiecgaca-causal-architecture" class="nav-link active" data-scroll-target="#the-fiecgaca-causal-architecture">The <code>FIE–CGA–CA</code> Causal Architecture</a>
+  <ul class="collapse">
+  <li><a href="#fluid-invariant-embedding-fie" id="toc-fluid-invariant-embedding-fie" class="nav-link" data-scroll-target="#fluid-invariant-embedding-fie">1. Fluid Invariant Embedding (<code>FIE</code>)</a></li>
+  <li><a href="#causal-geodesic-alignment-cga" id="toc-causal-geodesic-alignment-cga" class="nav-link" data-scroll-target="#causal-geodesic-alignment-cga">2. Causal Geodesic Alignment (<code>CGA</code>)</a></li>
+  <li><a href="#causal-attractor-ca" id="toc-causal-attractor-ca" class="nav-link" data-scroll-target="#causal-attractor-ca">3. Causal Attractor (<code>CA</code>)</a></li>
+  <li><a href="#joint-causal-learning-objectives-ceal-ciel" id="toc-joint-causal-learning-objectives-ceal-ciel" class="nav-link" data-scroll-target="#joint-causal-learning-objectives-ceal-ciel">4. Joint Causal Learning Objectives (<code>CEAL</code> &amp; <code>CIEL</code>)</a></li>
+  <li><a href="#experimental-ablation-program" id="toc-experimental-ablation-program" class="nav-link" data-scroll-target="#experimental-ablation-program">5. Experimental &amp; Ablation Program</a></li>
+  </ul></li>
   <li><a href="#losses-losses" id="toc-losses-losses" class="nav-link" data-scroll-target="#losses-losses">Losses {## Losses}</a></li>
   <li><a href="#paramaters-paramaters" id="toc-paramaters-paramaters" class="nav-link" data-scroll-target="#paramaters-paramaters">paramaters {## paramaters}</a></li>
   <li><a href="#fluid-invariant-embedding-fluid-invariant-embedding" id="toc-fluid-invariant-embedding-fluid-invariant-embedding" class="nav-link" data-scroll-target="#fluid-invariant-embedding-fluid-invariant-embedding">Fluid Invariant Embedding {## Fluid Invariant Embedding}</a></li>
@@ -315,52 +351,138 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Causality</figcaption>
 </figure>
 </div>
-<section id="causal-attractor-casual-attractor" class="level2">
-<h2 class="anchored" data-anchor-id="causal-attractor-casual-attractor">Causal attractor {## casual-attractor}</h2>
-<p>Causal Attractor</p>
-<p>It extracts, isolates, creates, and weights causal trajectories — causes, effects, mechanism strengths, and priors — in order to discover latent causal invariants present in concepts across domains.</p>
-<p>These invariants are used to form micro-to-macro causal trajectories that develop as the representation scales through the network. Each transformer block contains one Causal Attractor.</p>
-<p>Lower blocks specialize in more local and concrete invariants of the subject matter. Higher blocks, operating on already-refined representations, discover and enforce higher-abstraction invariants. Constraint pressure (especially CIEL) intensifies this specialization with depth.</p>
-<p>there multiple invariants for all things there’s s set of rules that underlie the concept, can be many friending on said concept.</p>
-<p>Why this version is solid</p>
-<p>• One mechanism, not a committee of modules</p>
-<p>• Clear job: extract and weight causal structure → form trajectories → build from micro to macro</p>
-<p>• Depth specialization emerges naturally</p>
-<p>• Ties directly to the invariant subspace and the progressive refinement idea you described earlier</p>
-<p>CA operations (conceptually):</p>
-<p>Identify candidate: entities,relations,directional dependencies,control flow invariants</p>
-<p>Weight them by causal salience, not frequency or similarity Produce a proto-causal embedding that encodes: premises epistemic priors structural assumptions</p>
-<p>causal attractor creates implicit epistemic priors and premises.</p>
-<p>Not by fiat — by geometric extraction from the manifold.</p>
-<p>it learns from the invarient space</p>
-<p>causal attractor + CIEL (This Is the Core Leap)</p>
-<p>is where reasoning becomes physics-like.</p>
-<p>You are no longer “selecting better answers.”</p>
-<p>You are eliminating impossible ones.</p>
-<p>Causal Impossibility Elimination Loss (CIEL)</p>
-<p>CIEL is not a preference loss.</p>
-<p>It is a constraint pressure that removes states that violate:</p>
-<p>logic causality invariants domain axioms</p>
-<p>Importantly:</p>
-<p>CIEL is depth-dependent.</p>
-<p>You are absolutely right that each MHDHCR block specializes by reasoning scale.</p>
-<p>Depth-specialized behavior (clean formalization)</p>
-<p>Lower blocks — Local validity</p>
-<p>CIEL penalizes:</p>
-<p>type violations schema mismatches syntactic impossibilities malformed structures</p>
-<p>“This state cannot exist.”</p>
-<p>Middle blocks — Derivational validity</p>
-<p>CIEL penalizes:</p>
-<p>broken inference chains non sequiturs circular logic invalid transformations</p>
-<p>“This does not follow.”</p>
-<p>Upper blocks — World-level validity</p>
-<p>CIEL penalizes:</p>
-<p>violations of global constraints broken physical laws domain axioms spec-level inconsistencies</p>
-<p>“This world is incoherent.”</p>
-<p>This is why your statement is precise and correct:</p>
-<p>Each MHDHCR module in each block specializes in a reasoning substrate.</p>
-<p>Not by hand-labeling — but by gradient pressure aligned with depth.</p>
-<p>So having 4 modules for diffent functions may not be best, no other architecture models does that? They combine functionality, instead of one part discovering causality and one enforcing it and one checking it after , just combine them</p>
+<section id="the-fiecgaca-causal-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="the-fiecgaca-causal-architecture">The <code>FIE–CGA–CA</code> Causal Architecture</h2>
+<p>Standard Transformers organize representations around statistical token co-occurrence rather than structural causality. The <strong><code>FIE–CGA–CA</code></strong> framework proposes an end-to-end architectural and training redesign—integrating invariant causal representations, mechanism-aligned latent geometry, and state-conditioned causal computation directly into the Transformer’s forward pass.</p>
+<hr>
+<section id="fluid-invariant-embedding-fie" class="level3">
+<h3 class="anchored" data-anchor-id="fluid-invariant-embedding-fie">1. Fluid Invariant Embedding (<code>FIE</code>)</h3>
+<p><strong>Fluid Invariant Embedding (<code>FIE</code>)</strong> is a proposed representation geometry designed to preserve causally relevant entities, states, mechanisms, and constraints across irrelevant variations in surface observation. Rather than acting as a generic compression bottleneck, <code>FIE</code> encodes explicit causal dynamics while stripping away nuisance correlations.</p>
+<section id="core-design-properties" class="level4">
+<h4 class="anchored" data-anchor-id="core-design-properties">Core Design Properties</h4>
+<ul>
+<li><strong>Invariance to Nuisance Transformations:</strong> Surface changes (variable renaming, stylistic rephrasing, formatting shifts, or irrelevant background noise) leave the underlying causal embedding invariant.</li>
+<li><strong>Sensitivity to Mechanism-Altering Interventions:</strong> Any perturbation that alters an underlying causal rule, structural equation, or downstream outcome produces a sharp, measurable shift in latent coordinates.</li>
+<li><strong>Compositional Preservation:</strong> Multi-variable causal structures remain cleanly decomposable so sub-mechanisms can be recombined without destructive interference.</li>
+<li><strong>Cross-Domain Mechanism Reusability:</strong> Abstract causal motifs (e.g., feedback loops, bottlenecks, threshold triggers) transfer seamlessly across distinct surface domains.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="causal-geodesic-alignment-cga" class="level3">
+<h3 class="anchored" data-anchor-id="causal-geodesic-alignment-cga">2. Causal Geodesic Alignment (<code>CGA</code>)</h3>
+<p><strong>Causal Geodesic Alignment (<code>CGA</code>)</strong> organizes the latent manifold according to <strong>functional causal similarity</strong> rather than surface lexical or visual proximity. Systems governed by shared underlying mechanisms and downstream consequences cluster together even when their surface appearances differ completely—without requiring strict graph isomorphism.</p>
+<section id="projected-causal-distance-formulation" class="level4">
+<h4 class="anchored" data-anchor-id="projected-causal-distance-formulation">Projected Causal Distance Formulation</h4>
+<p>The initial proposed distance metric between two latent representations <span class="math inline">\(z_i\)</span> and <span class="math inline">\(z_j\)</span> is defined as:</p>
+<p><span class="math display">\[D_{\text{Causal}}(z_i, z_j) = \left\| \mathcal{M}(z_i) - \mathcal{M}(z_j) \right\|_2^2 + \left\| \mathcal{E}(z_i) - \mathcal{E}(z_j) \right\|_2^2\]</span></p>
+<ul>
+<li><strong>Mechanism Projection (<span class="math inline">\(\mathcal{M}\)</span>):</strong> Maps representations into a subspace capturing governing causal rules and transition dynamics.</li>
+<li><strong>Effect Projection (<span class="math inline">\(\mathcal{E}\)</span>):</strong> Maps representations into a subspace capturing downstream consequences and interventional outcomes.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Implementation Status:</strong> This formulation serves as an initial projected distance metric; the exact manifold geometry, training schedules, and anti-collapse regularization constraints remain to be implemented and empirically validated.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="causal-attractor-ca" class="level3">
+<h3 class="anchored" data-anchor-id="causal-attractor-ca">3. Causal Attractor (<code>CA</code>)</h3>
+<p>The <strong>Causal Attractor (<code>CA</code>)</strong> is a state-conditioned causal computation mechanism operating directly over <code>FIE</code> representations. Rather than acting as a passive post-hoc attention visualization, <code>CA</code> actively computes causal transitions, evaluates structural constraints, propagates consequences, and refines hidden states inside the Transformer’s core forward pass.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Projection Component</th>
+<th style="text-align: left;">Functional Role in Causal Computation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Cause Query</strong></td>
+<td style="text-align: left;">Represents the active cause, state, or external intervention (<code>do(X)</code>) currently under evaluation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Effect Key</strong></td>
+<td style="text-align: left;">Indexes candidate downstream effects, state transitions, and structural consequences</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Mechanism / Strength Value</strong></td>
+<td style="text-align: left;">Encodes the functional type, directionality, and quantitative strength of the causal link</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Constraint / Prior</strong></td>
+<td style="text-align: left;">Encodes structural, logical, or domain invariants that permit, suppress, or modulate transitions</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="joint-causal-learning-objectives-ceal-ciel" class="level3">
+<h3 class="anchored" data-anchor-id="joint-causal-learning-objectives-ceal-ciel">4. Joint Causal Learning Objectives (<code>CEAL</code> &amp; <code>CIEL</code>)</h3>
+<p>To train both the representation geometry (<code>FIE</code>/<code>CGA</code>) and the causal computation layer (<code>CA</code>) jointly, two specialized loss functions replace pure next-token imitation:</p>
+<ul>
+<li><strong>Causal Extraction Alignment Loss (<code>CEAL</code>):</strong> Rewards accurate extraction and latent alignment of governing causal mechanisms, structural dependencies, and interventional effects.</li>
+<li><strong>Causal Impossibility Elimination Loss (<code>CIEL</code>):</strong> Explicitly penalizes trajectories that violate valid structural, logical, temporal, or physical constraints—training the model to distinguish <strong>structurally impossible states</strong> from merely statistically improbable ones.</li>
+</ul>
+<hr>
+</section>
+<section id="experimental-ablation-program" class="level3">
+<h3 class="anchored" data-anchor-id="experimental-ablation-program">5. Experimental &amp; Ablation Program</h3>
+<p>The initial priority is evaluation on a <strong>controlled synthetic causal benchmark</strong> where ground-truth structural equations, directed graphs, interventions, and counterfactual outcomes are known analytically.</p>
+<section id="model-comparison-ablation-suite" class="level4">
+<h4 class="anchored" data-anchor-id="model-comparison-ablation-suite">Model Comparison &amp; Ablation Suite</h4>
+<ol type="1">
+<li><strong>Standard Transformer Baseline</strong> (pure next-token / standard attention reference)</li>
+<li><strong>Original <code>DHCR</code> Transformer</strong> (prior baseline architecture)</li>
+<li><strong>Transformer + <code>FIE</code></strong> (isolating the invariant embedding layer)</li>
+<li><strong>Full <code>FIE–CGA–CA</code> Transformer</strong> (complete representation + geometry + causal attractor + <code>CEAL</code>/<code>CIEL</code>)</li>
+<li><strong>Component Ablations</strong> (systematically removing <code>CGA</code>, <code>CA</code>, <code>CEAL</code>, or <code>CIEL</code> to quantify individual contributions)</li>
+</ol>
+<p><em>(Note: The current codebase prototype implements the baseline, <code>FIE</code>, and full configurations as an initial experimental testbed rather than a complete realization of the full theoretical architecture.)</em></p>
+</section>
+<section id="core-evaluation-dimensions" class="level4">
+<h4 class="anchored" data-anchor-id="core-evaluation-dimensions">Core Evaluation Dimensions</h4>
+<ul>
+<li><strong>Observational vs.&nbsp;Interventional &amp; Counterfactual Accuracy</strong> (Judea Pearl Rungs 1, 2, and 3)</li>
+<li><strong>Causal Chain Depth &amp; Multi-Hop Propagation</strong> across extended deduction steps</li>
+<li><strong>Out-of-Distribution Generalization</strong> to unseen graph topologies and novel mechanism combinations</li>
+<li><strong>Nuisance Invariance vs.&nbsp;Mechanism Sensitivity</strong> under controlled surface vs.&nbsp;structural perturbations</li>
+<li><strong>Constraint Violation Detection</strong> (testing <code>CIEL</code>’s separation of impossible vs.&nbsp;improbable states)</li>
+<li><strong>Latent Geometry &amp; Mechanism Recovery</strong> via probing of <span class="math inline">\(\mathcal{M}(z)\)</span> and <span class="math inline">\(\mathcal{E}(z)\)</span> subspaces</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Experimental Controls:</strong> All architectures must be evaluated under <strong>matched data exposure, parameter budgets, training schedules, and compute budgets</strong> across multiple random seeds and held-out distributions to confirm that observed gains stem from causal inductive biases rather than scale artifacts.</p>
+</blockquote>
+</section>
+<section id="architectural-upgrade-k-8-latent-causal-variable-slots-ok²-graph-bottleneck" class="level4">
+<h4 class="anchored" data-anchor-id="architectural-upgrade-k-8-latent-causal-variable-slots-ok²-graph-bottleneck">Architectural Upgrade: <code>K = 8</code> Latent Causal Variable Slots (<code>O(K²)</code> Graph Bottleneck)</h4>
+<p>In a raw token-level formulation, applying a <code>CausalAttractor</code> and directed cycle penalties (((A^2), (A^3), (A^4))) across a full (T T) token matrix (e.g., (224 ) words and punctuation marks in a <code>CLadder</code> prompt) treats filler tokens (<code>"if"</code>, <code>"the"</code>, <code>"0"</code>, <code>"."</code>) as causal nodes—injecting noisy gradients into the representation manifold.</p>
+<p>Introducing <strong>(K = 8) learnable Latent Causal Variable Slots</strong> (<code>Slot 1 ... Slot 8</code>) decouples token syntax from causal graph inference:</p>
+<pre class="text"><code>Token Stream (T tokens) ──[ Cross-Attention: K=8 Queries → T Keys/Values ]──► K = 8 Causal Variable Slots
+                                                                                        │
+                                                                 4-Step Fixed-Point CausalAttractor
+                                                                 &amp; Cycle Traces Tr(A²), Tr(A³), Tr(A⁴)
+                                                                       on crisp 8 × 8 Causal Graph
+                                                                                        │
+Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 Slots ]─────────┘</code></pre>
+<ol type="1">
+<li><strong>Causal Variable Extraction (<code>K Queries → T Tokens</code>):</strong> <span class="math inline">\(K = 8\)</span> learnable slot vectors scan the <span class="math inline">\(T\)</span>-token sequence via cross-attention, binding each slot to a distinct underlying causal variable or mechanism (e.g., <code>Slot 1 = Treatment X</code>, <code>Slot 2 = Outcome Y</code>, <code>Slot 3 = Confounder Z</code>).</li>
+<li><strong>Fixed-Point Inference on a Crisp <span class="math inline">\(K \times K\)</span> Causal Graph:</strong> The 4-step fixed-point <code>CausalAttractor</code> and directed cycle-trace penalties (<span class="math inline">\(\text{Tr}(A^2), \text{Tr}(A^3), \text{Tr}(A^4)\)</span>) execute strictly over the clean <span class="math inline">\(8 \times 8\)</span> variable-to-variable adjacency matrix <span class="math inline">\(A\)</span>—matching the exact structural granularity of ground-truth Structural Causal Models (<code>SCMs</code>).</li>
+<li><strong>Causal State Broadcast (<code>T Queries → K Slots</code>):</strong> The refined causal variable slots cross-attend back into the token sequence, injecting clean interventional and counterfactual state updates without distorting token-level embeddings.</li>
+</ol>
+</section>
+<section id="eliminating-the-ceal-vs.-ciel-gradient-trade-off-enabling-long-context-scaling" class="level4">
+<h4 class="anchored" data-anchor-id="eliminating-the-ceal-vs.-ciel-gradient-trade-off-enabling-long-context-scaling">Eliminating the <code>CEAL</code> vs.&nbsp;<code>CIEL</code> Gradient Trade-Off &amp; Enabling Long-Context Scaling</h4>
+<ul>
+<li><strong>Gradient Isolation (<code>z.detach()</code> in <code>ciel_head</code>):</strong> Previously, <code>CIEL</code> cycle penalties pushed gradients directly into all <span class="math inline">\(T\)</span> token embeddings <span class="math inline">\(z\)</span>, competing against <code>CEAL</code>’s nuisance-invariance objective (<code>m, e</code> subspaces). By detaching token features (<code>z.detach()</code>) inside the auxiliary <code>CIEL</code> head and routing <code>CIEL</code> gradients exclusively into the <span class="math inline">\(K \times K\)</span> slot-to-slot causal adjacency matrix, <code>CEAL</code> preserves smooth invariance while <code>CIEL</code> sharpens directed causal edges without interference.</li>
+<li><strong><code>O(K²)</code> Scaling Across Long Contexts:</strong> Whether an input prompt spans 200 tokens or 32,000+ tokens, real-world causal systems still govern a compact set of active variables (<span class="math inline">\(K = 8\text{--}32\)</span> slots). Causal graph reasoning therefore stays <strong><span class="math inline">\(O(K^2)\)</span></strong> rather than scaling quadratically (<span class="math inline">\(O(T^2)\)</span>) with sequence length.</li>
+</ul>
+</section>
+</section>
 </section>
 <section id="losses-losses" class="level2">
 <h2 class="anchored" data-anchor-id="losses-losses">Losses {## Losses}</h2>

@@ -526,7 +526,7 @@ window.Quarto = {
 <li><strong>Emergent Geometric Self-Organization:</strong> Without explicit human labels telling the network <em>“this is a fact”</em> or <em>“this is a rule of logic,”</em> gradient descent sculpts the weights and high-dimensional latent manifold so that:
 <ul>
 <li>Related concepts cluster along aligned geometric directions.</li>
-<li>Syntactic, semantic, physical, and logical invariants become encoded as reusable internal circuits.</li>
+<li>Syntactic, semantic, and domain-specific <strong>statistical correlations</strong> become encoded as reusable pattern-matching circuits (without guaranteeing true causal invariance or physical dynamics under out-of-distribution interventions).</li>
 <li>Complex capabilities—multi-step mathematics, full-stack software engineering, cross-lingual translation, structured tool syntax, and in-context learning—emerge naturally as compressed predictors of the data stream.</li>
 </ul></li>
 </ul>
@@ -711,9 +711,9 @@ window.Quarto = {
 <li><strong>Learned Policy Selection:</strong> Conditioned on the weighted context, the network’s non-linear layers select the optimal tool or combination of tools. This is not a hardcoded rule—it is a learned policy encoded in the weights.</li>
 <li><strong>ASI-Scale Tool Spectrum:</strong> Depending on the objective, the model may invoke single, parallel, or sequential operations across:
 <ul>
-<li>** search engines: By emitting structured commands (such as <code>XML</code> or <code>JSON</code> blocks containing exact parameters like <code>&lt;timeout&gt;100&lt;/timeout&gt;</code>,filters, number of sources,the exact search commands and <code>&lt;max_results&gt;3&lt;/max_results&gt;</code>), the neural network writes a strict physical execution contract directly into its token stream—commanding the underlying hardware: <em>“Execute this query, filter the noise, and inject the result back into my residual stream in under a tenth of a second, or drop the connection.”</em></li>
+<li>** search engines: By emitting structured commands (such as <code>XML</code> or <code>JSON</code> blocks containing exact parameters like <code>&lt;timeout&gt;100&lt;/timeout&gt;</code>,filters, number of sources,the exact search commands and <code>&lt;max_results&gt;3&lt;/max_results&gt;</code>), the neural network writes a strict physical execution contract directly into its token stream—commanding the underlying hardware and then integrates into its residual stream, evaluates the sources and generates its answer or fires another search : <em>“Execute this query, filter the noise, and inject the Results back into my residual stream in under a tenth of a second, or drop the connection.”</em></li>
 <li><strong>Code Compilers &amp; Formal Verifiers:</strong> Testing software architectures and mathematical derivations.</li>
-<li><strong>Digital &amp; Computer Interfaces:</strong> Controlling browsers, operating systems, cloud clusters, and public web searches.</li>
+<li><strong>Digital &amp; Computer Interfaces:</strong> Controlling browsers, operating systems, cloud clusters, and public web searches for multi hour computer use</li>
 <li><strong>Physical Actuators &amp; Infrastructure:</strong> Directing automated wet labs, humanoid robotics, autonomous vehicles, drones, satellites, factories, and power grids.</li>
 </ul></li>
 </ul>
@@ -799,7 +799,7 @@ window.Quarto = {
 <li><strong>Autonomous Agency &amp; Planning:</strong> Understands the objective, resolves ambiguity, plans multi-step tool trajectories, and executes sustained workflows across multi-hour tasks.</li>
 <li><strong>Native Tool Orchestration:</strong> Decides when external grounding is required, selects the appropriate instruments, and constructs precise structured commands (<code>XML</code>/<code>JSON</code> or direct latent action vectors).</li>
 <li><strong>Explicit Sensory Formatting:</strong> Because mindless infrastructure cannot judge what is important, the model explicitly dictates the format, structure, and level of detail it requires (such as summaries, key excerpts, or strict latency bounds) inside the initial call.</li>
-<li><strong>Post-Execution Synthesis &amp; Adaptation:</strong> Once observations return to the residual stream, the model evaluates relevance via attention, recovers from errors or adjusts strategy, issues high-level physical actuation commands, and generates the final output.</li>
+<li><strong>Post-Execution Synthesis &amp; Closed-Loop Adaptation:</strong> Once tool observations return into the residual stream, the model evaluates relevance via self-attention, recovers from runtime errors or updates its plan, and executes the next action—issuing high-level physical actuation commands (robotics control), GUI/OS interaction steps (browser and computer use), or targeted search queries(web search)—before synthesizing verified sources into the final output.</li>
 </ul>
 </section>
 <section id="the-infrastructure-mindless-execution-layer" class="level4">
