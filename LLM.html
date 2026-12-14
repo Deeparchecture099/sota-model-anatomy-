@@ -522,7 +522,7 @@ window.Quarto = {
 <section id="what-actually-happens-inside-the-weights" class="level4">
 <h4 class="anchored" data-anchor-id="what-actually-happens-inside-the-weights">What Actually Happens Inside the Weights</h4>
 <ul>
-<li><strong>Unified 1D Corpus Ingestion:</strong> Hundreds of natural languages, major programming languages (<code>Python</code>, <code>C++</code>, <code>Rust</code>, <code>JavaScript</code>), formal mathematics, scientific literature, and genomic/protein sequences (<code>A, T, C, G</code>) are tokenized into one continuous 1D stream.</li>
+<li><strong>Unified 1D Corpus Ingestion:</strong> Hundreds of natural languages, major programming languages (<code>Python</code>, <code>C++</code>, <code>Rust</code>, <code>JavaScript</code>),structured tool-call formatting (<code>JSON</code> / <code>XML</code>), formal mathematics, scientific literature, and genomic/protein sequences (<code>A, T, C, G</code>) are tokenized into one continuous 1D stream.</li>
 <li><strong>Emergent Geometric Self-Organization:</strong> Without explicit human labels telling the network <em>“this is a fact”</em> or <em>“this is a rule of logic,”</em> gradient descent sculpts the weights and high-dimensional latent manifold so that:
 <ul>
 <li>Related concepts cluster along aligned geometric directions.</li>
@@ -537,7 +537,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="phase-2-post-training-sft-rlhf-rlaif-rlvr">Phase 2: Post-Training (<code>SFT</code>, <code>RLHF</code>, <code>RLAIF</code> &amp; <code>RLVR</code>)</h3>
 <p>Once pre-training produces a base model capable of predicting internet text continuations, <strong>post-training</strong> transforms it into a reliable, interactive reasoning and tool-using agent:</p>
 <ul>
-<li><strong>Supervised Fine-Tuning (<code>SFT</code>) &amp; Preference Alignment (<code>RLHF</code> / <code>RLAIF</code>):</strong> Steers the model’s policy toward instruction-following, clarity, structured tool-call formatting (<code>JSON</code> / <code>XML</code>), and safety boundaries—amplifying helpful pathways in latent space while suppressing hallucinations and harmful outputs.</li>
+<li><strong>Supervised Fine-Tuning (<code>SFT</code>) &amp; Preference Alignment (<code>RLHF</code> / <code>RLAIF</code>):</strong> Steers the model’s policy toward instruction-following, clarity, and safety boundaries—amplifying helpful pathways in latent space while suppressing hallucinations and harmful outputs.</li>
 <li><strong>Reinforcement Learning with Verifiable Rewards (<code>RLVR</code>):</strong> By training the model against deterministic automated verifiers (compilers, unit-test suites, mathematical proof checkers), <code>RLVR</code> teaches the policy how to use extended <strong>test-time compute</strong>—allocating long reasoning chains to decompose problems, backtrack from dead ends, and self-verify answers.</li>
 </ul>
 <table class="caption-top table">
@@ -557,12 +557,12 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;"><strong>Pre-Training</strong></td>
 <td style="text-align: left;">Next-token cross-entropy over trillions of tokens</td>
-<td style="text-align: left;"><strong>Core Intelligence &amp; World Knowledge:</strong> Builds the conceptual geometry, factual associations, coding/math primitives, and in-context learning circuits</td>
+<td style="text-align: left;"><strong>Core Intelligence &amp; World Knowledge:</strong> Builds the conceptual geometry, factual associations, coding/math primitives, structured tool-call formatting and in-context learning circuits</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong><code>SFT</code> &amp; <code>RLHF</code> / <code>RLAIF</code></strong></td>
 <td style="text-align: left;">Human/AI preference optimization</td>
-<td style="text-align: left;"><strong>Behavioral Alignment &amp; Interface:</strong> Shapes instruction following, persona, refusal boundaries, and structured tool-call formatting</td>
+<td style="text-align: left;"><strong>Behavioral Alignment &amp; Interface:</strong> Shapes instruction following, persona, refusal boundaries</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong><code>RLVR</code> (Reasoning RL)</strong></td>

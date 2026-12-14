@@ -626,6 +626,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Fix for Run #3:</strong> Replace recursive De Morgan expansion with depth-preserving variable renaming + branch commutation (<code>_rename_and_commute_tree</code>). ’@ | Add-Content -Path “fie_cga_ca_log.md”</li>
 </ol></li>
 </ul>
+<p>Add-Content -Path “fie_cga_ca_log.md” -Value “<code>n## Run #4: Clean SCM DAG (25 Epochs, ca_steps=4)</code>n- <strong>Vanilla (3.00M, Ep 25):</strong> ID Acc 82.00% | OOD Depth 59.47% (4: 65.67, 5: 61.46, 6: 51.02) | OOD Int 63.40% | Inv 62.60% | CIEL 50.50%<code>n- **FIE-CGA-CA v4 (2.95M, Ep 25):** ID Acc 82.80% (peak 83.80%) | OOD Depth 62.73% (4: 65.67, 5: 64.82, 6: 57.55) | OOD Int 60.93% (peak 64.73%) | Inv 73.27% | CIEL 50.00%</code>n- <strong>Takeaway:</strong> FIE-CGA-CA separated cleanly on deep OOD chains (+6.53% at Depth 6: 57.55% vs 51.02%) and Surface Invariance (+10.67%: 73.27% vs 62.60%), and was still climbing at Ep 25 after manifold warmup (Ep 1-10).”</p>
+<p>Add-Content -Path “fie_cga_ca_log.md” -Value “<code>n## Run #6: Ordered Slices + z_max CIEL Readout (40 Epochs)</code>n- <strong>Vanilla (3.00M, Ep 40):</strong> ID Acc 86.20% | OOD Depth 55.40% (4: 59.66, 5: 53.31, 6: 52.94) | OOD Int 55.93% | Inv 56.93% | CIEL 53.13%<code>n- **FIE-CGA-CA v6 (2.96M, Ep 40):** ID Acc 84.60% | OOD Depth 55.87% (4: 61.76, 5: 53.54, 6: 51.93; peak Ep 20: 56.33%, D6: 55.78%) | OOD Int 63.13% | Inv 85.27% | CIEL 50.00%</code>n- <strong>Takeaway:</strong> +28.34% separation on Surface Invariance (85.27% vs 56.93%) and +7.20% on OOD Causal Interventions (63.13% vs 55.93%).”</p>
 
 
 </section>
