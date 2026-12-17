@@ -361,6 +361,8 @@ window.Quarto = {
   <li><a href="#vision-capabilities" id="toc-vision-capabilities" class="nav-link" data-scroll-target="#vision-capabilities">Vision Capabilities</a></li>
   <li><a href="#how-visual-processing-works" id="toc-how-visual-processing-works" class="nav-link" data-scroll-target="#how-visual-processing-works">How Visual Processing Works</a></li>
   <li><a href="#core-visual-capabilities" id="toc-core-visual-capabilities" class="nav-link" data-scroll-target="#core-visual-capabilities">Core Visual Capabilities</a></li>
+  <li><a href="#native-audio-perception-vs.-decoupled-acoustic-output" id="toc-native-audio-perception-vs.-decoupled-acoustic-output" class="nav-link" data-scroll-target="#native-audio-perception-vs.-decoupled-acoustic-output">Native Audio Perception vs.&nbsp;Decoupled Acoustic Output</a></li>
+  <li><a href="#external-modality-wrappers-vs.-unified-residual-stream-architectures" id="toc-external-modality-wrappers-vs.-unified-residual-stream-architectures" class="nav-link" data-scroll-target="#external-modality-wrappers-vs.-unified-residual-stream-architectures">External Modality Wrappers vs.&nbsp;Unified Residual-Stream Architectures</a></li>
   <li><a href="#chain-of-thought-test-time-compute" id="toc-chain-of-thought-test-time-compute" class="nav-link" data-scroll-target="#chain-of-thought-test-time-compute">Chain of Thought &amp; Test-Time Compute</a></li>
   <li><a href="#the-fixed-depth-constraint-of-standard-transformers" id="toc-the-fixed-depth-constraint-of-standard-transformers" class="nav-link" data-scroll-target="#the-fixed-depth-constraint-of-standard-transformers">The Fixed-Depth Constraint of Standard Transformers</a></li>
   <li><a href="#buying-sequential-depth-horizontally-80-layers-1000-tokens" id="toc-buying-sequential-depth-horizontally-80-layers-1000-tokens" class="nav-link" data-scroll-target="#buying-sequential-depth-horizontally-80-layers-1000-tokens">Buying Sequential Depth Horizontally (<code>80 Layers × 1,000 Tokens</code>)</a></li>
@@ -853,6 +855,25 @@ window.Quarto = {
 <li><strong>Agentic Computer-Use Grounding:</strong> Inspecting live desktop, browser, or IDE screenshots to diagnose visual bugs, locate UI elements, and execute multi-step software workflows.</li>
 </ul>
 <hr>
+</section>
+<section id="native-audio-perception-vs.-decoupled-acoustic-output" class="level3">
+<h3 class="anchored" data-anchor-id="native-audio-perception-vs.-decoupled-acoustic-output">Native Audio Perception vs.&nbsp;Decoupled Acoustic Output</h3>
+<p>Unlike earlier conversational voice models that attempted end-to-end speech-to-speech synthesis inside a single monolithic forward pass, frontier LLMs fuse native audio and video <strong>perception</strong> directly into the transformer while keeping <strong>output</strong> strictly bound to high-density symbolic and structured modalities (<code>language</code>, <code>code</code>, <code>mathematics</code>, <code>genetic nucleotides</code>, <code>structured tool calls</code>):</p>
+<ul>
+<li><strong>The Acoustic Capacity Tax (<code>Modality Interference</code>):</strong> Flagship reasoning models allocate their feedforward weights and attention heads toward abstract logical, mathematical, and causal deduction—forcing those same parameters to simultaneously reconstruct 24kHz–48kHz vocal timbre, phase textures, and room acoustics steals representational capacity from deep reasoning.</li>
+<li><strong>Context-Window &amp; Thinking-Token Economics (<code>Token Inflation</code>):</strong> While text packs dense semantic meaning into ~3–4 tokens per second, high-fidelity Residual Vector Quantization (RVQ) audio codebooks consume <strong>50 to 300+ tokens per second</strong>, which would rapidly exhaust long-horizon adaptive thinking budgets and inflate inference latency if emitted natively.</li>
+<li><strong>Modular Semantic-to-Acoustic Decoupling (<code>Zero-Drift Output Control</code>):</strong> Delegating raw waveform synthesis to specialized acoustic flow-matching/diffusion decoders—while the reasoning backbone outputs structured prosodic tags and tool calls—preserves <strong>peak reasoning IQ alongside deterministic, 48kHz studio-grade vocal consistency</strong> across long-horizon production pipelines.</li>
+</ul>
+</section>
+<section id="external-modality-wrappers-vs.-unified-residual-stream-architectures" class="level3">
+<h3 class="anchored" data-anchor-id="external-modality-wrappers-vs.-unified-residual-stream-architectures">External Modality Wrappers vs.&nbsp;Unified Residual-Stream Architectures</h3>
+<p>While frontier architectures are steadily moving toward native omnimodal pre-training, most deployed interfaces still rely on <strong>separate intermediate encoder and transcription wrappers</strong> to compress non-text signals into the <code>[Batch, Sequence Length, Hidden Dimension]</code> 3D tensor geometry required by the core transformer:</p>
+<ul>
+<li><strong>Audio Transcription Wrappers (<code>ASR Bottleneck</code>):</strong> In standard voice-input workflows, spoken audio never enters the main model’s latent space; an external Automatic Speech Recognition (ASR) model (such as Whisper) transcribes the waveform into plain text strings before submission—permanently discarding vocal prosody, emotional inflection, cadence, and ambient acoustics.</li>
+<li><strong>Vision Encoder Projectors (<code>4D/5D-to-3D Spatial Compression</code>):</strong> Because raw images (<code>[Batch, Height, Width, Channels]</code>) and video (<code>[Batch, Time, Height, Width, Channels]</code>) exceed 1D sequence topology, an external Vision Transformer (ViT) slices frames into spatial patches and maps them through an MLP projector into <code>[Batch, Sequence Length, Hidden Dimension]</code> visual tokens.</li>
+<li><strong>The Boundary Information Loss (<code>Frozen Feature Extraction</code>):</strong> Whenever a separate encoder or transcription wrapper sits in front of the main transformer, any fine-grained acoustic or spatial detail filtered out by that front-end model is <strong>irretrievably lost</strong>—preventing the reasoning backbone’s attention heads from querying raw sensory features directly.</li>
+<li><strong>Native Omnimodal Convergence (<code>Encoder-Free &amp; Unified Codecs</code>):</strong> Eliminating external wrappers requires feeding native patch embeddings and discrete neural codec tokens directly into the shared residual stream during pre-training—allowing a single unified manifold to attend simultaneously across raw sensory geometry, symbolic language, code, and mathematical logic.</li>
+</ul>
 </section>
 <section id="chain-of-thought-test-time-compute" class="level3">
 <h3 class="anchored" data-anchor-id="chain-of-thought-test-time-compute">Chain of Thought &amp; Test-Time Compute</h3>
