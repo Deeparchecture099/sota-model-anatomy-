@@ -355,6 +355,7 @@ window.Quarto = {
   <li><a href="#causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1" id="toc-causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1" class="nav-link" data-scroll-target="#causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1">CausalBench Run #3: Cross-Modal Zero-Shot Transfer (Train 20k Text Only, 12 Epochs -&gt; Zero-Shot OOD Math &amp; Code | 38.36M vs 45.14M)</a></li>
   <li><a href="#causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" id="toc-causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" class="nav-link" data-scroll-target="#causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1">CausalBench Run #5 [Seed 777] &amp; 3-Seed Summary (Seeds 42, 123, 777 | 38.36M Vanilla vs 45.14M FIE-CGA-CA v2.1)</a></li>
   <li><a href="#causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" id="toc-causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" class="nav-link" data-scroll-target="#causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16">5.4 CausalBench Full-Corpus Scale-Up (<code>51,585</code> Multi-Modal Examples, <code>~90M</code> Params, <code>CVE K = 16</code>)</a></li>
+  <li><a href="#continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" id="toc-continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" class="nav-link" data-scroll-target="#continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params">5.5 Continuous Gene-Regulatory Network Interventions (<code>CRISPRi</code> <code>do(gene_k)</code>, ~23M–25M Params)</a></li>
   <li><a href="#key-architectural-takeaways" id="toc-key-architectural-takeaways" class="nav-link" data-scroll-target="#key-architectural-takeaways">Key Architectural Takeaways</a></li>
   </ul></li>
   <li><a href="#exploratory-mechanisms" id="toc-exploratory-mechanisms" class="nav-link" data-scroll-target="#exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions</a>
@@ -778,6 +779,52 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 <td style="text-align: center;">50.00%</td>
 <td style="text-align: center;"><strong>99.60%</strong></td>
 <td style="text-align: center;"><strong>+49.60%</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" class="level3">
+<h3 class="anchored" data-anchor-id="continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params">5.5 Continuous Gene-Regulatory Network Interventions (<code>CRISPRi</code> <code>do(gene_k)</code>, ~23M–25M Params)</h3>
+<p><em>Evaluated on continuous 32-gene non-linear regulatory networks (<code>tanh(W @ X)</code>), training on knockouts of genes <code>0..23</code> (<code>12,000</code> cells) and testing zero-shot causal propagation on held-out unseen gene knockouts <code>24..31</code> (<code>1,500</code> cells) with zero language or tokenizer scaffolding.</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Regime &amp; Metric</th>
+<th style="text-align: center;">GeneVanilla (<code>22.84M</code>, MSE Only)</th>
+<th style="text-align: center;">GeneCausal (<code>24.79M</code>, <code>CVE K = 16</code>)</th>
+<th style="text-align: center;">Separation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dense Network (<code>18%</code> edges) — OOD Unseen-KO MSE</strong> <em>(lower = better)</em></td>
+<td style="text-align: center;">0.2799</td>
+<td style="text-align: center;"><strong>0.2704</strong> <em>(best <strong>0.2687</strong>)</em></td>
+<td style="text-align: center;"><strong>-4.0% peak error</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Dense Network (<code>18%</code> edges) — Cycle Impossibility (<code>CIEL</code>)</strong></td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;"><strong>64.77%</strong> <em>(peak <strong>66.83%</strong>)</em></td>
+<td style="text-align: center;"><strong>+16.83%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Sparse Cascade (<code>8%</code> edges) — OOD Unseen-KO MSE</strong> <em>(lower = better)</em></td>
+<td style="text-align: center;">0.1033 <em>(best 0.0995)</em></td>
+<td style="text-align: center;">0.1057 <em>(best <strong>0.0968</strong>)</em></td>
+<td style="text-align: center;"><strong>-2.7% peak error</strong> <em>(parity at Ep 25)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sparse Cascade (<code>8%</code> edges) — Cycle Impossibility (<code>CIEL</code>)</strong></td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;"><strong>65.77%</strong> <em>(peak <strong>66.57%</strong>)</em></td>
+<td style="text-align: center;"><strong>+16.57%</strong></td>
 </tr>
 </tbody>
 </table>
