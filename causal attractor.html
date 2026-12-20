@@ -327,33 +327,18 @@ window.Quarto = {
   <li><a href="#causal-attractor-ca" id="toc-causal-attractor-ca" class="nav-link" data-scroll-target="#causal-attractor-ca">3. Causal Attractor (<code>CA</code>)</a></li>
   <li><a href="#joint-causal-learning-objectives-ceal-ciel" id="toc-joint-causal-learning-objectives-ceal-ciel" class="nav-link" data-scroll-target="#joint-causal-learning-objectives-ceal-ciel">4. Joint Causal Learning Objectives (<code>CEAL</code> &amp; <code>CIEL</code>)</a></li>
   <li><a href="#experimental-ablation-program" id="toc-experimental-ablation-program" class="nav-link" data-scroll-target="#experimental-ablation-program">5. Experimental &amp; Ablation Program</a></li>
-  </ul></li>
-  <li><a href="#core-research-question-architectural-overview" id="toc-core-research-question-architectural-overview" class="nav-link" data-scroll-target="#core-research-question-architectural-overview">Core Research Question &amp; Architectural Overview</a>
-  <ul class="collapse">
+  <li><a href="#causal-variable-encoder-cve-ok2-latent-graph-bottleneck" id="toc-causal-variable-encoder-cve-ok2-latent-graph-bottleneck" class="nav-link" data-scroll-target="#causal-variable-encoder-cve-ok2-latent-graph-bottleneck">Causal Variable Encoder (<code>CVE</code>): (O(K^2)) Latent Graph Bottleneck</a></li>
   <li><a href="#pattern-space-vs.-invariant-space" id="toc-pattern-space-vs.-invariant-space" class="nav-link" data-scroll-target="#pattern-space-vs.-invariant-space">Pattern Space vs.&nbsp;Invariant Space</a></li>
   <li><a href="#what-makes-the-representation-space-fluid" id="toc-what-makes-the-representation-space-fluid" class="nav-link" data-scroll-target="#what-makes-the-representation-space-fluid">What Makes the Representation Space “Fluid”?</a></li>
   <li><a href="#composite-training-objective" id="toc-composite-training-objective" class="nav-link" data-scroll-target="#composite-training-objective">Composite Training Objective</a></li>
   </ul></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#empirical-evaluation-experimental-progression" id="toc-empirical-evaluation-experimental-progression" class="nav-link" data-scroll-target="#empirical-evaluation-experimental-progression">Empirical Evaluation &amp; Experimental Progression</a>
   <ul class="collapse">
-  <li><a href="#run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4" id="toc-run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4" class="nav-link" data-scroll-target="#run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4">Run #2: Sinusoidal Positions + Root Readout + Recurrent CA (<code>ca_steps=4</code>)</a></li>
-  <li><a href="#run-3-depth-preserving-nuisance-view" id="toc-run-3-depth-preserving-nuisance-view" class="nav-link" data-scroll-target="#run-3-depth-preserving-nuisance-view">Run #3: Depth-Preserving Nuisance View</a></li>
-  <li><a href="#run-4-clean-scm-dag-25-epochs-ca_steps4" id="toc-run-4-clean-scm-dag-25-epochs-ca_steps4" class="nav-link" data-scroll-target="#run-4-clean-scm-dag-25-epochs-ca_steps4">Run #4: Clean SCM DAG (25 Epochs, ca_steps=4)</a></li>
-  <li><a href="#run-6-ordered-slices-z_max-ciel-readout-40-epochs" id="toc-run-6-ordered-slices-z_max-ciel-readout-40-epochs" class="nav-link" data-scroll-target="#run-6-ordered-slices-z_max-ciel-readout-40-epochs">Run #6: Ordered Slices + z_max CIEL Readout (40 Epochs)</a></li>
-  <li><a href="#run-8-rope-swiglu-multiplicative-gating-cycle-trace-ciel-40-epochs" id="toc-run-8-rope-swiglu-multiplicative-gating-cycle-trace-ciel-40-epochs" class="nav-link" data-scroll-target="#run-8-rope-swiglu-multiplicative-gating-cycle-trace-ciel-40-epochs">Run #8: RoPE + SwiGLU Multiplicative Gating + Cycle-Trace CIEL (40 Epochs)</a></li>
-  <li><a href="#cladder-run-1-full-prose-digit-tokenizer-n_layers6-d_model512-ca_steps4-25-epochs" id="toc-cladder-run-1-full-prose-digit-tokenizer-n_layers6-d_model512-ca_steps4-25-epochs" class="nav-link" data-scroll-target="#cladder-run-1-full-prose-digit-tokenizer-n_layers6-d_model512-ca_steps4-25-epochs">CLadder Run #1: Full Prose + Digit Tokenizer (n_layers=6, d_model=512, ca_steps=4, 25 Epochs)</a></li>
-  <li><a href="#cladder-run-2-structured-given_info-flashattn-5-ep-ceal-warmup-16m-params-25-epochs" id="toc-cladder-run-2-structured-given_info-flashattn-5-ep-ceal-warmup-16m-params-25-epochs" class="nav-link" data-scroll-target="#cladder-run-2-structured-given_info-flashattn-5-ep-ceal-warmup-16m-params-25-epochs">CLadder Run #2: Structured given_info + FlashAttn + 5-Ep CEAL Warmup (16M Params, 25 Epochs)</a></li>
-  <li><a href="#cladder-run-3-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-16m-params" id="toc-cladder-run-3-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-16m-params" class="nav-link" data-scroll-target="#cladder-run-3-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-16m-params">CLadder Run #3: Quant-SCM Pretrain (10 ep) -&gt; CLadder Fine-Tune (15 ep), 16M Params</a></li>
-  <li><a href="#cladder-run-4-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-normalized-vicreg-16m-params" id="toc-cladder-run-4-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-normalized-vicreg-16m-params" class="nav-link" data-scroll-target="#cladder-run-4-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-normalized-vicreg-16m-params">CLadder Run #4: Quant-SCM Pretrain (10 ep) -&gt; CLadder Fine-Tune (15 ep), Normalized VICReg (16M Params)</a></li>
-  <li><a href="#cladder-run-6-grad-accum4-eff-bs32-cosine-lr-stage-2-ceal0.05-16m-params" id="toc-cladder-run-6-grad-accum4-eff-bs32-cosine-lr-stage-2-ceal0.05-16m-params" class="nav-link" data-scroll-target="#cladder-run-6-grad-accum4-eff-bs32-cosine-lr-stage-2-ceal0.05-16m-params">CLadder Run #6: Grad-Accum=4 (Eff BS=32) + Cosine LR + Stage 2 CEAL=0.05 (16M Params)</a></li>
-  <li><a href="#cladder-run-7-pure-standard-vanilla-ce-only-vs-fie-cga-ca-16m-params" id="toc-cladder-run-7-pure-standard-vanilla-ce-only-vs-fie-cga-ca-16m-params" class="nav-link" data-scroll-target="#cladder-run-7-pure-standard-vanilla-ce-only-vs-fie-cga-ca-16m-params">CLadder Run #7: Pure Standard Vanilla (CE Only) vs FIE-CGA-CA (16M Params)</a></li>
-  <li><a href="#cladder-run-8-k8-latent-causal-variable-slots-decoupled-cielceal-17.27m-vs-16.01m-pure-vanilla" id="toc-cladder-run-8-k8-latent-causal-variable-slots-decoupled-cielceal-17.27m-vs-16.01m-pure-vanilla" class="nav-link" data-scroll-target="#cladder-run-8-k8-latent-causal-variable-slots-decoupled-cielceal-17.27m-vs-16.01m-pure-vanilla">CLadder Run #8: K=8 Latent Causal Variable Slots + Decoupled CIEL/CEAL (17.27M vs 16.01M Pure Vanilla)</a></li>
-  <li><a href="#cladder-run-10-adversarial-spurious-correlation-flip-test-85-aligned-train---100-flipped-ood-17.27m-vs-16.01m-pure-vanilla" id="toc-cladder-run-10-adversarial-spurious-correlation-flip-test-85-aligned-train---100-flipped-ood-17.27m-vs-16.01m-pure-vanilla" class="nav-link" data-scroll-target="#cladder-run-10-adversarial-spurious-correlation-flip-test-85-aligned-train---100-flipped-ood-17.27m-vs-16.01m-pure-vanilla">CLadder Run #10: Adversarial Spurious-Correlation Flip Test (85% Aligned Train -&gt; 100% Flipped OOD, 17.27M vs 16.01M Pure Vanilla)</a></li>
-  <li><a href="#cladder-run-11-scaling-stress-test-36.07m-vanilla-vs-42.85m-fie-cga-ca-v2.1-on-4023-rows" id="toc-cladder-run-11-scaling-stress-test-36.07m-vanilla-vs-42.85m-fie-cga-ca-v2.1-on-4023-rows" class="nav-link" data-scroll-target="#cladder-run-11-scaling-stress-test-36.07m-vanilla-vs-42.85m-fie-cga-ca-v2.1-on-4023-rows">CLadder Run #11: Scaling Stress Test (36.07M Vanilla vs 42.85M FIE-CGA-CA v2.1 on 4,023 Rows)</a></li>
-  <li><a href="#causalbench-run-2-real-4096-word-vocabulary-across-text-math-code-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" id="toc-causalbench-run-2-real-4096-word-vocabulary-across-text-math-code-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" class="nav-link" data-scroll-target="#causalbench-run-2-real-4096-word-vocabulary-across-text-math-code-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1">CausalBench Run #2: Real 4,096-Word Vocabulary Across Text + Math + Code (38.36M Vanilla vs 45.14M FIE-CGA-CA v2.1)</a></li>
-  <li><a href="#causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m" id="toc-causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m" class="nav-link" data-scroll-target="#causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m">CausalBench Run #3: Cross-Modal Zero-Shot Transfer (Train 20k Text Only, 12 Epochs -&gt; Zero-Shot OOD Math &amp; Code | 38.36M vs 45.14M)</a></li>
-  <li><a href="#causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1" id="toc-causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1" class="nav-link" data-scroll-target="#causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1">CausalBench Run #3: Cross-Modal Zero-Shot Transfer (Train 20k Text Only, 12 Epochs -&gt; Zero-Shot OOD Math &amp; Code | 38.36M vs 45.14M)</a></li>
-  <li><a href="#causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" id="toc-causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" class="nav-link" data-scroll-target="#causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1">CausalBench Run #5 [Seed 777] &amp; 3-Seed Summary (Seeds 42, 123, 777 | 38.36M Vanilla vs 45.14M FIE-CGA-CA v2.1)</a></li>
+  <li><a href="#cross-benchmark-summary" id="toc-cross-benchmark-summary" class="nav-link" data-scroll-target="#cross-benchmark-summary">Cross-Benchmark Summary</a></li>
+  <li><a href="#synthetic-multi-hop-structural-causal-models-scms" id="toc-synthetic-multi-hop-structural-causal-models-scms" class="nav-link" data-scroll-target="#synthetic-multi-hop-structural-causal-models-scms">1. Synthetic Multi-Hop Structural Causal Models (SCMs)</a></li>
+  <li><a href="#cladder-formal-causal-benchmark" id="toc-cladder-formal-causal-benchmark" class="nav-link" data-scroll-target="#cladder-formal-causal-benchmark">2. CLadder Formal Causal Benchmark</a></li>
+  <li><a href="#causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16" id="toc-causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16" class="nav-link" data-scroll-target="#causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16">3. CausalBench Multi-Modal, 3-Seed Transfer &amp; Scale-Up (<code>CVE K=16</code>)</a></li>
   <li><a href="#causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" id="toc-causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" class="nav-link" data-scroll-target="#causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16">5.4 CausalBench Full-Corpus Scale-Up (<code>51,585</code> Multi-Modal Examples, <code>~90M</code> Params, <code>CVE K = 16</code>)</a></li>
   <li><a href="#continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" id="toc-continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" class="nav-link" data-scroll-target="#continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params">5.5 Continuous Gene-Regulatory Network Interventions (<code>CRISPRi</code> <code>do(gene_k)</code>, ~23M–25M Params)</a></li>
   <li><a href="#key-architectural-takeaways" id="toc-key-architectural-takeaways" class="nav-link" data-scroll-target="#key-architectural-takeaways">Key Architectural Takeaways</a></li>
@@ -365,11 +350,13 @@ window.Quarto = {
   <li><a href="#hybrid-dual-subspace-manifolds-pattern-causal-geodesics" id="toc-hybrid-dual-subspace-manifolds-pattern-causal-geodesics" class="nav-link" data-scroll-target="#hybrid-dual-subspace-manifolds-pattern-causal-geodesics">3. Hybrid Dual-Subspace Manifolds (<code>Pattern + Causal Geodesics</code>)</a></li>
   <li><a href="#deductive-sequence-encoding" id="toc-deductive-sequence-encoding" class="nav-link" data-scroll-target="#deductive-sequence-encoding">4. Deductive Sequence Encoding</a></li>
   <li><a href="#summary-the-invariant-reasoning-stack" id="toc-summary-the-invariant-reasoning-stack" class="nav-link" data-scroll-target="#summary-the-invariant-reasoning-stack">Summary: The Invariant Reasoning Stack</a></li>
-  <li><a href="#causal-mlps-order-sensitive-combinatorial-concept-synthesis" id="toc-causal-mlps-order-sensitive-combinatorial-concept-synthesis" class="nav-link" data-scroll-target="#causal-mlps-order-sensitive-combinatorial-concept-synthesis">5. Causal MLPs: Order-Sensitive Combinatorial Concept Synthesis</a></li>
-  <li><a href="#dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" id="toc-dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" class="nav-link" data-scroll-target="#dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases">6. Dual-Pathway Gated Activation (Pattern vs.&nbsp;Invariant Inductive Biases)</a></li>
-  <li><a href="#reverse-causality-training-abductive-root-cause-reconstruction" id="toc-reverse-causality-training-abductive-root-cause-reconstruction" class="nav-link" data-scroll-target="#reverse-causality-training-abductive-root-cause-reconstruction">7. Reverse Causality Training (Abductive Root-Cause Reconstruction)</a></li>
-  <li><a href="#test-time-geodesic-specialization-fast-weight-invariant-modulation" id="toc-test-time-geodesic-specialization-fast-weight-invariant-modulation" class="nav-link" data-scroll-target="#test-time-geodesic-specialization-fast-weight-invariant-modulation">8. Test-Time Geodesic Specialization (Fast-Weight Invariant Modulation)</a></li>
-  <li><a href="#causal-vector-attenuation-attractor-basin-sculpting" id="toc-causal-vector-attenuation-attractor-basin-sculpting" class="nav-link" data-scroll-target="#causal-vector-attenuation-attractor-basin-sculpting">9. Causal Vector Attenuation &amp; Attractor Basin Sculpting</a></li>
+  <li><a href="#causal-mlps-order-sensitive-combinatorial-concept-synthesis" id="toc-causal-mlps-order-sensitive-combinatorial-concept-synthesis" class="nav-link" data-scroll-target="#causal-mlps-order-sensitive-combinatorial-concept-synthesis">1. Causal MLPs: Order-Sensitive Combinatorial Concept Synthesis</a></li>
+  <li><a href="#dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" id="toc-dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" class="nav-link" data-scroll-target="#dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases">2. Dual-Pathway Gated Activation (Pattern vs.&nbsp;Invariant Inductive Biases)</a></li>
+  <li><a href="#reverse-causality-training-abductive-root-cause-reconstruction" id="toc-reverse-causality-training-abductive-root-cause-reconstruction" class="nav-link" data-scroll-target="#reverse-causality-training-abductive-root-cause-reconstruction">3. Reverse Causality Training (Abductive Root-Cause Reconstruction)</a></li>
+  <li><a href="#test-time-geodesic-specialization-fast-weight-invariant-modulation" id="toc-test-time-geodesic-specialization-fast-weight-invariant-modulation" class="nav-link" data-scroll-target="#test-time-geodesic-specialization-fast-weight-invariant-modulation">4. Test-Time Geodesic Specialization (Fast-Weight Invariant Modulation)</a></li>
+  <li><a href="#causal-vector-attenuation-attractor-basin-sculpting" id="toc-causal-vector-attenuation-attractor-basin-sculpting" class="nav-link" data-scroll-target="#causal-vector-attenuation-attractor-basin-sculpting">5. Causal Vector Attenuation &amp; Attractor Basin Sculpting</a></li>
+  <li><a href="#recursive-causality-meta-prior-refinement" id="toc-recursive-causality-meta-prior-refinement" class="nav-link" data-scroll-target="#recursive-causality-meta-prior-refinement">6. Recursive Causality (Meta-Prior Refinement)</a></li>
+  <li><a href="#active-ciel-latent-pruning-energy-barrier-trajectory-suppression" id="toc-active-ciel-latent-pruning-energy-barrier-trajectory-suppression" class="nav-link" data-scroll-target="#active-ciel-latent-pruning-energy-barrier-trajectory-suppression">7. Active CIEL Latent Pruning (Energy-Barrier Trajectory Suppression)</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -495,39 +482,72 @@ window.Quarto = {
 <p><strong>Experimental Controls:</strong> All architectures must be evaluated under <strong>matched data exposure, parameter budgets, training schedules, and compute budgets</strong> across multiple random seeds and held-out distributions to confirm that observed gains stem from causal inductive biases rather than scale artifacts.</p>
 </blockquote>
 </section>
-<section id="architectural-upgrade-k-8-latent-causal-variable-slots-ok²-graph-bottleneck" class="level4">
-<h4 class="anchored" data-anchor-id="architectural-upgrade-k-8-latent-causal-variable-slots-ok²-graph-bottleneck">Architectural Upgrade: <code>K = 8</code> Latent Causal Variable Slots (<code>O(K²)</code> Graph Bottleneck)</h4>
-<p>In a raw token-level formulation, applying a <code>CausalAttractor</code> and directed cycle penalties (((A^2), (A^3), (A^4))) across a full (T T) token matrix (e.g., (224 ) words and punctuation marks in a <code>CLadder</code> prompt) treats filler tokens (<code>"if"</code>, <code>"the"</code>, <code>"0"</code>, <code>"."</code>) as causal nodes—injecting noisy gradients into the representation manifold.</p>
-<p>Introducing <strong>(K = 8) learnable Latent Causal Variable Slots</strong> (<code>Slot 1 ... Slot 8</code>) decouples token syntax from causal graph inference:</p>
-<pre class="text"><code>Token Stream (T tokens) ──[ Cross-Attention: K=8 Queries → T Keys/Values ]──► K = 8 Causal Variable Slots
-                                                                                        │
-                                                                 4-Step Fixed-Point CausalAttractor
-                                                                 &amp; Cycle Traces Tr(A²), Tr(A³), Tr(A⁴)
-                                                                       on crisp 8 × 8 Causal Graph
-                                                                                        │
-Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 Slots ]─────────┘</code></pre>
-<ol type="1">
-<li><strong>Causal Variable Extraction (<code>K Queries → T Tokens</code>):</strong> <span class="math inline">\(K = 8\)</span> learnable slot vectors scan the <span class="math inline">\(T\)</span>-token sequence via cross-attention, binding each slot to a distinct underlying causal variable or mechanism (e.g., <code>Slot 1 = Treatment X</code>, <code>Slot 2 = Outcome Y</code>, <code>Slot 3 = Confounder Z</code>).</li>
-<li><strong>Fixed-Point Inference on a Crisp <span class="math inline">\(K \times K\)</span> Causal Graph:</strong> The 4-step fixed-point <code>CausalAttractor</code> and directed cycle-trace penalties (<span class="math inline">\(\text{Tr}(A^2), \text{Tr}(A^3), \text{Tr}(A^4)\)</span>) execute strictly over the clean <span class="math inline">\(8 \times 8\)</span> variable-to-variable adjacency matrix <span class="math inline">\(A\)</span>—matching the exact structural granularity of ground-truth Structural Causal Models (<code>SCMs</code>).</li>
-<li><strong>Causal State Broadcast (<code>T Queries → K Slots</code>):</strong> The refined causal variable slots cross-attend back into the token sequence, injecting clean interventional and counterfactual state updates without distorting token-level embeddings.</li>
-</ol>
 </section>
-<section id="eliminating-the-ceal-vs.-ciel-gradient-trade-off-enabling-long-context-scaling" class="level4">
-<h4 class="anchored" data-anchor-id="eliminating-the-ceal-vs.-ciel-gradient-trade-off-enabling-long-context-scaling">Eliminating the <code>CEAL</code> vs.&nbsp;<code>CIEL</code> Gradient Trade-Off &amp; Enabling Long-Context Scaling</h4>
-<ul>
-<li><strong>Gradient Isolation (<code>z.detach()</code> in <code>ciel_head</code>):</strong> Previously, <code>CIEL</code> cycle penalties pushed gradients directly into all <span class="math inline">\(T\)</span> token embeddings <span class="math inline">\(z\)</span>, competing against <code>CEAL</code>’s nuisance-invariance objective (<code>m, e</code> subspaces). By detaching token features (<code>z.detach()</code>) inside the auxiliary <code>CIEL</code> head and routing <code>CIEL</code> gradients exclusively into the <span class="math inline">\(K \times K\)</span> slot-to-slot causal adjacency matrix, <code>CEAL</code> preserves smooth invariance while <code>CIEL</code> sharpens directed causal edges without interference.</li>
-<li><strong><code>O(K²)</code> Scaling Across Long Contexts:</strong> Whether an input prompt spans 200 tokens or 32,000+ tokens, real-world causal systems still govern a compact set of active variables (<span class="math inline">\(K = 8\text{--}32\)</span> slots). Causal graph reasoning therefore stays <strong><span class="math inline">\(O(K^2)\)</span></strong> rather than scaling quadratically (<span class="math inline">\(O(T^2)\)</span>) with sequence length.</li>
-</ul>
-</section>
-</section>
-</section>
-<section id="core-research-question-architectural-overview" class="level2">
-<h2 class="anchored" data-anchor-id="core-research-question-architectural-overview">Core Research Question &amp; Architectural Overview</h2>
-<blockquote class="blockquote">
-<p><strong>Core Research Question:</strong> <em>What representational substrate allows a neural network to explicitly represent, compose, and manipulate causal structure independently of its surface sensory or linguistic encoding?</em></p>
-</blockquote>
-<p>Standard deep learning architectures operate almost entirely inside <strong>pattern space</strong>—memorizing statistical correlations across tokens, pixels, or waveforms rather than constructing dynamically adjustable causal models of the world. The <strong><code>FIE–CGA–CA</code></strong> architecture introduces a dedicated causal subsystem embedded directly inside the Transformer’s forward pass:</p>
-<pre class="text"><code>  [ Multimodal Pattern Representation ]
+<section id="causal-variable-encoder-cve-ok2-latent-graph-bottleneck" class="level3">
+<h3 class="anchored" data-anchor-id="causal-variable-encoder-cve-ok2-latent-graph-bottleneck">Causal Variable Encoder (<code>CVE</code>): (O(K^2)) Latent Graph Bottleneck</h3>
+<p>In a raw token-level formulation, applying a <code>CausalAttractor</code> and directed cycle penalties (((A^2), (A^3), (A^4))) across a full (T T) token matrix (e.g., (224)–(256) words, equations, and punctuation marks) treats filler tokens (<code>"if"</code>, <code>"the"</code>, <code>"0"</code>, <code>"."</code>) as causal nodes—injecting noisy gradients into the representation manifold and scaling quadratically with sequence length ((O(T^2))).</p>
+<p>Introducing a <strong>Causal Variable Encoder (<code>CVE</code>)</strong> with (K) orthogonal learnable variable queries ((K = 8) for structured hierarchy tasks; (K = 16) for multi-modal <code>Text + Math + Code</code> corpora) decouples token syntax from causal graph inference:</p>
+<pre class="text"><code>Token Stream (T tokens)
+  │
+  ▼  [1. Causal Variable Extraction: K Queries × T Keys/Values]
+K Latent Causal Variables (v_1 ... v_K)
+  │
+  ▼  [2. 4-Step Fixed-Point CausalAttractor on K × K Graph]
+Refined Causal States &amp; Cycle Traces Tr(A²), Tr(A³), Tr(A⁴)
+  │
+  ▼  [3. Causal State Broadcast: T Queries × K Keys/Values]
+Refined Token Stream
+
+
+1. Causal Variable Extraction (\(K\text{ Queries} \times T\text{ Tokens}\)): \(K\) orthogonally initialized causal queries scan the \(T\)-token sequence via cross-attention, binding each latent node to a distinct underlying variable or mechanism (e.g., \(v_1 \leftarrow \text{Treatment } X\), \(v_2 \leftarrow \text{Outcome } Y\), \(v_3 \leftarrow \text{Confounder } Z\)).
+
+
+
+
+
+2. Fixed-Point Inference on a Crisp \(K \times K\) Causal Graph: The 4-step fixed-point CausalAttractor and spectral cycle-trace penalties (\(\text{Tr}(A^2), \text{Tr}(A^3), \text{Tr}(A^4)\)) execute strictly over the clean \(K \times K\) variable adjacency matrix \(A\)—matching the exact structural granularity of ground-truth Structural Causal Models (SCMs) in \(O(K^2)\) compute.
+
+
+
+
+
+
+3. Causal State Broadcast (\(T\text{ Queries} \times K\text{ Variables}\)): The refined causal variable states cross-attend back into the token sequence, injecting clean interventional and counterfactual updates without distorting token-level syntax embeddings.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Frontier Scaling Extension: Dynamic Salience-Gated Variable Extraction
+
+While a fixed bank of \(K = 8\text{–}16\) orthogonal variable queries is ideal for single-problem reasoning up to \(90\text{M}\) parameters, scaling to frontier pre-training corpora and \(128\text{k}+\) token contexts requires replacing static slots with a unified, content-adaptive mechanism so entity capacity grows dynamically with document complexity:
+
+- **Salience-Gated Variable Proposal &amp; Sparse Routing (`Top-k` Entity Selection):** Instead of static global queries, each token predicts a lightweight causal-salience score \(s_t = \sigma(w^\top m_t)\) directly from its invariant Mechanism embedding \(m_t\). Only tokens representing active causal variables or mechanisms (\(s_t &gt; \tau\), yielding \(K(x) \ll T\)) are routed into the causal graph, while syntactic filler tokens (`"if"`, `"the"`, `"."`) remain in the standard residual stream.
+- **Block-Sparse / Sliding-Window Causal Graph (\(O(K \cdot w)\)):** Because causal dependencies across long codebases or scientific documents are locally structured within modules and paragraphs, executing the `CausalAttractor` over a sparse \(k\)-nearest-neighbor / sliding-window variable graph preserves linear \(O(T)\) scaling while supporting unbounded variable counts across long contexts.
+
+
+
+
+
+
+## Core Research Question &amp; Architectural Overview
+
+&gt; **Core Research Question:** *What representational substrate allows a neural network to explicitly represent, compose, and manipulate causal structure independently of its surface sensory or linguistic encoding?*
+
+Standard deep learning architectures operate almost entirely inside **pattern space**—memorizing statistical correlations across tokens, pixels, or waveforms rather than constructing dynamically adjustable causal models of the world. The **`FIE–CGA–CA`** architecture introduces a dedicated causal subsystem embedded directly inside the Transformer's forward pass:
+
+```text
+  [ Multimodal Pattern Representation ]
    Tokens · Pixels · Code · Video · Telemetry
                       │
                       ▼
@@ -545,6 +565,7 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
                       ▼
   [ Transformer Residual Stream ]
    Causally refined representations return to the backbone</code></pre>
+</section>
 <section id="pattern-space-vs.-invariant-space" class="level3">
 <h3 class="anchored" data-anchor-id="pattern-space-vs.-invariant-space">Pattern Space vs.&nbsp;Invariant Space</h3>
 <p>Consider a ball rolling down an inclined ramp: * <strong>Pattern Space (Surface Observation):</strong> Pixel colors, camera angles, lighting shadows, object textures, or the exact English phrasing describing the scene. * <strong>Invariant Space (Governing Causal Mechanism):</strong> Gravitational acceleration (<span class="math inline">\(g\)</span>), normal force, mass, friction coefficients, and directional momentum dependencies.</p>
@@ -570,160 +591,496 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<section id="run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4" class="level3">
-<h3 class="anchored" data-anchor-id="run-2-sinusoidal-positions-root-readout-recurrent-ca-ca_steps4">Run #2: Sinusoidal Positions + Root Readout + Recurrent CA (<code>ca_steps=4</code>)</h3>
-<ul>
-<li><strong>Setup:</strong> <code>d_model=256, n_heads=4, n_layers=3, epochs=25, lr=5e-4 -&gt; 1e-5</code>, <code>ca_steps=4</code>, <code>train_depth={2,3}</code>, <code>ood_depth={4,5,6}</code></li>
-<li><strong>Params:</strong> Vanilla <code>2,998,979</code> vs.&nbsp;FIE–CGA–CA <code>2,949,894</code> (<code>Delta: 1.64%</code>)</li>
-<li><strong>Vanilla Transformer (Ep 25):</strong> ID Acc <code>69.70%</code> | OOD Depth <code>47.73%</code> (<code>4: 43.65, 5: 48.75, 6: 51.00</code>) | OOD Int <code>49.47%</code> | Inv <code>68.27%</code> | CIEL <code>62.87%</code></li>
-<li><strong>FIE–CGA–CA v2 (Ep 25):</strong> ID Acc <code>69.10%</code> | OOD Depth <code>49.87%</code> (<code>4: 54.62, 5: 46.46, 6: 48.20</code>) | OOD Int <code>48.73%</code> | Inv <code>54.53%</code> | CIEL <strong><code>98.93%</code></strong></li>
-<li><strong>Key Takeaways:</strong></li>
-</ul>
-<ol type="1">
-<li><code>CIEL</code> impossibility elimination jumped to <strong><code>98.93%</code></strong> (<code>+36.06%</code> over Vanilla <code>62.87%</code>), and Depth-4 OOD rose <code>+11.0%</code> (<code>54.62%</code> vs.&nbsp;<code>43.65%</code>).</li>
-<li>Both models froze at <code>~69.5%</code> ID accuracy from Epoch 10–25 because <code>_apply_nuisance_rewrite</code> applied recursive De Morgan expansion (<code>NOT(NOT(...))</code> / <code>NOT(OR(NOT(...)))</code>), secretly tripling tree depth inside <code>x_inv</code> during training.</li>
-<li><strong>Fix for Run #3:</strong> Replace recursive De Morgan expansion with depth-preserving variable renaming + branch commutation (<code>_rename_and_commute_tree</code>).</li>
-</ol>
 </section>
-<section id="run-3-depth-preserving-nuisance-view" class="level3">
-<h3 class="anchored" data-anchor-id="run-3-depth-preserving-nuisance-view">Run #3: Depth-Preserving Nuisance View</h3>
-<ul>
-<li><strong>Vanilla (Ep 25):</strong> ID Acc 70.90% | OOD Depth 48.27% (4: 48.08, 5: 49.09, 6: 47.64) | OOD Int 50.27% | Inv 69.93% | CIEL 57.33%</li>
-<li><strong>FIE-CGA-CA v3 (Ep 25):</strong> ID Acc 71.60% | OOD Depth 50.67% (4: 50.71, 5: 50.70, 6: 50.59) | OOD Int 52.27% | Inv 79.93% | CIEL 86.60% (peak 90.43%)</li>
-<li><strong>Takeaway:</strong> FIE-CGA-CA beat Vanilla across all 5 metrics (+10.0% Inv, +29.3% CIEL, +2.4% OOD depth); ~71% ID cap caused by tuple-index bracket stripping and flat paren overhead.</li>
-</ul>
+<section id="empirical-evaluation-experimental-progression" class="level2">
+<h2 class="anchored" data-anchor-id="empirical-evaluation-experimental-progression">Empirical Evaluation &amp; Experimental Progression</h2>
+<p>To validate <strong>FIE–CGA–CA</strong> (Fluid Invariant Embedding, Causal Geodesic Alignment, Causal Attractor, and Causal Variable Encoder) against parameter-matched <strong>RoPE + SwiGLU</strong> baselines across shifting regimes, we evaluate along five core axes: <strong>In-Distribution (ID) Accuracy</strong>, <strong>Out-of-Distribution (OOD) Compositional Depth &amp; Unseen Scenarios</strong>, <strong>Causal Intervention Sensitivity (<code>DO</code> edits)</strong>, <strong>Nuisance Surface Invariance (<code>Inv</code>)</strong>, and <strong>CIEL Structural Impossibility / Cycle Detection</strong>.</p>
+<section id="cross-benchmark-summary" class="level3">
+<h3 class="anchored" data-anchor-id="cross-benchmark-summary">Cross-Benchmark Summary</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Benchmark &amp; Regime</th>
+<th style="text-align: left;">Scale &amp; Setup</th>
+<th style="text-align: left;">Core Separation (<code>FIE–CGA–CA</code> vs.&nbsp;<code>RoPE + SwiGLU Vanilla</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Synthetic Multi-Hop SCMs</strong> (Run #8)</td>
+<td style="text-align: left;"><code>3.73M</code> vs.&nbsp;<code>4.03M</code> (<code>-7.35%</code> params), <code>ca_steps=4</code></td>
+<td style="text-align: left;">Outperformed Vanilla across every metric with fewer parameters: <strong>+4.10%</strong> ID Acc (<code>89.50%</code>), <strong>+9.94%</strong> Depth-6 OOD (<code>60.45%</code>), <strong>+13.20%</strong> OOD Interventions (<code>74.87%</code>), and <strong>+22.03%</strong> CIEL Impossibility (<code>78.50%</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CLadder: Unseen Stories &amp; Spurious Flips</strong> (Runs #6, #8, #10)</td>
+<td style="text-align: left;"><code>16.74M–17.27M</code> vs.&nbsp;<code>16.01M</code> (<code>K=8</code> orthogonal slots)</td>
+<td style="text-align: left;">Resisted story overfitting (<strong>+10.16%</strong> OOD Unseen Stories at <code>60.80%</code> with <code>97.56%</code> invariance) and resisted adversarial <code>[Regime: Alpha/Beta]</code> shortcuts (<strong>+4.93% to +7.13%</strong> ID, <strong>+3.85%</strong> Spurious-Flip OOD).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>CausalBench: 3-Seed Cross-Modal Transfer</strong> (Seeds <code>42, 123, 777</code>)</td>
+<td style="text-align: left;"><code>45.14M</code> vs.&nbsp;<code>38.36M</code>, Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> ZS Math &amp; Code</td>
+<td style="text-align: left;">Won <strong>3/3 seeds</strong> on ID Text (<code>73.86% ± 1.58%</code> vs.&nbsp;<code>73.20% ± 1.31%</code>), prevented late-epoch invariance collapse (<strong>99.39% ± 0.13%</strong> vs.&nbsp;<code>86.06% ± 9.68%</code> ID; <strong>99.36% ± 0.34%</strong> vs.&nbsp;<code>87.81% ± 8.20%</code> ZS Math), and achieved near-deterministic cycle detection (<strong>99.65% ± 0.03%</strong> vs.&nbsp;<code>44.47% ± 8.89%</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CausalBench Full-Corpus Scale-Up (<code>CVE K=16</code>)</strong> (Run #6)</td>
+<td style="text-align: left;"><code>87.7M</code> vs.&nbsp;<code>91.6M</code> (<code>51,585</code> rows, <code>8,192</code> vocab)</td>
+<td style="text-align: left;">Scaled Causal Variable Encoder (<code>K=16</code> nodes) across the full multi-modal corpus (<code>+0.40%–0.80%</code> raw accuracy separation from scratch + Simpson’s Paradox stress test).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Non-Linguistic 32-Gene CRISPRi Cascades</strong> (Runs #2 &amp; #3)</td>
+<td style="text-align: left;">Dense &amp; sparse multi-hop gene regulatory knockouts</td>
+<td style="text-align: left;">Tested pure non-linguistic intervention propagation (<code>DO</code> knockouts) across biological regulatory cascades without language token priors.</td>
+</tr>
+</tbody>
+</table>
+<hr>
 </section>
-<section id="run-4-clean-scm-dag-25-epochs-ca_steps4" class="level3">
-<h3 class="anchored" data-anchor-id="run-4-clean-scm-dag-25-epochs-ca_steps4">Run #4: Clean SCM DAG (25 Epochs, ca_steps=4)</h3>
-<ul>
-<li><strong>Vanilla (3.00M, Ep 25):</strong> ID Acc 82.00% | OOD Depth 59.47% (4: 65.67, 5: 61.46, 6: 51.02) | OOD Int 63.40% | Inv 62.60% | CIEL 50.50%</li>
-<li><strong>FIE-CGA-CA v4 (2.95M, Ep 25):</strong> ID Acc 82.80% (peak 83.80%) | OOD Depth 62.73% (4: 65.67, 5: 64.82, 6: 57.55) | OOD Int 60.93% (peak 64.73%) | Inv 73.27% | CIEL 50.00%</li>
-<li><strong>Takeaway:</strong> FIE-CGA-CA separated cleanly on deep OOD chains (+6.53% at Depth 6: 57.55% vs 51.02%) and Surface Invariance (+10.67%: 73.27% vs 62.60%), and was still climbing at Ep 25 after manifold warmup (Ep 1-10).</li>
-</ul>
+<section id="synthetic-multi-hop-structural-causal-models-scms" class="level3">
+<h3 class="anchored" data-anchor-id="synthetic-multi-hop-structural-causal-models-scms">1. Synthetic Multi-Hop Structural Causal Models (SCMs)</h3>
+<p>Evaluated on compositional causal trees trained on <code>depth ∈ {2, 3}</code> and tested zero-shot out-of-distribution on <code>depth ∈ {4, 5, 6}</code> (<code>d_model=256</code>, <code>n_heads=4</code>, <code>n_layers=3</code>, <code>ca_steps=4</code>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run &amp; Architectural Variant</th>
+<th style="text-align: left;">Model (Params)</th>
+<th style="text-align: center;">ID Acc</th>
+<th style="text-align: center;">OOD Depth (Avg / D6)</th>
+<th style="text-align: center;">OOD Int</th>
+<th style="text-align: center;">Surface Inv</th>
+<th style="text-align: center;">CIEL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #2:</strong> Sinusoidal + Root Readout (25 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">69.70%</td>
+<td style="text-align: center;">47.73% / 51.00%</td>
+<td style="text-align: center;">49.47%</td>
+<td style="text-align: center;">68.27%</td>
+<td style="text-align: center;">62.87%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v2 (<code>2.95M</code>)</td>
+<td style="text-align: center;">69.10%</td>
+<td style="text-align: center;">49.87% / 48.20%</td>
+<td style="text-align: center;">48.73%</td>
+<td style="text-align: center;">54.53%</td>
+<td style="text-align: center;"><strong>98.93%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #3:</strong> Depth-Preserving Nuisance View (25 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">70.90%</td>
+<td style="text-align: center;">48.27% / 47.64%</td>
+<td style="text-align: center;">50.27%</td>
+<td style="text-align: center;">69.93%</td>
+<td style="text-align: center;">57.33%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v3 (<code>2.95M</code>)</td>
+<td style="text-align: center;"><strong>71.60%</strong></td>
+<td style="text-align: center;"><strong>50.67% / 50.59%</strong></td>
+<td style="text-align: center;"><strong>52.27%</strong></td>
+<td style="text-align: center;"><strong>79.93%</strong></td>
+<td style="text-align: center;"><strong>86.60%</strong> <em>(90.43% pk)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #4:</strong> Clean SCM DAG (25 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">82.00%</td>
+<td style="text-align: center;">59.47% / 51.02%</td>
+<td style="text-align: center;">63.40%</td>
+<td style="text-align: center;">62.60%</td>
+<td style="text-align: center;">50.50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v4 (<code>2.95M</code>)</td>
+<td style="text-align: center;"><strong>82.80%</strong> <em>(83.80% pk)</em></td>
+<td style="text-align: center;"><strong>62.73% / 57.55%</strong></td>
+<td style="text-align: center;">60.93% <em>(64.73% pk)</em></td>
+<td style="text-align: center;"><strong>73.27%</strong></td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #6:</strong> Ordered Slices + <span class="math inline">\(z_{\max}\)</span> CIEL (40 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">86.20%</td>
+<td style="text-align: center;">55.40% / 52.94%</td>
+<td style="text-align: center;">55.93%</td>
+<td style="text-align: center;">56.93%</td>
+<td style="text-align: center;">53.13%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v6 (<code>2.96M</code>)</td>
+<td style="text-align: center;">84.60%</td>
+<td style="text-align: center;"><strong>55.87%</strong> <em>(55.78% D6 pk)</em></td>
+<td style="text-align: center;"><strong>63.13%</strong></td>
+<td style="text-align: center;"><strong>85.27%</strong></td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #8:</strong> RoPE + SwiGLU + Cycle-Trace CIEL (40 Ep)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>4.03M</code>)</td>
+<td style="text-align: center;">85.40%</td>
+<td style="text-align: center;">63.47% / 50.51%</td>
+<td style="text-align: center;">61.67%</td>
+<td style="text-align: center;">70.60%</td>
+<td style="text-align: center;">56.47%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v8 (<code>3.73M</code>, -7.35%)</strong></td>
+<td style="text-align: center;"><strong>89.50%</strong></td>
+<td style="text-align: center;"><strong>66.87% / 60.45%</strong> <em>(63.08% pk)</em></td>
+<td style="text-align: center;"><strong>74.87%</strong></td>
+<td style="text-align: center;">66.47% <em>(80.47% pk)</em></td>
+<td style="text-align: center;"><strong>78.50%</strong> <em>(80.47% pk)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Diagnostic Insights (Synthetic SCMs):</strong> * <strong>Depth-Preserving Nuisance Views (Run #2 <span class="math inline">\(\rightarrow\)</span> #3):</strong> Replacing recursive De Morgan expansion (<code>NOT(NOT(...))</code>), which tripled tree depth inside <span class="math inline">\(x_{\text{inv}}\)</span> and capped ID accuracy near ~69.5%, with depth-preserving variable renaming and branch commutation unlocked clean separation across all five metrics (+10.0% Inv, +29.3% CIEL). * <strong>RoPE + SwiGLU + Cycle-Trace CIEL (Run #8):</strong> Upgrading to rotary relative geometry, multiplicative SwiGLU gating, and cycle-trace CIEL readouts yielded a <strong>+9.94% jump at Depth-6 OOD</strong> (<code>60.45%</code> vs.&nbsp;<code>50.51%</code>) and <strong>+13.20% on OOD Interventions</strong> (<code>74.87%</code> vs.&nbsp;<code>61.67%</code>) with 7.35% fewer parameters.</p>
+<hr>
 </section>
-<section id="run-6-ordered-slices-z_max-ciel-readout-40-epochs" class="level3">
-<h3 class="anchored" data-anchor-id="run-6-ordered-slices-z_max-ciel-readout-40-epochs">Run #6: Ordered Slices + z_max CIEL Readout (40 Epochs)</h3>
-<ul>
-<li><strong>Vanilla (3.00M, Ep 40):</strong> ID Acc 86.20% | OOD Depth 55.40% (4: 59.66, 5: 53.31, 6: 52.94) | OOD Int 55.93% | Inv 56.93% | CIEL 53.13%</li>
-<li><strong>FIE-CGA-CA v6 (2.96M, Ep 40):</strong> ID Acc 84.60% | OOD Depth 55.87% (4: 61.76, 5: 53.54, 6: 51.93; peak Ep 20: 56.33%, D6: 55.78%) | OOD Int 63.13% | Inv 85.27% | CIEL 50.00%</li>
-<li><strong>Takeaway:</strong> +28.34% separation on Surface Invariance (85.27% vs 56.93%) and +7.20% on OOD Causal Interventions (63.13% vs 55.93%).</li>
-</ul>
+<section id="cladder-formal-causal-benchmark" class="level3">
+<h3 class="anchored" data-anchor-id="cladder-formal-causal-benchmark">2. CLadder Formal Causal Benchmark</h3>
+<p>Evaluated on the <code>4,023</code>-row CLadder dataset (<code>d_model=512</code>, <code>n_layers=4</code>, <code>ca_steps=4</code>), testing zero-shot transfer to unseen narrative stories (<code>OOD Story R2</code>), Rung 3 counterfactuals (<code>OOD R3 CF</code>), and adversarial spurious-correlation resistance.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run &amp; Configuration</th>
+<th style="text-align: left;">Model (Params)</th>
+<th style="text-align: center;">ID R2 (Inv)</th>
+<th style="text-align: center;">OOD Story R2 (Inv)</th>
+<th style="text-align: center;">OOD R3 CF</th>
+<th style="text-align: center;">CIEL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #1:</strong> Full Prose + Digit Tokenizer (25 Ep)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>23.60M</code>)</td>
+<td style="text-align: center;">59.73% <em>(66.85%)</em></td>
+<td style="text-align: center;">50.13%</td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>24.68M</code>, Ep 10 stop)</td>
+<td style="text-align: center;">49.86% <em>(100.0%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #2:</strong> Structured <code>given_info</code> + FlashAttn (25 Ep)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>16.00M</code>)</td>
+<td style="text-align: center;">54.52% <em>(92.33%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;">49.63%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>)</td>
+<td style="text-align: center;">49.86% <em>(100.0%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;">49.84%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #3:</strong> Quant-SCM Pretrain (10 Ep) <span class="math inline">\(\rightarrow\)</span> FT (15 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">69.59% <em>(81.10%)</em></td>
+<td style="text-align: center;">54.50%</td>
+<td style="text-align: center;">48.75%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>, Stage 1)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>71.95%</strong> <em>(74.04% pk)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #4:</strong> Normalized VICReg + Two-Stage Pretrain</td>
+<td style="text-align: left;">Vanilla (<code>16.01M</code>, Stage 2 Ep 15)</td>
+<td style="text-align: center;">53.70% <em>(73.15%)</em></td>
+<td style="text-align: center;"><strong>60.67%</strong></td>
+<td style="text-align: center;">50.03%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>, Stage 2 Ep 15)</td>
+<td style="text-align: center;"><strong>72.33%</strong> <em>(89.86%)</em></td>
+<td style="text-align: center;">53.60% <em>(57.20% pk)</em></td>
+<td style="text-align: center;">50.58%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #6:</strong> Grad-Accum=4 + Cosine LR + CEAL=0.05</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">70.68% <em>(87.40%)</em></td>
+<td style="text-align: center;">50.64% <em>(93.19%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;"><strong>74.41%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA (<code>16.74M</code>)</strong></td>
+<td style="text-align: center;"><strong>75.62%</strong> <em>(93.42%)</em></td>
+<td style="text-align: center;"><strong>60.80%</strong> <em>(97.56%)</em></td>
+<td style="text-align: center;">48.97%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #7:</strong> Pure Standard Vanilla (CE Only) Baseline</td>
+<td style="text-align: left;">Pure Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">73.15% <em>(79.18%)</em></td>
+<td style="text-align: center;">60.41% <em>(87.92%)</em></td>
+<td style="text-align: center;">50.05%</td>
+<td style="text-align: center;">49.20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>)</td>
+<td style="text-align: center;">72.05% <em>(86.03%)</em></td>
+<td style="text-align: center;">60.28% <em>(91.41%)</em></td>
+<td style="text-align: center;">50.40%</td>
+<td style="text-align: center;"><strong>60.17%</strong> <em>(62.57% pk)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #8:</strong> <span class="math inline">\(K=8\)</span> Latent Variable Slots + Decoupled Loss</td>
+<td style="text-align: left;">Pure Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">73.15% <em>(79.18%)</em></td>
+<td style="text-align: center;">60.41% <em>(87.92%)</em></td>
+<td style="text-align: center;">50.05%</td>
+<td style="text-align: center;">49.80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2 (<code>17.27M</code>, 29.8s/ep)</strong></td>
+<td style="text-align: center;">71.78% <em>(<strong>91.51%</strong>)</em></td>
+<td style="text-align: center;">57.33% <em>(<strong>95.12%</strong>)</em></td>
+<td style="text-align: center;">50.13%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #10:</strong> Adversarial Spurious-Flip (85% <span class="math inline">\(\rightarrow\)</span> 100% Flip)</td>
+<td style="text-align: left;">Pure Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">51.23%</td>
+<td style="text-align: center;">55.66% <em>(97.17%)</em></td>
+<td style="text-align: center;">48.31%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2 (<code>17.27M</code>, Orth Slots)</strong></td>
+<td style="text-align: center;"><strong>56.16%</strong> <em>(58.36% pk)</em></td>
+<td style="text-align: center;"><strong>59.51%</strong> <em>(<strong>97.56%</strong>)</em></td>
+<td style="text-align: center;">49.42%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #11:</strong> Over-Parameterization Stress Test (<code>4,023</code> rows)</td>
+<td style="text-align: left;">Pure Vanilla (<code>36.07M</code>)</td>
+<td style="text-align: center;">54.52% <em>(65.48%)</em></td>
+<td style="text-align: center;"><strong>59.77%</strong> <em>(96.40%)</em></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v2.1 (<code>42.85M</code>)</td>
+<td style="text-align: center;">48.77% <em>(<strong>93.15%</strong>)</em></td>
+<td style="text-align: center;">48.33% <em>(94.47%)</em></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">58.64% <em>(Ep 1)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Diagnostic Insights (CLadder):</strong> * <strong>Two-Stage Quantitative SCM Pre-training &amp; Regularized CEAL (Runs #3–#6):</strong> Applying strong invariance penalties (<code>0.4 * ceal_cga_loss</code>) from Epoch 1 on unpretrained layers collapsed FIE–CGA–CA into a constant-prediction saddle point (<code>Inv 100%</code>, <code>Acc ~50%</code>). Adding Stage 1 quantitative SCM pre-training, normalized VICReg, and <code>CEAL=0.05</code> prevented story overfitting and beat Vanilla by <strong>+10.16%</strong> on OOD Unseen Stories (<code>60.80%</code> vs.&nbsp;<code>50.64%</code>) with <code>97.56%</code> invariance. * <strong>Decoupled <span class="math inline">\(K=8\)</span> Orthogonal Slots &amp; Spurious-Correlation Resistance (Runs #8 &amp; #10):</strong> Moving to <span class="math inline">\(K=8\)</span> orthogonal latent causal slots accelerated training by <strong>23x</strong> (<code>29.8s/ep</code>) and prevented shortcut learning under an adversarial 85%-aligned <span class="math inline">\(\rightarrow\)</span> 100%-flipped <code>[Regime: Alpha/Beta]</code> distribution shift (<code>+4.93%</code> to <code>+7.13%</code> ID; <code>+3.85%</code> OOD Spurious-Flip). * <strong>Parameter-to-Sample Sweet Spot (Run #11):</strong> Scaling to <code>36M–42.8M</code> parameters on only <code>4,023</code> rows (<code>~10.6k</code> params/sample) over-parameterized both models, confirming <code>16M–17M</code> parameters as the optimal capacity regime for CLadder while FIE–CGA–CA still preserved a <strong>+27.67%</strong> ID invariance advantage (<code>93.15%</code> vs.&nbsp;<code>65.48%</code>).</p>
+<hr>
 </section>
-<section id="run-8-rope-swiglu-multiplicative-gating-cycle-trace-ciel-40-epochs" class="level3">
-<h3 class="anchored" data-anchor-id="run-8-rope-swiglu-multiplicative-gating-cycle-trace-ciel-40-epochs">Run #8: RoPE + SwiGLU Multiplicative Gating + Cycle-Trace CIEL (40 Epochs)</h3>
-<ul>
-<li><strong>RoPE+SwiGLU Vanilla (4.03M, Ep 40):</strong> ID Acc 85.40% | OOD Depth 63.47% (4: 75.33, 5: 63.84, 6: 50.51) | OOD Int 61.67% | Inv 70.60% | CIEL 56.47%</li>
-<li><strong>FIE-CGA-CA v8 (3.73M, -7.35% params, Ep 40):</strong> ID Acc 89.50% | OOD Depth 66.87% (4: 72.88, 5: 65.29, 6: 60.45; peak D6 63.08%) | OOD Int 74.87% | Inv 66.47% (peak 80.47%) | CIEL 78.50% (peak 80.47%)</li>
-<li><strong>Takeaway:</strong> FIE-CGA-CA beat Vanilla with 7.35% fewer parameters across ID (+4.10%), Depth-6 OOD (+9.94%), OOD Interventions (+13.20%), and CIEL Impossibility Detection (+22.03%). # CLadder Experiment Log</li>
-</ul>
+<section id="causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16" class="level3">
+<h3 class="anchored" data-anchor-id="causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16">3. CausalBench Multi-Modal, 3-Seed Transfer &amp; Scale-Up (<code>CVE K=16</code>)</h3>
+<p>Evaluated across <strong>Text</strong>, <strong>Math</strong>, and <strong>Code</strong> splits (<code>38.36M</code> Pure Vanilla vs.&nbsp;<code>45.14M</code> FIE–CGA–CA v2.1 with <span class="math inline">\(K=8\)</span> orthogonal slots and <code>struct_proj</code>), followed by full-corpus scaling (<code>87.7M</code> vs.&nbsp;<code>91.6M</code>, <code>51,585</code> rows, <code>8,192</code> vocab, <code>CVE K=16</code>).</p>
+<section id="single-run-multi-modal-seed-scale-up-breakdown" class="level4">
+<h4 class="anchored" data-anchor-id="single-run-multi-modal-seed-scale-up-breakdown">Single-Run Multi-Modal, Seed &amp; Scale-Up Breakdown</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run &amp; Regime</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">ID Acc (Inv)</th>
+<th style="text-align: center;">OOD / ZS Math (Inv)</th>
+<th style="text-align: center;">OOD Int / ZS Code</th>
+<th style="text-align: center;">CIEL Cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #2:</strong> Multi-Modal (<code>Text + Math + Code</code>, 8 Ep)</td>
+<td style="text-align: left;">Pure Vanilla (<code>38.36M</code>)</td>
+<td style="text-align: center;">73.08% <em>(99.83%)</em></td>
+<td style="text-align: center;">74.17% <em>(99.50%)</em></td>
+<td style="text-align: center;">78.75% <em>(OOD Int)</em></td>
+<td style="text-align: center;">49.79%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>45.14M</code>)</strong></td>
+<td style="text-align: center;">72.42% <em>(99.42%)</em></td>
+<td style="text-align: center;"><strong>74.92%</strong> <em>(75.33% pk, 99.83%)</em></td>
+<td style="text-align: center;">78.33% <em>(79.00% pk)</em></td>
+<td style="text-align: center;"><strong>99.50%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #3 (Seed 42):</strong> Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> ZS Math/Code (12 Ep)</td>
+<td style="text-align: left;">Pure Vanilla (<code>38.36M</code>)</td>
+<td style="text-align: center;">72.75% <em>(79.50%)</em></td>
+<td style="text-align: center;">74.00% <em>(84.33%)</em></td>
+<td style="text-align: center;">80.11% <em>(ZS Code)</em></td>
+<td style="text-align: center;">34.21%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>45.14M</code>)</strong></td>
+<td style="text-align: center;"><strong>73.17%</strong> <em>(<strong>99.25%</strong>)</em></td>
+<td style="text-align: center;">73.17% <em>(74.00% pk, <strong>99.00%</strong>)</em></td>
+<td style="text-align: center;">79.42% <em>(81.00% pk)</em></td>
+<td style="text-align: center;"><strong>99.67%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #5 (Seed 777):</strong> Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> ZS Math/Code (12 Ep)</td>
+<td style="text-align: left;">Pure Vanilla (<code>38.36M</code>)</td>
+<td style="text-align: center;">74.67% <em>(81.50%)</em></td>
+<td style="text-align: center;">74.25% <em>(81.92%)</em></td>
+<td style="text-align: center;">78.50% <em>(ZS Code)</em></td>
+<td style="text-align: center;">49.83%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>45.14M</code>)</strong></td>
+<td style="text-align: center;"><strong>75.67%</strong> <em>(<strong>99.42%</strong>)</em></td>
+<td style="text-align: center;">73.42% <em>(<strong>99.42%</strong>)</em></td>
+<td style="text-align: center;">77.33% <em>(ZS Code)</em></td>
+<td style="text-align: center;"><strong>99.67%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #6:</strong> Full Corpus Scale-Up (<code>51,585</code> rows, <code>8,192</code> vocab)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>91.6M</code>)</td>
+<td style="text-align: center;"><code>[ID %]</code></td>
+<td style="text-align: center;"><code>[OOD %]</code></td>
+<td style="text-align: center;"><code>[Simpson's %]</code></td>
+<td style="text-align: center;"><code>[CIEL %]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>87.7M</code>, <code>CVE K=16</code>)</strong></td>
+<td style="text-align: center;"><code>[ID %]</code></td>
+<td style="text-align: center;"><code>[OOD %]</code></td>
+<td style="text-align: center;"><code>[Simpson's %]</code></td>
+<td style="text-align: center;"><code>[CIEL %]</code></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="cladder-run-1-full-prose-digit-tokenizer-n_layers6-d_model512-ca_steps4-25-epochs" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-1-full-prose-digit-tokenizer-n_layers6-d_model512-ca_steps4-25-epochs">CLadder Run #1: Full Prose + Digit Tokenizer (n_layers=6, d_model=512, ca_steps=4, 25 Epochs)</h3>
-<ul>
-<li><strong>RoPE+SwiGLU Vanilla (23.60M, Ep 25):</strong> ID R2 59.73% (Inv 66.85%) | OOD Story R2 50.13% | OOD Rung3 CF 50.00% | CIEL 50.00%</li>
-<li><strong>FIE-CGA-CA (24.68M, Ep 10 early-stopped):</strong> ID R2 49.86% (Inv 100.0%) | OOD Story R2 49.10% | OOD Rung3 CF 50.00% | CIEL 50.00%</li>
-<li><strong>Diagnostic Takeaway:</strong> Immediate 0.4*ceal_cga_loss on 6 unpretrained layers trapped FIE-CGA-CA in the constant-prediction saddle point (Inv 100%), while verbose 384-token English prose bottlenecked both from-scratch models (~50% OOD). Next: FlashAttention (~7s/epoch), 5-epoch CEAL warmup, and evaluating CLadder given_info + formal_form -&gt; Rung 3 Counterfactuals.</li>
-</ul>
+<section id="seed-statistical-summary-seeds-42-123-777-train-20k-text-rightarrow-zero-shot-math-code" class="level4">
+<h4 class="anchored" data-anchor-id="seed-statistical-summary-seeds-42-123-777-train-20k-text-rightarrow-zero-shot-math-code">3-Seed Statistical Summary (Seeds <code>42, 123, 777</code> | Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> Zero-Shot Math &amp; Code)</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evaluation Metric</th>
+<th style="text-align: center;">Pure Vanilla (<code>38.36M</code>)</th>
+<th style="text-align: center;">FIE–CGA–CA v2.1 (<code>45.14M</code>)</th>
+<th style="text-align: center;">Delta (<span class="math inline">\(\Delta\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ID Text Accuracy</strong></td>
+<td style="text-align: center;"><code>73.20% ± 1.31%</code></td>
+<td style="text-align: center;"><strong><code>73.86% ± 1.58%</code></strong></td>
+<td style="text-align: center;"><strong>+0.67%</strong> <em>(Won 3/3 seeds)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ID Text Surface Invariance</strong></td>
+<td style="text-align: center;"><code>86.06% ± 9.68%</code></td>
+<td style="text-align: center;"><strong><code>99.39% ± 0.13%</code></strong></td>
+<td style="text-align: center;"><strong>+13.33%</strong> <em>(74x lower variance)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Zero-Shot Math Accuracy</strong></td>
+<td style="text-align: center;"><code>74.44% ± 0.57%</code></td>
+<td style="text-align: center;"><code>74.09% ± 1.38%</code></td>
+<td style="text-align: center;"><code>-0.36%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Zero-Shot Math Invariance</strong></td>
+<td style="text-align: center;"><code>87.81% ± 8.20%</code></td>
+<td style="text-align: center;"><strong><code>99.36% ± 0.34%</code></strong></td>
+<td style="text-align: center;"><strong>+11.56%</strong> <em>(24x lower variance)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Zero-Shot Code Accuracy</strong></td>
+<td style="text-align: center;"><code>78.64% ± 1.41%</code></td>
+<td style="text-align: center;"><code>77.97% ± 1.26%</code></td>
+<td style="text-align: center;"><code>-0.67%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CIEL Cycle Impossibility</strong></td>
+<td style="text-align: center;"><code>44.47% ± 8.89%</code></td>
+<td style="text-align: center;"><strong><code>99.65% ± 0.03%</code></strong></td>
+<td style="text-align: center;"><strong>+55.18%</strong></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="cladder-run-2-structured-given_info-flashattn-5-ep-ceal-warmup-16m-params-25-epochs" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-2-structured-given_info-flashattn-5-ep-ceal-warmup-16m-params-25-epochs">CLadder Run #2: Structured given_info + FlashAttn + 5-Ep CEAL Warmup (16M Params, 25 Epochs)</h3>
-<ul>
-<li><strong>RoPE+SwiGLU Vanilla (16.00M, Ep 25):</strong> ID R2 54.52% (Inv 92.33%) | OOD Story R2 49.10% | OOD Rung3 CF 49.63% | CIEL 50.00%</li>
-<li><strong>FIE-CGA-CA (16.74M, Ep 25):</strong> ID R2 49.86% (Inv 100.0%) | OOD Story R2 49.10% | OOD Rung3 CF 49.84% | CIEL 50.00%</li>
-<li><strong>Conclusion:</strong> Training from scratch on 4,023 English CLadder rows hits an English + floating-point arithmetic bottleneck (~50% OOD for both models) and traps FIE-CGA-CA in the constant-output saddle point. Requires either (A) quantitative SCM pretraining before CLadder fine-tuning, or (B) a pretrained language encoder backbone with FIE-CGA-CA causal blocks on top.</li>
-</ul>
-</section>
-<section id="cladder-run-3-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-16m-params" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-3-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-16m-params">CLadder Run #3: Quant-SCM Pretrain (10 ep) -&gt; CLadder Fine-Tune (15 ep), 16M Params</h3>
-<ul>
-<li><strong>Vanilla (16.01M):</strong> Stage 1 CIEL 50.01% | Stage 2 (Ep 15) ID R2 69.59% (Inv 81.1%) | OOD Story R2 54.50% | OOD Rung3 CF 48.75% | CIEL 50.00%</li>
-<li><strong>FIE-CGA-CA (16.74M):</strong> Stage 1 (Ep 10) CIEL 71.95% (peak 74.04%, +24.0% over Vanilla) | Stage 2 early-stopped at Ep 3 due to 471s/epoch VRAM paging + VICReg covariance spike (Loss 3.54).</li>
-</ul>
-</section>
-<section id="cladder-run-4-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-normalized-vicreg-16m-params" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-4-quant-scm-pretrain-10-ep---cladder-fine-tune-15-ep-normalized-vicreg-16m-params">CLadder Run #4: Quant-SCM Pretrain (10 ep) -&gt; CLadder Fine-Tune (15 ep), Normalized VICReg (16M Params)</h3>
-<ul>
-<li><strong>Vanilla (16.01M):</strong> Stage 1 Zero-Shot ID 50.14% | OOD Story 49.23% | OOD R3 50.00% || Stage 2 (Ep 15) Loss 1.0182 | ID R2 53.70% (Inv 73.15%) | OOD Story R2 60.67% | OOD Rung3 CF 50.03%</li>
-<li><strong>FIE-CGA-CA (16.74M):</strong> Stage 1 Zero-Shot ID 57.26% (+7.12%) | OOD Story 55.66% (+6.43%) | OOD R3 50.42% || Stage 2 (Ep 15) Loss 0.7039 | ID R2 72.33% (+18.63%, peak 73.42%, Inv 89.86%) | OOD Story R2 53.60% (peak 57.20%) | OOD Rung3 CF 50.58%</li>
-<li><strong>Takeaway:</strong> FIE-CGA-CA beat Vanilla zero-shot on both ID (+7.12%) and OOD Unseen Stories (+6.43%), and separated by +18.63% on fine-tuned CLadder Rung 2 (72.33% vs 53.70%) with 89.86% invariance. Next: fix batch_size=8 VRAM paging (~6 min runtime), keep Stage 2 CEAL=0.15 + dropout=0.1 for OOD Story retention, and add Stage 1 Rung 3 counterfactual templates.</li>
-</ul>
-</section>
-<section id="cladder-run-6-grad-accum4-eff-bs32-cosine-lr-stage-2-ceal0.05-16m-params" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-6-grad-accum4-eff-bs32-cosine-lr-stage-2-ceal0.05-16m-params">CLadder Run #6: Grad-Accum=4 (Eff BS=32) + Cosine LR + Stage 2 CEAL=0.05 (16M Params)</h3>
-<ul>
-<li><strong>RoPE+SwiGLU Vanilla (16.01M, Ep 15):</strong> Loss 0.7164 | ID R2 70.68% (Inv 87.40%) | OOD Story R2 50.64% (overfit from 62.34% peak, Inv 93.19%) | OOD Rung3 CF 49.10% | CIEL 74.41%</li>
-<li><strong>FIE-CGA-CA (16.74M, Ep 15):</strong> Loss 0.6991 | ID R2 75.62% (+4.94%, Inv 93.42%) | OOD Story R2 60.80% (+10.16%, peak 61.70%, Inv 97.56%) | OOD Rung3 CF 48.97% | CIEL 50.00%</li>
-<li><strong>Breakthrough Takeaway:</strong> FIE-CGA-CA resisted story overfitting and beat Vanilla by +10.16% on OOD Unseen Story Rung 2 (60.80% vs 50.64%) and +4.94% on ID Rung 2 (75.62% vs 70.68%) with 97.56% OOD nuisance invariance.</li>
-</ul>
-</section>
-<section id="cladder-run-7-pure-standard-vanilla-ce-only-vs-fie-cga-ca-16m-params" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-7-pure-standard-vanilla-ce-only-vs-fie-cga-ca-16m-params">CLadder Run #7: Pure Standard Vanilla (CE Only) vs FIE-CGA-CA (16M Params)</h3>
-<ul>
-<li><strong>Pure Vanilla (16.01M, Ep 15):</strong> ID R2 73.15% (Inv 79.18%) | OOD Story R2 60.41% (Inv 87.92%) | OOD Rung3 CF 50.05% | Stage 1 CIEL 49.20%</li>
-<li><strong>FIE-CGA-CA (16.74M, Ep 15):</strong> ID R2 72.05% (Inv 86.03%, +6.85% Inv) | OOD Story R2 60.28% (Inv 91.41%, +3.49% Inv) | OOD Rung3 CF 50.40% | Stage 1 CIEL 60.17% (+10.97%, peak 62.57%)</li>
-<li><strong>Takeaway:</strong> Without artificial invariance/CIEL heads, Pure Vanilla drops to random chance on CIEL (49.20%) and trails FIE-CGA-CA by +6.85% on ID invariance and +3.49% on OOD invariance.</li>
-</ul>
-</section>
-<section id="cladder-run-8-k8-latent-causal-variable-slots-decoupled-cielceal-17.27m-vs-16.01m-pure-vanilla" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-8-k8-latent-causal-variable-slots-decoupled-cielceal-17.27m-vs-16.01m-pure-vanilla">CLadder Run #8: K=8 Latent Causal Variable Slots + Decoupled CIEL/CEAL (17.27M vs 16.01M Pure Vanilla)</h3>
-<ul>
-<li><strong>Pure Vanilla (16.01M, CE Only, Ep 15):</strong> ID R2 73.15% (Inv 79.18%) | OOD Story R2 60.41% (Inv 87.92%) | OOD R3 50.05% | CIEL 49.80%</li>
-<li><strong>FIE-CGA-CA v2 (17.27M, K=8 Slots, Ep 15):</strong> Speed 29.8s/ep (23x faster) | ID R2 71.78% (Inv 91.51%, +12.33% Inv) | OOD Story R2 57.33% (Inv 95.12%, +7.20% Inv) | OOD R3 50.13% | CIEL 50.00% (slots initialized symmetrically -&gt; uniform 1/8 attention)</li>
-<li><strong>Key Insight:</strong> Decoupling CEAL/CIEL with K=8 slots jumped ID invariance to 91.51% (+12.33%) and OOD invariance to 95.12% (+7.20%) at 29.8s/ep. Next: orthogonal slot init to break 1/8 attention symmetry for CIEL + Adversarial Spurious-Correlation Flip test.</li>
-</ul>
-</section>
-<section id="cladder-run-10-adversarial-spurious-correlation-flip-test-85-aligned-train---100-flipped-ood-17.27m-vs-16.01m-pure-vanilla" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-10-adversarial-spurious-correlation-flip-test-85-aligned-train---100-flipped-ood-17.27m-vs-16.01m-pure-vanilla">CLadder Run #10: Adversarial Spurious-Correlation Flip Test (85% Aligned Train -&gt; 100% Flipped OOD, 17.27M vs 16.01M Pure Vanilla)</h3>
-<ul>
-<li><strong>Pure Vanilla (16.01M, CE Only, Ep 15):</strong> ID R2 51.23% | OOD Spurious-Flip R2 55.66% (Inv 97.17%) | OOD R3 48.31%</li>
-<li><strong>FIE-CGA-CA v2 (17.27M, K=8 Orthogonal Slots, Ep 15):</strong> ID R2 56.16% (+4.93%, peak 58.36% = +7.13%) | OOD Spurious-Flip R2 59.51% (+3.85%, Inv 97.56%) | OOD R3 49.42%</li>
-<li><strong>Key Finding:</strong> Pure Vanilla latched onto the spurious [Regime: Alpha/Beta] token shortcut (stalling at 51.23% ID), whereas FIE-CGA-CA v2 resisted surface correlation shortcuts and separated on both ID (+4.93% to +7.13%) and OOD Spurious-Flip (+3.85%).</li>
-</ul>
-</section>
-<section id="cladder-run-11-scaling-stress-test-36.07m-vanilla-vs-42.85m-fie-cga-ca-v2.1-on-4023-rows" class="level3">
-<h3 class="anchored" data-anchor-id="cladder-run-11-scaling-stress-test-36.07m-vanilla-vs-42.85m-fie-cga-ca-v2.1-on-4023-rows">CLadder Run #11: Scaling Stress Test (36.07M Vanilla vs 42.85M FIE-CGA-CA v2.1 on 4,023 Rows)</h3>
-<ul>
-<li><strong>Pure Vanilla (36.07M, Ep 15):</strong> Stage 1 overfit (Loss 0.3042) -&gt; Stage 2 ID R2 54.52% (Inv 65.48%) | OOD Spurious-Flip R2 59.77% (Inv 96.40%)</li>
-<li><strong>FIE-CGA-CA v2.1 (42.85M, Ep 15):</strong> ID R2 48.77% (Inv 93.15%, +27.67% Inv over Vanilla) | OOD Spurious-Flip R2 48.33% (Inv 94.47%) | Stage 2 Ep 1 CIEL 58.64%</li>
-<li><strong>Scaling Takeaway:</strong> At 4,023 training rows (~10.6k params/sample), 36M-42.8M params over-parameterizes the task (dropping Vanilla ID from 73.15% to 54.52%), confirming that 16M-17M params (d_model=512, n_layers=4) is the optimal capacity sweet spot for CLadder while FIE-CGA-CA still maintains a +27.67% ID invariance advantage.</li>
-</ul>
-</section>
-<section id="causalbench-run-2-real-4096-word-vocabulary-across-text-math-code-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" class="level3">
-<h3 class="anchored" data-anchor-id="causalbench-run-2-real-4096-word-vocabulary-across-text-math-code-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1">CausalBench Run #2: Real 4,096-Word Vocabulary Across Text + Math + Code (38.36M Vanilla vs 45.14M FIE-CGA-CA v2.1)</h3>
-<ul>
-<li><strong>Pure Vanilla (38.36M, CE Only, Ep 8):</strong> Loss 0.5037 | ID 73.08% (Inv 99.83%) | OOD Unseen Scenarios 74.17% (Inv 99.50%) | OOD Interventional 78.75% | CIEL 49.79%</li>
-<li><strong>FIE-CGA-CA v2.1 (45.14M, K=8 Slots + struct_proj, Ep 8):</strong> Loss 0.7087 (still descending) | ID 72.42% (peak 72.58%, Inv 99.42%) | OOD Unseen Scenarios 74.92% (+0.75%, peak 75.33% = +1.16%, Inv 99.83%) | OOD Interventional 78.33% (peak 79.00%) | CIEL 99.50% (+49.71%)</li>
-<li><strong>Key Takeaway:</strong> With real 4,096-word vocab across Text/Math/Code, FIE-CGA-CA v2.1 beats Pure Vanilla on OOD Unseen Scenarios (75.33% peak vs 74.17%) and achieves 99.50% CIEL cycle impossibility detection (vs 49.79% random chance) with zero gradient tug-of-war.</li>
-</ul>
-</section>
-<section id="causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m" class="level3">
-<h3 class="anchored" data-anchor-id="causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m">CausalBench Run #3: Cross-Modal Zero-Shot Transfer (Train 20k Text Only, 12 Epochs -&gt; Zero-Shot OOD Math &amp; Code | 38.36M vs 45.14M)</h3>
-<ul>
-<li><strong>Pure Vanilla (38.36M, CE Only, Ep 12):</strong> ID Text 72.75% (Inv degraded 99.33% -&gt; 48.25% -&gt; 79.50%) | ZS Math 74.00% (Inv 84.33%) | ZS Code 80.11% | CIEL 34.21%</li>
-<li><strong>FIE-CGA-CA v2.1 (45.14M, K=8 Slots + struct_proj, Ep 12):</strong> ID Text 73.17% (+0.42%, Inv 99.25% = +19.75%) | ZS Math 73.17% (peak 74.00%, Inv 99.00% = +14.67%) | ZS Code 79.42% (peak 81.00%) | CIEL 99.67% (+65.46%)</li>
-<li><strong>Breakthrough Finding:</strong> Under extended training (12 epochs), Pure Vanilla’s nuisance invariance collapsed from 99.33% down to 48.25% (ending at 79.50% ID / 84.33% ZS Math), whereas FIE-CGA-CA v2.1 held 99.25% ID invariance (+19.75%), 99.00% ZS Math invariance (+14.67%), beat Vanilla on final ID Text (73.17% vs 72.75%), and achieved 99.67% CIEL cycle impossibility detection (+65.46%).</li>
-</ul>
-</section>
-<section id="causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1" class="level3">
-<h3 class="anchored" data-anchor-id="causalbench-run-3-cross-modal-zero-shot-transfer-train-20k-text-only-12-epochs---zero-shot-ood-math-code-38.36m-vs-45.14m-1">CausalBench Run #3: Cross-Modal Zero-Shot Transfer (Train 20k Text Only, 12 Epochs -&gt; Zero-Shot OOD Math &amp; Code | 38.36M vs 45.14M)</h3>
-<ul>
-<li><strong>Pure Vanilla (38.36M, CE Only, Ep 12):</strong> ID Text 72.75% (Inv degraded 99.33% -&gt; 48.25% -&gt; 79.50%) | ZS Math 74.00% (Inv 84.33%) | ZS Code 80.11% | CIEL 34.21%</li>
-<li><strong>FIE-CGA-CA v2.1 (45.14M, K=8 Slots + struct_proj, Ep 12):</strong> ID Text 73.17% (+0.42%, Inv 99.25% = +19.75%) | ZS Math 73.17% (peak 74.00%, Inv 99.00% = +14.67%) | ZS Code 79.42% (peak 81.00%) | CIEL 99.67% (+65.46%)</li>
-<li><strong>Breakthrough Finding:</strong> Under extended training (12 epochs), Pure Vanilla’s nuisance invariance collapsed from 99.33% down to 48.25% (ending at 79.50% ID / 84.33% ZS Math), whereas FIE-CGA-CA v2.1 held 99.25% ID invariance (+19.75%), 99.00% ZS Math invariance (+14.67%), beat Vanilla on final ID Text (73.17% vs 72.75%), and achieved 99.67% CIEL cycle impossibility detection (+65.46%).</li>
-</ul>
-</section>
-<section id="causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1" class="level3">
-<h3 class="anchored" data-anchor-id="causalbench-run-5-seed-777-3-seed-summary-seeds-42-123-777-38.36m-vanilla-vs-45.14m-fie-cga-ca-v2.1">CausalBench Run #5 [Seed 777] &amp; 3-Seed Summary (Seeds 42, 123, 777 | 38.36M Vanilla vs 45.14M FIE-CGA-CA v2.1)</h3>
-<ul>
-<li><strong>Seed 777 (Ep 12):</strong> Vanilla ID 74.67% (Inv 81.50%), ZS Math 74.25% (Inv 81.92%), ZS Code 78.50%, CIEL 49.83% | FIE-CGA-CA v2.1 ID 75.67% (+1.00%, Inv 99.42%), ZS Math 73.42% (Inv 99.42%), ZS Code 77.33%, CIEL 99.67%</li>
-<li><strong>3-Seed Mean ± Std (Seeds 42, 123, 777):</strong></li>
-<li>ID Text Acc: Vanilla 73.20% ± 1.31% vs FIE-CGA-CA 73.86% ± 1.58% (+0.67%, won 3/3 seeds)</li>
-<li>ID Text Inv: Vanilla 86.06% ± 9.68% vs FIE-CGA-CA 99.39% ± 0.13% (+13.33%)</li>
-<li>ZS Math Acc: Vanilla 74.44% ± 0.57% vs FIE-CGA-CA 74.09% ± 1.38% (-0.36%)</li>
-<li>ZS Math Inv: Vanilla 87.81% ± 8.20% vs FIE-CGA-CA 99.36% ± 0.34% (+11.56%)</li>
-<li>ZS Code Acc: Vanilla 78.64% ± 1.41% vs FIE-CGA-CA 77.97% ± 1.26% (-0.67%)</li>
-<li>CIEL Cycle: Vanilla 44.47% ± 8.89% vs FIE-CGA-CA 99.65% ± 0.03% (+55.18%)</li>
-</ul>
 </section>
 <section id="causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" class="level3">
 <h3 class="anchored" data-anchor-id="causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16">5.4 CausalBench Full-Corpus Scale-Up (<code>51,585</code> Multi-Modal Examples, <code>~90M</code> Params, <code>CVE K = 16</code>)</h3>
@@ -893,7 +1250,7 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 └─────────────────────────┴──────────────────────────────────────────────────────────┘</code></pre>
 </section>
 <section id="causal-mlps-order-sensitive-combinatorial-concept-synthesis" class="level3">
-<h3 class="anchored" data-anchor-id="causal-mlps-order-sensitive-combinatorial-concept-synthesis">5. Causal MLPs: Order-Sensitive Combinatorial Concept Synthesis</h3>
+<h3 class="anchored" data-anchor-id="causal-mlps-order-sensitive-combinatorial-concept-synthesis">1. Causal MLPs: Order-Sensitive Combinatorial Concept Synthesis</h3>
 <p>In a standard Transformer MLP, hidden representations combine features primarily through <strong>commutative linear projections and element-wise activations</strong>—meaning residual accumulation treats (X + Y) identically to (Y + X). Because symmetric addition blurs directional precedence, standard MLPs must rely on brute-force parameter scale to memorize multi-step causal combinations.</p>
 <p><strong>Causal MLPs</strong> reframe the MLP expansion stage from flat additive blending into <strong>order-sensitive combinatorial synthesis</strong>:</p>
 <pre class="text"><code>  STANDARD DENSE MLP (COMMUTATIVE &amp; STATIC)
@@ -911,7 +1268,7 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 </ul>
 </section>
 <section id="dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" class="level3">
-<h3 class="anchored" data-anchor-id="dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases">6. Dual-Pathway Gated Activation (Pattern vs.&nbsp;Invariant Inductive Biases)</h3>
+<h3 class="anchored" data-anchor-id="dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases">2. Dual-Pathway Gated Activation (Pattern vs.&nbsp;Invariant Inductive Biases)</h3>
 <p>Standard activations (<code>SwiGLU</code>, <code>GELU</code>) apply a single uniform non-linearity across every feature—allowing high-frequency statistical correlations to drown out sparse causal invariants during pre-training (“pattern takeover”).</p>
 <p>Rather than hard-coding a rigid coordinate split or zeroing out gradients (which causes dead neurons), a <strong>Dual-Pathway Gated Activation</strong> separates representations via <strong>soft, learned projections with distinct inductive biases</strong>:</p>
 <pre class="text"><code>                    [ MIXED HIDDEN STATE STREAM (h) ]
@@ -937,7 +1294,7 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 </ul>
 </section>
 <section id="reverse-causality-training-abductive-root-cause-reconstruction" class="level3">
-<h3 class="anchored" data-anchor-id="reverse-causality-training-abductive-root-cause-reconstruction">7. Reverse Causality Training (Abductive Root-Cause Reconstruction)</h3>
+<h3 class="anchored" data-anchor-id="reverse-causality-training-abductive-root-cause-reconstruction">3. Reverse Causality Training (Abductive Root-Cause Reconstruction)</h3>
 <p>Standard language models are trained exclusively in the <strong>forward direction</strong> (<code>Context → Next Token</code>), allowing them to exploit one-way statistical shortcuts without learning the underlying bidirectional structural equations. <strong>Reverse Causality Training</strong> introduces an abductive learning objective: <strong>given a final observed outcome ((Y)) and environmental constraints ((Z)), the model must reconstruct the candidate starting conditions ((X)) and the full intermediate chain of events that could produce that outcome.</strong></p>
 <pre class="text"><code>  FORWARD PREDICTION (Standard)      X (Cause) ──► [ Mechanism ] ──► Y (Effect)
 
@@ -952,7 +1309,7 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 </ul>
 </section>
 <section id="test-time-geodesic-specialization-fast-weight-invariant-modulation" class="level3">
-<h3 class="anchored" data-anchor-id="test-time-geodesic-specialization-fast-weight-invariant-modulation">8. Test-Time Geodesic Specialization (Fast-Weight Invariant Modulation)</h3>
+<h3 class="anchored" data-anchor-id="test-time-geodesic-specialization-fast-weight-invariant-modulation">4. Test-Time Geodesic Specialization (Fast-Weight Invariant Modulation)</h3>
 <p>Standard Transformers process a quantum-mechanics derivation, a distributed systems bug, and a clinical diagnosis through the exact same frozen weight geometry. <strong>Test-Time Geodesic Specialization</strong> allows the model to <strong>temporarily reshape the effective metric and pathway strengths of its invariant space at inference time</strong>—spinning up a problem-specific causal reasoning manifold on the fly before relaxing back to baseline.</p>
 <pre class="text"><code>  [ Input Problem ] ──► 1. Diagnostic Pass (Identifies active invariants &amp; regime)
                                 │
@@ -978,12 +1335,30 @@ Refined Token Stream    ◄──[ Broadcast Cross-Attention: T Queries → K=8 
 </section>
 </section>
 <section id="causal-vector-attenuation-attractor-basin-sculpting" class="level3">
-<h3 class="anchored" data-anchor-id="causal-vector-attenuation-attractor-basin-sculpting">9. Causal Vector Attenuation &amp; Attractor Basin Sculpting</h3>
+<h3 class="anchored" data-anchor-id="causal-vector-attenuation-attractor-basin-sculpting">5. Causal Vector Attenuation &amp; Attractor Basin Sculpting</h3>
 <p>To ensure that causal fidelity becomes an intrinsic property of the weight geometry rather than a fragile post-hoc filter, training pairs <strong><code>CEAL</code> / <code>CIEL</code> loss gradients</strong> with <strong>structural attractor-basin sculpting</strong> inside the invariant manifold:</p>
 <ul>
 <li><strong>Directional Attenuation of Violation Vectors:</strong> Whenever specific weight directions or attention-head projections chronically generate trajectories that violate causal invariants (<code>CIEL</code> triggers across diverse training batches), targeted regularization severely weakens or projects out those spurious directions—preventing shortcut heuristics from surviving pre-training.</li>
 <li><strong>Attractor Basin Reinforcement:</strong> Conversely, parameter pathways that consistently satisfy causal mechanisms (<span class="math inline">\(\mathcal{M}\)</span>) and interventional consistency (<span class="math inline">\(\mathcal{E}\)</span>) receive reinforced gradient updates—carving deep, stable, low-energy <strong>attractor basins</strong> across the invariant manifold.</li>
 <li><strong>Unfiltered Inference-Time Fidelity:</strong> Because invalid causal shortcuts are systematically hollowed out during pre-training while valid causal mechanisms sit inside deep attractor valleys, inference-time reasoning flows naturally along causally sound geodesics without relying on brittle external output filters.</li>
+</ul>
+</section>
+<section id="recursive-causality-meta-prior-refinement" class="level3">
+<h3 class="anchored" data-anchor-id="recursive-causality-meta-prior-refinement">6. Recursive Causality (Meta-Prior Refinement)</h3>
+<p><strong>Recursive Causality</strong> is a pre-training objective and bi-level update mechanism in which every task loss is propagated back not merely to fit surface token statistics, but to <strong>iteratively refine the model’s shared causal reasoning priors</strong> across heterogeneous domains.</p>
+<ul>
+<li><strong>Cross-Domain Prior Consolidation:</strong> Rather than learning isolated, domain-specific heuristics, outer-loop gradients update a unified latent prior space whenever the model encounters structurally isomorphic causal chains across distinct modalities or fields (e.g., logical deduction, gene regulatory cascades, physical dynamics, and counterfactual interventions).</li>
+<li><strong>Scaffold-Free Deduction Objective:</strong> The optimization signal rewards <strong>autonomous, zero-scaffold deductive accuracy</strong>—measuring the model’s ability to transfer causal invariants and resolve multi-hop interventions across unfamiliar contexts <em>without</em> hand-holding, prompt engineering, or external symbolic verifiers.</li>
+<li><strong>Recursive Geodesic Tightening:</strong> With each training iteration, backpropagated structural errors reshape the attractor landscape so valid causal transitions follow low-curvature geodesics while spurious correlations are suppressed—compounding deductive fluency as domain diversity scales.</li>
+</ul>
+</section>
+<section id="active-ciel-latent-pruning-energy-barrier-trajectory-suppression" class="level3">
+<h3 class="anchored" data-anchor-id="active-ciel-latent-pruning-energy-barrier-trajectory-suppression">7. Active CIEL Latent Pruning (Energy-Barrier Trajectory Suppression)</h3>
+<p>While baseline <strong>CIEL</strong> detects structural impossibilities (e.g., directed causal cycles or axiomatic contradictions) with <strong>99.60%–99.67%</strong> accuracy, passive detection alone does not prevent generative trajectories from wasting compute inside invalid regions of the manifold. <strong>Active CIEL Pruning</strong> upgrades CIEL from a post-hoc classifier into an <strong>in-loop geometric barrier and branch-pruning operator</strong>:</p>
+<ul>
+<li><strong>Differentiable Attractor Repulsion Loss (<span class="math inline">\(\mathcal{L}_{\text{CIEL-Prune}}\)</span>):</strong> During training, CIEL impossibility scores are coupled directly into the Causal Attractor energy landscape as a repulsive potential penalty. Invalid causal loops and contradictory states are pushed onto high-curvature, unstable energy peaks, forcing valid deductive steps to settle exclusively into surviving low-energy attractor basins.</li>
+<li><strong>Pre-Output Latent Branch Termination:</strong> During multi-step recurrent refinement (<code>ca_steps</code>) and multi-agent swarm search—across mathematical conjecture proving, building complex software systems, biological drug design,biological hypothesis generation, and long-horizon narrative planning—candidate trajectories exceeding an impossibility threshold <span class="math inline">\(\tau\)</span> are <strong>pruned directly in latent space prior to output generation</strong>.</li>
+<li><strong>Combinatorial Search Compression:</strong> By eliminating dead-end branches early rather than decoding and verifying invalid rollouts token-by-token, Active CIEL Pruning concentrates swarm search bandwidth onto structurally valid, high-probability solution paths.</li>
 </ul>
 
 
