@@ -6,25 +6,37 @@ format:
     code-fold: true
 ---
 
-# Welcome
+On this site, I post deep, end-to-end technical breakdowns of cutting-edge deep learning systems, including:
 
-I'm an aspiring State of the art Machine Learning Engineer, who aims to be one of the best in the world. This site houses my deep dives into the very frontier of AI.
 
-I write end-to-end technical breakdowns of frontier deep learning models, including:
 
-- **Diffusion Models** (e.g. MidJourney, Veo 3)
-- **JEPA & Predictive Representation Learning**
-- **AlphaFold & Protein Folding**
-- **Transformers**
-- My own model development and more.
 
----
+•Diffusion models (e.g. MidJourney, Veo 3)
 
-### 🏆 Featured Work
+•JEPA and predictive representation learning
 
-- **Ranked Above the Official DeepSeek-V2 Paper** 
-  My in-depth article on Mixture-of-Experts Transformers ranked #1 on Google — above the official release.
+•Transformers and novel architecture design
 
----
-I write technical deep dives on state-of-the-art AI architectures — focusing on clarity, intuition, and precision.
-Explore my articles below ⬇️
+
+•AlphaFold and biology modeling
+
+•My own Deep Neural Networks, built from scratch in Jupyter notebook on custom data, alongside original research notes 
+
+
+🔎 Ranking & Reach
+
+
+
+
+
+My article on DeepSeek’s MoE-MHLA Transformer currently ranks #1 on Google for the keywords:
+
+
+
+“moe mhla”
+“moe mhla transformer”
+
+
+
+
+— ranking above the official arXiv paper written by DeepSeek’s own team.

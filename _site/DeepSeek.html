@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>deepseek – my-ai-site</title>
+<title>deepseek – My AI Site</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -36,10 +42,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dfb324f25d9b1687192fa8be62ac8f9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">my-ai-site</span>
+    <span class="navbar-title">My AI Site</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -94,14 +100,161 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./DeepSeek.html" aria-current="page"> 
-<span class="menu-text">DeepSeek</span></a>
+    <a class="nav-link" href="./about-me.html"> 
+<span class="menu-text">about-me</span></a>
   </li>  
-  <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">href about.qmd text:about</span>
-    </span>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-state-of-the-art-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">State of the Art Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-state-of-the-art-models">    
+        <li>
+    <a class="dropdown-item" href="./JEPA.html">
+ <span class="dropdown-text">JEPA</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./Alpha-Fold.html">
+ <span class="dropdown-text">AlphaFold</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DeepSeek.html">
+ <span class="dropdown-text">DeepSeek</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./MidJourney.qmd">
+ <span class="dropdown-text">MidJourney</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Veo3.qmd">
+ <span class="dropdown-text">Veo 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./omni-modal-models.qmd">
+ <span class="dropdown-text">Omni-Modal Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Optimization-in-Deep-Learning.html">
+ <span class="dropdown-text">Optimization in Deep Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Genie-3.html">
+ <span class="dropdown-text">Genie 3</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-models">    
+        <li>
+    <a class="dropdown-item" href="./moe-llm.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section">    
+        <li>
+    <a class="dropdown-item" href="./frontiers-in-image-models.html">
+ <span class="dropdown-text">Frontiers-in-Image-Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AI-polarization.html">
+ <span class="dropdown-text">AI Polarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./my-notes-superintelligence.html">
+ <span class="dropdown-text">Superintelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Tensors-in-Large-Language-Models.html">
+ <span class="dropdown-text">Tensors in Large Language Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./The-myth-of-AI-cinema.qmd">
+ <span class="dropdown-text">the-myth-of-ai-cinema.qmd</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Mixture-Of-Experts-LLM.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./intelligence-first-safety-precisely.html">
+ <span class="dropdown-text">Intelligence First, Safety Precisely</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./llm-training.html">
+ <span class="dropdown-text">LLM training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./large-language-model-vision.html">
+ <span class="dropdown-text">large language model vision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./routed-latent-memory.html">
+ <span class="dropdown-text">Routed-Latent-Memory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Frink-thoery-of-scaling">
+ <span class="dropdown-text">Frink-thoery-of-scaling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ADRA.html">
+ <span class="dropdown-text">ADRA</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section-1">    
+        <li>
+    <a class="dropdown-item" href="./Recursive-Research-Intelligence.html">
+ <span class="dropdown-text">Recursive-Research-Intelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Inside-Sora’s-Architecture.html">
+ <span class="dropdown-text">Inside-Soras-Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./UTI.html">
+ <span class="dropdown-text">UTI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Gemani-embedding-2.html">
+ <span class="dropdown-text">Gemani-embedding-2.</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./impossibility-fallacy.html">
+ <span class="dropdown-text">impossibility-fallacy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./LLM.html">
+ <span class="dropdown-text">LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DIT.html">
+ <span class="dropdown-text">DIT</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Dimensions.html">
+ <span class="dropdown-text">Dimensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AGI.html">
+ <span class="dropdown-text">AGI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./causal attractor.html">
+ <span class="dropdown-text">causal attractor</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -224,7 +377,7 @@ ul.task-list li input[type="checkbox"] {
 <p>• For DeepSeek: Especially critical for math/code, where positional relationships (e.g., nesting, order of operations) change meaning entirely.</p>
 <p>⸻</p>
 <p>⸻</p>
-<p>🔁 Repeated Core Block: (Typically repeated dozens or even hundreds of times)</p>
+<p>🔁 Repeated Core Blocks: (Typically repeated dozens or even hundreds of times)</p>
 <p>Each of the following layers is stacked repeatedly in a transformer block:</p>
 <p>4.Multi-Head Attention (MHA)</p>
 <p>• What it does: Each attention head learns to focus on different relationships between tokens (e.g., syntactic structure, semantic similarity).</p>
@@ -252,18 +405,23 @@ ul.task-list li input[type="checkbox"] {
 <p>• Structure: Dense → ReLU → Dense</p>
 <p>• Why it matters: Adds non-linearity and lets the model transform token representations beyond linear attention-based operations.</p>
 <p>• For DeepSeek: One of the densest learnable components, where much of the per-token transformation happens.</p>
-<p>8.ReLU Activations</p>
-<p>RELU itself is about combining patterns from the sense feed-forward layer that precedes it and adding a positive bias to the end result</p>
-<p>• It doesn’t make negatives positive (like absolute value would).</p>
-<p>• It suppresses negatives entirely by zeroing them out.</p>
-<p>• So the output becomes sparser, and biased toward positive activation values – yes.</p>
-<p>• ReLU(x) =</p>
-<p>• 0 if x &lt; 0</p>
-<p>• x if x ≥ 0</p>
-<p>So if a neuron outputs -3 → ReLU sets it to 0.</p>
-<p>If a neuron outputs +3 → ReLU keeps it.</p>
-<p>No randomness. Just a simple function.</p>
-<p>ReLU. is a simple, deterministic non-linear activation function that filters out all negative values and passes positive ones through unchanged – introducing non-linearity and sparsity into the network. This pushes the output distribution toward positive values and helps the model learn selectively activated patterns. This non-linearity is what lets deep networks learn complex patterns and functions.</p>
+<p>8.GELU Activations</p>
+<p>What GELU does:</p>
+<p>GELU = Gaussian Error Linear Unit.</p>
+<p>It smoothly “gates” inputs: small negative inputs are suppressed, positive inputs are passed through more freely, but not in a hard cutoff like ReLU.</p>
+<p>This smooth gating helps gradients flow better during training, reducing the risk of dying neurons (neurons that output zero all the time) while still allowing some nonlinearity.</p>
+<p>Conceptual difference: hard vs.&nbsp;soft suppression</p>
+<p>ReLU: f(x) = max(0, x) Hard cutoff: all negative inputs become 0. Pros: Simple, prevents exploding negatives. Cons: Dying neuron problem — once a neuron outputs 0, its gradient is 0, and it may never “wake up.”</p>
+<p>SiLU / Swish: f(x) = x * sigmoid(x) Smoothly suppresses negatives instead of zeroing them. Small negative inputs are allowed to pass through weakly, so gradient still flows.</p>
+<p>GELU: f(x) = x * Φ(x) (Φ = CDF of standard normal) Probabilistic gating: the neuron passes positive inputs mostly unchanged, but negative inputs aren’t fully zeroed — they’re scaled by a probability factor. Encourages neurons to learn patterns from slightly negative signals rather than ignoring them entirely.</p>
+<p>Key idea: GELU and SiLU let “useful negative signals” survive and contribute to the next layer, helping the network learn more nuanced representations. ReLU throws them away.</p>
+<ol start="2" type="1">
+<li></li>
+</ol>
+<p>Why this matters for stability</p>
+<p>In a deep network, if too many neurons die (ReLU), the signal can vanish.</p>
+<p>Soft gating (GELU/SiLU) maintains gradient flow, stabilizing training.</p>
+<p>It’s like letting weak signals whisper instead of shouting — they still contribute to the overall pattern.</p>
 <ol start="8" type="1">
 <li>Softmax</li>
 </ol>
@@ -413,7 +571,7 @@ ul.task-list li input[type="checkbox"] {
 <p>. • Multi-Head Attention (MHA)</p>
 <p>. • Residual Connections.</p>
 <p>. • Layer Normalization.</p>
-<p>. • Feedforward MLP (Dense → ReLU → Dense)</p>
+<p>. • Feedforward MLP (Dense → GeLU → Dense)</p>
 <p>. ↑ These layers extract lower- and mid-level token patterns.</p>
 <p>. ↓.</p>
 <p>Multi-Headed Latent Attention (MHLA)</p>
@@ -433,7 +591,7 @@ ul.task-list li input[type="checkbox"] {
 <p>🔹 Architectural Efficiency Over Raw Scale</p>
 <p>DeepSeek’s Mixture-of-Experts + Multi-Headed Latent Attention architecture demonstrates that we can train large-scale language models more efficiently — by routing tokens to only the most relevant sub-networks (experts), compute is concentrated rather than wasted.</p>
 <p>🔹 Cheaper Training at Similar Scale</p>
-<p>This sparse activation allows for massive models with lower training costs, setting the stage for more organizations (not just trillion-dollar labs) to build competitive systems.</p>
+<p>This sparse activation allows for massive models with lower training costs, setting the stage for more organizations (not just multi-billion-dollar labs) to build competitive systems.</p>
 <p>🔹 Proof of Scalable Token Contexts</p>
 <p>DeepSeek also shows that longer token windows are becoming not just feasible, but practical. Architectures like this can support 100k+ token contexts, making real document understanding, codebase navigation, and multi-document reasoning more viable.</p>
 <p>🔹 Architectural Innovation &gt; Parameter Count</p>
@@ -494,13 +652,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

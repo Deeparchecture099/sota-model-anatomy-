@@ -1,0 +1,81 @@
+1️⃣ What data did i use ?
+
+
+
+
+
+You currently have two main text sources in raw_data/:
+
+
+
+
+
+① Wikitext (from Hugging Face)
+
+
+
+
+
+Earlier you ran something like:
+
+
+
+wikitext: saved 297650 docs (30000038 tokens) → raw_data
+
+
+
+So you have:
+
+
+
+~297k documents
+~30,000,038 tokens (≈ 30M)
+from the wikitext-103-raw-v1 dataset.
+
+
+
+
+Those are already token-counted by HF when they printed that.
+
+
+
+
+
+
+
+
+
+② Full English Wikipedia dump → 
+
+wiki_plain.txt
+
+ → 
+
+wiki_shard_*.txt
+
+
+
+
+
+You then:
+
+
+
+Downloaded enwiki-latest-pages-articles.xml.bz2 (~22 GiB).
+Parsed it with WikiCorpus into plain text articles → raw_data/wiki_plain.txt (~7.78 GB).
+Split that into 15 shards:
+
+
+
+
+d_model: 640
+n_layers: 10
+n_heads: 10
+n_kv_heads: 2
+hidden_mult: 4.0
+use_moe: true
+num_experts: 4
+top_k: 2
+max_len: 5500
+rope_base: 25000
+Sent from my iPad

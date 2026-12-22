@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>adra – My AI Site</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">My AI Site</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about-me.html"> 
+<span class="menu-text">about-me</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-state-of-the-art-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">State of the Art Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-state-of-the-art-models">    
+        <li>
+    <a class="dropdown-item" href="./JEPA.html">
+ <span class="dropdown-text">JEPA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Alpha-Fold.html">
+ <span class="dropdown-text">AlphaFold</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DeepSeek.html">
+ <span class="dropdown-text">DeepSeek</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./MidJourney.qmd">
+ <span class="dropdown-text">MidJourney</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Veo3.qmd">
+ <span class="dropdown-text">Veo 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./omni-modal-models.qmd">
+ <span class="dropdown-text">Omni-Modal Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Optimization-in-Deep-Learning.html">
+ <span class="dropdown-text">Optimization in Deep Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Genie-3.html">
+ <span class="dropdown-text">Genie 3</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-models">    
+        <li>
+    <a class="dropdown-item" href="./moe-llm.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section">    
+        <li>
+    <a class="dropdown-item" href="./frontiers-in-image-models.html">
+ <span class="dropdown-text">Frontiers-in-Image-Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AI-polarization.html">
+ <span class="dropdown-text">AI Polarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./my-notes-superintelligence.html">
+ <span class="dropdown-text">Superintelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Tensors-in-Large-Language-Models.html">
+ <span class="dropdown-text">Tensors in Large Language Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./The-myth-of-AI-cinema.qmd">
+ <span class="dropdown-text">the-myth-of-ai-cinema.qmd</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Mixture-Of-Experts-LLM.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./intelligence-first-safety-precisely.html">
+ <span class="dropdown-text">Intelligence First, Safety Precisely</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./llm-training.html">
+ <span class="dropdown-text">LLM training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./large-language-model-vision.html">
+ <span class="dropdown-text">large language model vision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./routed-latent-memory.html">
+ <span class="dropdown-text">Routed-Latent-Memory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Frink-thoery-of-scaling">
+ <span class="dropdown-text">Frink-thoery-of-scaling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ADRA.html">
+ <span class="dropdown-text">ADRA</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section-1">    
+        <li>
+    <a class="dropdown-item" href="./Recursive-Research-Intelligence.html">
+ <span class="dropdown-text">Recursive-Research-Intelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Inside-Sora’s-Architecture.html">
+ <span class="dropdown-text">Inside-Soras-Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./UTI.html">
+ <span class="dropdown-text">UTI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Gemani-embedding-2.html">
+ <span class="dropdown-text">Gemani-embedding-2.</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./impossibility-fallacy.html">
+ <span class="dropdown-text">impossibility-fallacy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./LLM.html">
+ <span class="dropdown-text">LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DIT.html">
+ <span class="dropdown-text">DIT</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Dimensions.html">
+ <span class="dropdown-text">Dimensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AGI.html">
+ <span class="dropdown-text">AGI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./causal attractor.html">
+ <span class="dropdown-text">causal attractor</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#table-of-contents" id="toc-table-of-contents" class="nav-link active" data-scroll-target="#table-of-contents">Table of Contents</a></li>
+  <li><a href="#architectural-advances" id="toc-architectural-advances" class="nav-link" data-scroll-target="#architectural-advances">Architectural Advances</a></li>
+  <li><a href="#memory-persistence" id="toc-memory-persistence" class="nav-link" data-scroll-target="#memory-persistence">Memory &amp; Persistence</a></li>
+  <li><a href="#external-cognition-systems" id="toc-external-cognition-systems" class="nav-link" data-scroll-target="#external-cognition-systems">🧩 External Cognition Systems (Retrieval + Tool Grounding)</a></li>
+  <li><a href="#autonomy-task-decomposition" id="toc-autonomy-task-decomposition" class="nav-link" data-scroll-target="#autonomy-task-decomposition">Autonomy &amp; Task Decomposition Blocks</a>
+  <ul class="collapse">
+  <li><a href="#concept" id="toc-concept" class="nav-link" data-scroll-target="#concept">Concept</a></li>
+  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">🟦 Architecture</a></li>
+  <li><a href="#integrated-modular-reasoning" id="toc-integrated-modular-reasoning" class="nav-link" data-scroll-target="#integrated-modular-reasoning">🧩 Integrated Modular Reasoning</a></li>
+  <li><a href="#capabilities" id="toc-capabilities" class="nav-link" data-scroll-target="#capabilities">🟩 Capabilities</a></li>
+  <li><a href="#training-signals" id="toc-training-signals" class="nav-link" data-scroll-target="#training-signals">🟧 Training Signals</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">🟥 Why It Matters</a></li>
+  <li><a href="#meta-reasoning-for-quality-awareness" id="toc-meta-reasoning-for-quality-awareness" class="nav-link" data-scroll-target="#meta-reasoning-for-quality-awareness">Meta-Reasoning for Quality Awareness</a></li>
+  </ul></li>
+  <li><a href="#self-improving-systems" id="toc-self-improving-systems" class="nav-link" data-scroll-target="#self-improving-systems">Self-Improving &amp; Self-Designing Systems</a>
+  <ul class="collapse">
+  <li><a href="#dynamic-retrieval-integration" id="toc-dynamic-retrieval-integration" class="nav-link" data-scroll-target="#dynamic-retrieval-integration">Dynamic Retrieval &amp; Integration</a></li>
+  <li><a href="#step-verification" id="toc-step-verification" class="nav-link" data-scroll-target="#step-verification">Step Verification</a></li>
+  <li><a href="#scientific-workflow-automation" id="toc-scientific-workflow-automation" class="nav-link" data-scroll-target="#scientific-workflow-automation">Scientific Workflow Automation</a></li>
+  <li><a href="#software-games-apps" id="toc-software-games-apps" class="nav-link" data-scroll-target="#software-games-apps">Software / Games / Apps</a></li>
+  <li><a href="#data-decision-support" id="toc-data-decision-support" class="nav-link" data-scroll-target="#data-decision-support">Data Analysis &amp; Decision Support</a></li>
+  <li><a href="#mathematics-proofs" id="toc-mathematics-proofs" class="nav-link" data-scroll-target="#mathematics-proofs">Mathematical Reasoning &amp; Proofs</a></li>
+  <li><a href="#writing-knowledge-work" id="toc-writing-knowledge-work" class="nav-link" data-scroll-target="#writing-knowledge-work">Writing &amp; Knowledge Work</a></li>
+  </ul></li>
+  <li><a href="#mathematics-advanced" id="toc-mathematics-advanced" class="nav-link" data-scroll-target="#mathematics-advanced">Mathematics &amp; Advanced Reasoning</a>
+  <ul class="collapse">
+  <li><a href="#scientific-research" id="toc-scientific-research" class="nav-link" data-scroll-target="#scientific-research">Scientific &amp; Technical Research</a></li>
+  <li><a href="#strategic-reasoning" id="toc-strategic-reasoning" class="nav-link" data-scroll-target="#strategic-reasoning">Strategic &amp; Analytical Reasoning</a></li>
+  <li><a href="#software-architecture" id="toc-software-architecture" class="nav-link" data-scroll-target="#software-architecture">Coding &amp; Software Architecture</a></li>
+  </ul></li>
+  <li><a href="#whole-system-biology" id="toc-whole-system-biology" class="nav-link" data-scroll-target="#whole-system-biology">Whole-System Biology Modeling</a>
+  <ul class="collapse">
+  <li><a href="#automated-experiments" id="toc-automated-experiments" class="nav-link" data-scroll-target="#automated-experiments">Automated Experiment Design</a></li>
+  <li><a href="#drug-therapeutics" id="toc-drug-therapeutics" class="nav-link" data-scroll-target="#drug-therapeutics">Drug &amp; Therapeutic Engineering</a></li>
+  <li><a href="#medical-reasoning" id="toc-medical-reasoning" class="nav-link" data-scroll-target="#medical-reasoning">Integrated Medical Reasoning</a></li>
+  <li><a href="#new-bio-mathematics" id="toc-new-bio-mathematics" class="nav-link" data-scroll-target="#new-bio-mathematics">New Bio-Mathematics</a></li>
+  </ul></li>
+  <li><a href="#convergence-llm" id="toc-convergence-llm" class="nav-link" data-scroll-target="#convergence-llm">Convergence: Everything is a Language Model</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/LLM-center.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>LLM Center</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Super-LLM.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Super LLM</figcaption>
+</figure>
+</div>
+<section id="table-of-contents" class="level2">
+<h2 class="anchored" data-anchor-id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><p><a href="#architectural-advances">Architectural Advances</a></p></li>
+<li><p><a href="#memory-persistence">Memory &amp; Persistence</a></p></li>
+<li><p><a href="#external-cognition-systems">🧩 External Cognition Systems (Retrieval + Tool Grounding)</a></p></li>
+<li><p><a href="#superior-attention-mechanisms">Superior Attention Mechanisms</a></p></li>
+<li><p><a href="#autonomy-task-decomposition">Autonomy &amp; Task Decomposition Blocks</a></p></li>
+<li><p><a href="#biological-scale-capabilities">Biological-Scale Capability Modeling</a></p></li>
+<li><p><a href="#deep-hierarchical-reasoning">Deep Hierarchical casual Reasoning Layers</a></p></li>
+<li><p><a href="#self-improving-systems">Self-Improving &amp; Self-Designing Systems</a></p></li>
+<li><p><a href="#autonomy-blocks">Autonomy Blocks &amp; Planning Window</a></p></li>
+<li><p><a href="#token-window-reset">Token Window Reset</a></p></li>
+<li><p><a href="#dynamic-retrieval-integration">Dynamic Retrieval &amp; Integration</a></p></li>
+<li><p><a href="#step-verification">Step Verification</a></p></li>
+<li><p><a href="#advanced-task-decomposition">Advanced Task Decomposition Examples</a></p></li>
+<li><p><a href="#scientific-workflow-automation">Scientific Workflow Automation</a></p></li>
+<li><p><a href="#bio-genomics-integration">Bio/Genomics Integration</a></p></li>
+<li><p><a href="#software-games-apps">Software / Games / Apps</a></p></li>
+<li><p><a href="#mathematics-proofs">Mathematical Reasoning &amp; Proofs</a></p></li>
+<li><p><a href="#long-form-writing">Long-Form Writing</a></p></li>
+<li><p><a href="#research-knowledge-synthesis">Research &amp; Knowledge Synthesis</a></p></li>
+<li><p><a href="#data-decision-support">Data Analysis &amp; Decision Support</a></p></li>
+<li><p><a href="#outcomes-capabilities">Outcomes &amp; Capabilities</a></p>
+<ul>
+<li><a href="#persistent-agents">Persistent Multi-Session Agents</a></li>
+<li><a href="#self-directed-learning">Self-Directed Learning</a></li>
+<li><a href="#universal-knowledge-work">Universal Knowledge Work</a></li>
+<li><a href="#real-time-collaboration">Real-Time Collaboration</a></li>
+<li><a href="#cross-domain-reasoning">Cross-Domain Reasoning</a></li>
+</ul></li>
+<li><p><a href="#engineering-deployment">Engineering &amp; Deployment</a></p>
+<ul>
+<li><a href="#scalable-swarms">Scalable Swarms</a></li>
+<li><a href="#safety-alignment">Adaptive Safety &amp; Alignment Layers</a></li>
+<li><a href="#compute-efficiency">Compute Efficiency</a></li>
+</ul></li>
+<li><p><a href="#mathematics-advanced">Mathematics &amp; Advanced Reasoning</a></p>
+<ul>
+<li><a href="#complex-proofs">Complex Multi-Step Proofs</a></li>
+<li><a href="#optimization-problems">Optimization Problems</a></li>
+<li><a href="#number-theory-combinatorics">Number Theory &amp; Combinatorics</a></li>
+</ul></li>
+<li><p><a href="#scientific-strategic">Scientific &amp; Strategic Reasoning</a></p>
+<ul>
+<li><a href="#scientific-research">Scientific &amp; Technical Research</a></li>
+<li><a href="#strategic-reasoning">Strategic &amp; Analytical Reasoning</a></li>
+<li><a href="#software-architecture">Coding &amp; Software Architecture</a></li>
+<li><a href="#writing-knowledge-work">Writing &amp; Knowledge Work</a></li>
+<li><a href="#symbolic-domains">Symbolic Domains (Math, Data)</a></li>
+</ul></li>
+<li><p><a href="#whole-system-biology">Whole-System Biology Modeling</a></p>
+<ul>
+<li><a href="#automated-experiments">Automated Experiment Design</a></li>
+<li><a href="#drug-therapeutics">Drug &amp; Therapeutic Engineering</a></li>
+<li><a href="#medical-reasoning">Integrated Medical Reasoning</a></li>
+<li><a href="#new-bio-mathematics">New Bio-Mathematics</a></li>
+</ul></li>
+<li><p><a href="#convergence-llm">Convergence: Everything is a Language Model</a></p></li>
+</ul>
+<p>ADRA (Autonomous Deep Reasoning Agent)</p>
+<p>ADRAs are next-phase LLM-based systems that retain pattern recognition as their core but expand cognition through autonomous planning, multi-step task decomposition, persistent memory-based attention, and hierarchical reasoning loops.</p>
+<p>They can operate across extended time horizons, recover from failure states, refine internal plans, and orchestrate tools and simulations.</p>
+<p>Clean taxonomy (so we don’t mix them again)</p>
+<p>Deep hierarchical casual reasoning(neurosymbolic)/symbolic verification and reflection + long term Routed Latent Memory+ multi headed autonomous goal decomposition and execution + multi million token context widows + + API control for interfacing with all computers + external cognation via retrieval and tool grounding + massive compute = ADRA</p>
+<p>✅ This is a practical, engineering-grounded vision of what next-decade frontier models will actually look like.</p>
+<p>✅ It keeps everything architecturally anchored to Transformers, but introduces the necessary upgrades (DHRL, RLM, autonomous planning stacks, meta-control loops, etc.) to move beyond “big autocomplete.”</p>
+<p>✅ This is expert-human-level digital cognition, not godlike intelligence:</p>
+<p>• Reasoning that matches high-level scientists/engineers (but not far beyond).</p>
+<p>• Fused recall across long histories (built in archectural memory, near perfect).</p>
+<p>• Strong planning/autonomy but still constrained by design.</p>
+<p>• Scaling-based improvements, but not unbounded self-reinvention yet.</p>
+<p>Represents the first truly autanamous model, shifting from reactive chatbot to proactive autonomous agent. This marks the transition from answering questions to independently executing complex, multi-step tasks in the real world.</p>
+<p>Workflow Management: Autonomous handling of complex business processes and task sequences without constant Human oversight</p>
+<p>API Integration: Direct interaction with external applications, services, and databases to complete user objectives</p>
+<p>Real-World Actions: Capability to book services, manage schedules, and perform tangible tasks beyond conversation</p>
+<p>Microsoft Integration: Expected deployment through Copilot and new</p>
+<p>“Operator” web agent for seamless productivity workflows</p>
+<p>Minimal Intervention: Designed to understand intent and execute multi-step plans with reduced need for step-by-step guidance</p>
+<p>ADRA adds:</p>
+<p>1️⃣ Routed Latent Memory (persistent)</p>
+<p>Stores project decisions forever, not just in the window.</p>
+<p>2️⃣ Multi-headed reasoning</p>
+<p>Parallel sub-agents working simultaneously with their own working memory.</p>
+<p>3️⃣ Hierarchical task decomposition</p>
+<p>Breaks huge tasks into ~1000 micro-goals, each with its own new workspace.</p>
+<p>4️⃣ Meta-controller</p>
+<p>A supervisor head that maintains coherence across all submodels.</p>
+<p>5️⃣ Autonomous execution</p>
+<p>Runs tools, writes files, tests things, refactors, patches errors.</p>
+<p>This is what lets ADRA build: • full apps • game engines • distributed systems • entire Unreal-tier projects • complete products, not components rockstar AAA video games state of the art AI models bestselling, expert level fiction and nonfiction books on ANY subject myriad flawless mathematical solutions</p>
+<p>Current LLMs — even Grok with 2M tokens — are nowhere close.</p>
+<p>⸻</p>
+<p>Exactly — that’s the cleanest way to put it without overcomplicating things:</p>
+<p>⭐ GPT-5.1 = Component-level builder</p>
+<p>It can: • Build a calculator app, a Tetris clone, a physics engine • Build auth, APIs, databases, UI pages, game systems, data pipelines • Generate hundreds to ~2,000 lines of coherent code in one shot • Produce architecture sketches, design docs, diagrams • Even generate a partial mini-app end-to-end if the scope is small</p>
+<p>But what it can’t do: • Maintain a coherent, stable architecture for 100K–500K LOC systems • Track months-long design decisions • Self-coordinate architecture → backend → frontend → infra → testing → deployment • Refactor or evolve the design over thousands of steps • Manage tooling, APIs, CI/CD, repos, DB migrations, and cloud infra • Keep a project memory big enough to hold the whole ecosystem • Do autonomous planning across thousands of tasks</p>
+<p>It will try, but it inevitably collapses because its internal reasoning is still:</p>
+<p>✔ single-threaded</p>
+<p>✔ present-context dependent</p>
+<p>✘ not persistent across long project scales</p>
+<p>✘ not architecturally self-consistent across huge systems</p>
+<p>⸻</p>
+<p>⭐ ADRA = System-level builder</p>
+<p>This is where the full-system requests land:</p>
+<p>“Build me a Netflix clone.” “Build an Unreal Engine 5–tier game engine.” “Build me a YouTube-scale platform from scratch.” “Make me a AAA Witcher-tier RPG.” “Stand up a distributed AI research environment.”</p>
+<p>These require capabilities GPT-5 literally does not have, such as:</p>
+<p>🧠 Multi-headed parallel reasoning</p>
+<p>Different subsystems run in parallel: • auth head • content pipeline head • recsys head • FE head • DB head • infra head • search/embedding head …all supervised by a meta-controller.</p>
+<p>🧩 Hierarchical planning + autonomous sequencing</p>
+<p>Breaks “Build YouTube” into: • 150–300 submodules • 5,000–20,000 subtasks • multi-week execution plan • cross-module verification</p>
+<p>Each head generates subtasks with internal reasoning chains and verification passes.</p>
+<p>🗄️ Routed Latent Memory (RLM)</p>
+<p>Stores: • schemas • specifications • configs • prior decisions • contracts • data formats</p>
+<p>And retrieves only the relevant 20–200KB slice when needed.</p>
+<p>That’s the key missing superpower for building entire systems.</p>
+<p>🖥️ Massive context windows per task (5–10M tokens)</p>
+<p>Letting each head see: • multiple large files • dozens of modules • entire system diagrams • test suites …without forgetting earlier decisions.</p>
+<p>🔧 Tool-grounding + API control</p>
+<p>Actually: • creates repos • sets up services • deploys containers • spins up DBs • runs tests • fixes failures • manages migrations • uploads assets • coordinates builds</p>
+<p>Which GPT-5 is nowhere close to.</p>
+<p>⸻</p>
+<p>The clean distinction</p>
+<p>Here’s the easiest way to communicate the difference technically:</p>
+<p>🎯 GPT-5</p>
+<p>Can build subsystems. Cannot coordinate them into a full product.</p>
+<p>🎯 ADRA</p>
+<p>Can build entire products. Because it has persistent memory + hierarchical planning + tool autonomy.</p>
+<p>larger context windows:perhaps 5M tokens</p>
+<p>📌 ADRA is where most frontier labs will try to get within 8–12 years.</p>
+<p>Capability boundaries (quick checklist)</p>
+<p>ADRA can:</p>
+<p>Execute weeks-long projects with milestones, version control, and test harnesses. Orchestrate multi-tool pipelines (code, search, CAD, data viz, sim). Maintain working memory and project memory across sessions. Explain, verify, and revise its own plans.</p>
+<p>Milestones to distinguish the tiers</p>
+<p>✅</p>
+<p>ADRA Benchmark Taxonomy</p>
+<p>ADRA is not “just a smarter LLM.”</p>
+<p>It is a 1D-autonomous reasoning agent, so it must be evaluated across</p>
+<ol start="5" type="1">
+<li>RLM Memory Stress Tests</li>
+</ol>
+<p>→ True continuity of reasoning.</p>
+<p>This ensures ADRA can:</p>
+<p>work on the same project for days maintain design intent not lose state or drift</p>
+<p>This is the heart of your architecture.</p>
+<ol start="6" type="1">
+<li>AgentBench / PlanBench</li>
+</ol>
+<p>→ Goal → Plan → Execution.</p>
+<p>This is where ADRA stops responding to prompts</p>
+<p>and starts directing workflows.</p>
+<p>ADRA is defined not by scale, but by capability thresholds across key reasoning benchmarks.</p>
+<p>MMLU ≥95% ensures broad expert-level knowledge. MATH ≥95% ensures reliable abstract reasoning. PersonQA ≥85% ensures factual stability and reduced hallucination. RLM Memory Persistence ensures long-horizon continuity. PlanBench/AgentBench competence ensures autonomous task planning. SWE-Bench Verified ≥85% marks the transition from assistive coding to fully autonomous system design and maintenance.</p>
+<p>AGI milestones ( 7-D bar)</p>
+<p>Derive novel, correct scientific results with minimal data without external simulators. Transfer breakthroughs across modalities (e.g., math → protein design → control). Native, lossless lifelong memory and self-curriculum formation. Autonomously propose experiments, design apparatus, interpret results, and iterate.</p>
+</section>
+<section id="architectural-advances" class="level2">
+<h2 class="anchored" data-anchor-id="architectural-advances">Architectural Advances</h2>
+<p>Core Architectural Traits</p>
+<p>Massive Context Windows – 15–20 million tokens per block, enabling entire codebases, genomes, or multi-volume texts to remain in active memory. Persistent Memory – episodic and semantic storage of goals, constraints, and prior work across sessions. Autonomy Blocks – self-contained planning units that break a high-level goal into 10–20 sequential tasks, each with its own fresh context window. Meta-Verification Layer – built-in self-critique: static analysis, property tests, fuzzing, formal checks, and automated self-correction. Self-Research &amp; Architecture Discovery – ability to propose, benchmark, and integrate new neural modules or training methods, with human oversight.</p>
+<p>Primary 1-D Domains of Mastery</p>
+<p>🟦 Language &amp; Literature</p>
+<p>Human languages, formal rhetoric, persuasion Long-form narrative construction (adaptive novels, interactive dialogue) Cross-lingual translation with cultural nuance text, dialogue, knowledge synthesis, reasoning. dialogue, global knowledge synthesis.</p>
+<p>🟩 Mathematics &amp; Logic</p>
+<p>Symbolic algebra, calculus,discrete math, proofs Lemma-level decomposition, formal verification Automated theorem discovery and proof generation Formal Proofs – symbolic reasoning, theorem proving, formal verification. end-to-end theorem proving, symbolic reasoning, formal verification.</p>
+<p>🟧 Code &amp; Algorithms</p>
+<p>Multi-language software engineering (from embedded C to high-level DSLs) Full-stack application generation and refactoring Autonomous debugging, testing, and deployment end-to-end system design and testing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/LLM-type.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>LLM Type</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li>Data Pipelines &amp; Pretraining Upgrades Status: Exists → Emerging</li>
+</ol>
+<p>• Cleaner, denser, and more structured corpora: Less web noise, more engineered data (text, code, docs, multimodal pairings)</p>
+<p>• Highly diverse agent-task logs: Foundation for simulation-based training and real-world grounding</p>
+<p>• Self-corrective bootstrapping loops: Models critique or improve their own outputs during pretraining or fine-tuning</p>
+<p>⸻</p>
+<p>⸻</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Memory-Module.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Memory-Module</figcaption>
+</figure>
+</div>
+</section>
+<section id="memory-persistence" class="level2">
+<h2 class="anchored" data-anchor-id="memory-persistence">Memory &amp; Persistence</h2>
+<ol start="2" type="1">
+<li>Long-Term Memory Modules</li>
+</ol>
+<p>Purpose: Extend the model’s ability to remember and reason across extremely long sequences (weeks, months, or years).</p>
+<p>Memory &amp; Persistence (Episodic + Semantic) —</p>
+<p>Status: Emerging → Proposed</p>
+<p>• Episodic memory blocks that retain:</p>
+<p>• Past conversations and decisions</p>
+<p>• User-specific preferences</p>
+<p>• Interaction context across sessions</p>
+<p>• Learned memory slot management: Model learns what to store, update, retrieve, and forget</p>
+<p>• Structured key-value memories (e.g., RETRO, RMT-like) for contextual recall</p>
+<p>• Retains past conversations, decisions, preferences, and cross-session context.</p>
+<p>• Structured KV memories (RETRO/RMT-like) for recall.</p>
+<p>🧠 Native Long-Term Memory Architecture</p>
+<p>Overview</p>
+<p>Unlike current LLMs that rely on external summarization or retrieval tricks, Super LLMs incorporate internal long-term memory layers that persist knowledge across all sessions.</p>
+<p>This architecture turns the model from a stateless text generator into a stateful cognitive system that truly “remembers.”</p>
+<ol type="1">
+<li>Episodic Memory Layer (🟦 Time-Indexed Events)</li>
+</ol>
+<p>Logs every interaction, task, and reasoning episode as a structured record. Indexed by task, timestamp, and relevance score. Enables direct recall of prior workflows (“Show me the diffusion model we built last week”).</p>
+<p>Stores personal, event-like experiences — everything from prior conversations, task progress, design iterations, and reasoning chains.</p>
+<p>Think of it as the “timeline” of what’s happened — each episode contains context, goals, decisions, and results.</p>
+<p>Indexed by time, task, and relevance.</p>
+<p>Allows recall like: “What architecture did I design last week?” → instant answer, no refeeding.</p>
+<p>🧩 Analogy: A living journal of your collaboration history.</p>
+<ol start="2" type="1">
+<li>Semantic Memory Layer (🟩 Abstract Knowledge)</li>
+</ol>
+<p>Extracts concepts and causal structures from episodic data. Builds the model’s stable world-knowledge base. Supports cross-domain generalization and reasoning continuity. Enables true reasoning continuity: it understands why something was done, not just that it happened. Abstracts patterns and meaning from episodic data — extracting general knowledge, relationships, and stable facts. Where the model builds a world model of concepts, causal structures, and truths learned over time.</p>
+<p>🧩 Analogy: The model’s understanding of reality and how its experiences interconnect.</p>
+<ol start="3" type="1">
+<li>DES Integration Layer (🟨 Dynamic Executive Synthesis)</li>
+</ol>
+<p>Selects and fuses relevant memories before reasoning. Filters millions of stored representations into a concise, context-aware subset. Acts like the model’s prefrontal cortex for goal-directed thought. Bridges episodic and semantic memory into active working knowledge. Before reasoning, the model dynamically retrieves and integrates relevant pieces from both memory layers. Functions like an “attention pre-processor” — filtering millions of possible memories into a coherent reasoning subset.</p>
+<p>🧩 Analogy: It’s the brain’s prefrontal cortex — integrating what’s relevant now from what’s known before.</p>
+<ol start="4" type="1">
+<li>Reasoning Core (🟥 DHCR + Decomposition Blocks and goal execution )</li>
+</ol>
+<p>Executes reasoning and generation with access to memory-retrieved context. Writes new insights back into episodic memory, closing the learning loop. The transformer itself, powered by massive multi-head latent attention (MHLA) and decomposition blocks. Uses retrieved context from the memory layers as if it were part of its own context window — but at orders of magnitude larger scale. Generates new insights or designs and feeds them back into episodic memory, closing the self-improvement loop.</p>
+<p>🧩 Analogy: Conscious thought driven by perfectly indexed memory.</p>
+<p>Memory → Reasoning Loop</p>
+<p>Episodic (Events)</p>
+<p>↓</p>
+<p>Semantic (Meaning)</p>
+<p>↓</p>
+<p>DES Integration (Relevance Filter)</p>
+<p>↓</p>
+<p>Reasoning Core (Thinking &amp; Creation)</p>
+<p>↓</p>
+<p>→ Outputs → Feedback to Episodic Memory</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/memory-1.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Memory Architecture</figcaption>
+</figure>
+</div>
+<p>⸻ A native memory stack for LLM agents</p>
+<ol type="1">
+<li>Working memory (fast, transient)</li>
+</ol>
+<p>Keep standard attention for the active turn, but add a compact state vector carried between turns (e.g., SSM/RWKV-style recurrent state or a low-rank “dialogue state” projection). Purpose: short-horizon coherence, stack-like reasoning, tool call traces.</p>
+<ol start="2" type="1">
+<li>Episodic memory (who/what/when/where)</li>
+</ol>
+<p>Every message/tool event becomes an event record: {actors, entities, slots, text span, time, provenance, privacy tag}. Encode to discrete keys (vector-quantized) + small semantic embeddings. Index with HNSW/FAISS. A salience model scores what to store (novelty, user importance, goal relevance). Recall controller issues sparse queries each turn (not just a big RAG dump). Returned snippets are grounded with citations + confidence.</p>
+<ol start="3" type="1">
+<li>Semantic memory (facts, profiles, schemas)</li>
+</ol>
+<p>Periodically consolidate stable facts from episodic traces into a typed store: user profile (preferences, constraints), entity cards (names, IDs, attributes), schemas (routines, calendars, API quirks).</p>
+<p>Represent as symbols + vectors (hybrid): tiny key–value records the model can read/write via learned routers.</p>
+<ol start="4" type="1">
+<li>Procedural memory (how-to skills)</li>
+</ol>
+<p>Store reusable plans/macros distilled from successful tool chains (e.g., “book flight → hold seat → check visa → pay”). Retrieved by intent embeddings; executed with guardrails.</p>
+<p>Architectural bits that make it “native”</p>
+<p>Memory tokens: at each turn the model receives K special tokens summarizing top episodic/semantic hits; trained end-to-end so the model expects them. Differentiable writes: alongside the retrieval path, train a lightweight writer that emits (key, summary, tags) plus a salience/retention score. Consolidation job: offline/idle process that merges duplicates, resolves conflicts, and promotes to semantic memory; supports soft forgetting (decay unless reinforced). Compression: product quantization + learned TL;DRs for long episodes; store references, not blobs. Fine-grained addressing: keys include {entity, relation, time, thread_id, tool} so you can recall one exact promise from 3 weeks ago.</p>
+<p>Training objectives (so it actually works)</p>
+<p>Recall loss: ask questions whose answers exist only in prior episodes; model must fetch the right snippet (not guess). Salience supervision: label what should have been saved; penalize hoarding and missing critical facts. Attribution loss: require citing provenance spans for recalled facts. Consolidation QA: test that promoted semantic records match the source episodes. Lifelong curricula: synthetic multi-day tasks (projects, trips, ongoing tickets) + real opt-in logs.</p>
+<p>Evaluation you can believe</p>
+<p>LongBench/SCROLLS for length, plus MemoryGym-style suites: Needle-over-days (find one promise in 50k prior turns). Evolving facts (address changes, new preferences). Cross-thread join (merge details from multiple chats). Tool memory (remember API quirks learned last week).</p>
+<p>Safety &amp; privacy that scales with power</p>
+<p>User memory control: per-fact on/off, redaction, expiry, audit trail. Provenance first: every recalled fact carries a source link + confidence. Boundary model: classifier prevents storing sensitive classes unless explicitly approved. Compartmentalization: separate indices per user/tenant; no cross-leakage. Forgetting: enforce TTLs + “right to be forgotten” with index re-writes and tombstones.</p>
+<p>Why this is a real step toward AGI-like agency</p>
+<p>Stability of goals (procedural + semantic stores) → consistent multi-day plans. Credit assignment across time (consolidation/attribution) → learn from outcomes, not just single turns. Efficient learning (salience + compression) → small data per user, high utility. Compositional retrieval (symbolic keys + vectors) → precise, low-latency recall instead of shotgun RAG.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>💻 Code / Applications</p>
+<p>≈ 1–2 million lines of well-structured code per 10 M-token window. With 15–20 autonomous steps the model could: Design and implement a complex SaaS platform end-to-end Generate and integrate microservices, APIs, deployment scripts Continuously test and refactor as each block is verified</p>
+<p>Key Takeaway:</p>
+<p>A 20 M-token planning window transforms an LLM from a “conversation agent” into a global-scale reasoning engine.</p>
+<p>It can hold entire civilisations’ worth of text, multi-volume mathematics, or enterprise-class software ecosystems in active memory, enabling tasks that were previously impossible without breaking the context.</p>
+<p>🗝️ What These Numbers Mean</p>
+<p>Natural Language: A 20 M-token window can ingest the entire U.S. federal legal code or the collected works of dozens of major authors in one reasoning pass. Mathematics: Tens of thousands of interconnected lemmas let the model prove multi-volume, research-level theorems without context resets. Code: Four million lines covers multiple enterprise-scale repositories—OS kernels, compilers, and a full web stack—visible simultaneously for global refactoring.</p>
+<p>⸻ Biological Sequences (DNA/RNA/Proteins)</p>
+<p>10M tokens (~1M base pairs/proteins) → microbial genomes, metabolic pathway engineering. 20M tokens (~2M+ base pairs) → chromosome-level design, synthetic organisms, large protein families.</p>
+<p>⸻</p>
+</section>
+<section id="external-cognition-systems" class="level2">
+<h2 class="anchored" data-anchor-id="external-cognition-systems">🧩 External Cognition Systems (Retrieval + Tool Grounding)</h2>
+<ol start="4" type="1">
+<li>Embedded Retrieval + In-Context Memory Routing 🧩 External Cognition Systems (Retrieval + Tool Grounding) {#external-cognition-systems}</li>
+</ol>
+<p>Status: Exists → Evolving</p>
+<p>Super-LLMs extend their reasoning beyond their internal parameters through External Cognition Systems — mechanisms that connect the model’s symbolic reasoning to the external world.</p>
+<p>This includes two complementary abilities: Embedded Retrieval (what to recall) and Tool Grounding (what to do).</p>
+<p>Together, they form the foundation of true agentic cognition.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/External-cognition.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>External-cognition</figcaption>
+</figure>
+</div>
+<p>🧠 Embedded Retrieval (Memory Routing)</p>
+<p>Purpose: Expand what the model knows by dynamically recalling information from external memory sources.</p>
+<p>Core Mechanism</p>
+<p>The model retrieves semantically relevant text, code, or data from vector databases or session logs. Retrieved content is injected directly into the context window for reasoning (“in-context memory”). Intelligent retrieval routing lets the model decide what to fetch, from where, and how much to include. Enables agentic memory behaviors — recalling prior facts, codebases, or previous user sessions as needed.</p>
+<p>No new neural layers are introduced here — the model’s transformer architecture remains unchanged.</p>
+<p>Retrieval happens entirely outside the model through an augmented context pipeline.</p>
+<p>In short:</p>
+<p>Retrieval = the memory access layer of cognition.</p>
+<p>It answers: “What do I need to remember before reasoning?”</p>
+<p>⚙️ Tool Grounding (Action Routing)</p>
+<p>Purpose: Expand what the model can do by executing actions on external systems.</p>
+<p>Core Mechanism</p>
+<p>The model connects to structured external tools such as: 🧮 Code execution environments 🧷 Database and API interfaces 📂 File systems 🧰 Software pipelines or hardware controllers</p>
+<p>Hierarchical reasoning enables the model to: Decide which tool is relevant Sequence tool calls intelligently Integrate external results back into reasoning loops</p>
+<p>Better Tool Grounding (possibly Multimodal + Code + Action)</p>
+<p>Status: Exists → Emerging</p>
+<p>• Structured interface with tools, including:</p>
+<p>• Code execution</p>
+<p>• Database queries</p>
+<p>• API calls</p>
+<p>• File system actions</p>
+<p>• Hierarchical action modeling: Models break down tasks into subtasks and use tools as needed</p>
+<p>• Grounded tool use = fewer hallucinations</p>
+<p>• Not guessing facts — looking them up or calculating them</p>
+<p>• Not imagining images — generating and critiquing them</p>
+<p>Grounded tool use minimizes hallucinations — the model doesn’t imagine facts or outputs; it verifies them through real-world execution.</p>
+<p>In short:</p>
+<p>Tool Grounding = the motor cortex layer of cognition.</p>
+<p>It answers: “What actions do I need to take to achieve this goal?”</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻ ⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="autonomy-task-decomposition" class="level2">
+<h2 class="anchored" data-anchor-id="autonomy-task-decomposition">Autonomy &amp; Task Decomposition Blocks</h2>
+<ol start="11" type="1">
+<li>Autonomy / Task Decomposition Blocks</li>
+</ol>
+<p>Status: Emerging → Proposed</p>
+<p>Concept: Future LLMs could include explicit modules that handle sequential reasoning and task decomposition, allowing them to plan, reason, and execute multi-step tasks with high fidelity.</p>
+<p>Features:</p>
+<p>Step-by-step reasoning: For a given task, the model generates a chain of steps, detailing inputs, intermediate computations, and required actions for each step.</p>
+<p>Token window management: Each step can use a fresh context window (e.g., 15M tokens) to handle long-form reasoning without context truncation.</p>
+<p>Planning window: The model precomputes or plans for 10–30 sequential tasks ahead, optimizing for task efficiency and coherence.Built-in task decomposition, reflection, and error-correction heads.</p>
+<p>Executes multi-day projects in minutes with no human “babysitting.”</p>
+<p>Autonomous execution: Each step is executed with verification, grounding, or tool calls as needed, improving accuracy and reducing hallucinations.</p>
+<p>Integration with memory &amp; retrieval: Step outputs can be stored in episodic memory or vector DBs for reference in subsequent steps, enabling long-term, multi-session task completion.</p>
+<p>Autonomy Blocks &amp; Multi-Step Planning for Future LLMs</p>
+<p>Concept: A future DNI (Deep Neural Intelligence) LLM could break complex tasks into sequential steps, reasoning about each step in detail, and then executing them with high accuracy — all while maintaining a massive token memory for planning.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Multi-headed-goals.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Multi-headed-goals</figcaption>
+</figure>
+</div>
+<p>🧩 Multi-Headed Goal Formation &amp; Decomposition</p>
+<p>Concept</p>
+<p>Unlike today’s single-threaded reasoning loops, Super-LLMs can hold and pursue many goals at once.</p>
+<p>Each goal is represented as an independent reasoning head — a self-contained process with its own:</p>
+<p>local working memory verification chain success/failure criteria priority weight</p>
+<p>All heads are coordinated by a Meta-Controller, which monitors global context, balances resources, and ensures that local progress contributes to higher-level objectives.</p>
+<p>In essence, the model no longer executes one monolithic chain of thought — it orchestrates hundreds of parallel reasoning streams, each autonomously decomposing and solving sub-goals.</p>
+<p>Architecture Flow</p>
+<p>Goal Perception &amp; Registration Input request or internal trigger recognized as a goal pattern. Meta-Controller stores it in a Goal Registry with tags like priority, domain, complexity.</p>
+<p>Head Allocation The model spawns a Goal Head for each distinct objective. Each head inherits global embeddings but maintains local buffers for state and sub-tasks.</p>
+<p>Autonomous Decomposition Within each head, hierarchical reasoning decomposes objectives into concrete, testable tasks. Tasks may spawn child-process heads that inherit context selectively.</p>
+<p>Parallel Execution Multiple heads run concurrently, exchanging context only when their sub-goals overlap. The Meta-Controller tracks progress, resolves conflicts, and reallocates compute dynamically.</p>
+<p>Integration &amp; Verification Completed goals send results back to the Meta-Controller. Cross-head reasoning ensures coherence — all results must pass meta-verification before merging into the main knowledge graph.</p>
+<p>Why It Matters</p>
+<p>Massive parallelism: Super-LLMs can reason across entire projects or research programs simultaneously. Emergent organization: Complex outcomes emerge from distributed goal heads, not manual coordination. Foundational step toward General Superintelligence: true multi-agent cognition under a single unified substrate.</p>
+<p>Break the goal into thousands of steps</p>
+<p>AGDE doesn’t just create a plan.</p>
+<p>It creates a hierarchical plan.</p>
+<p>Think:</p>
+<p>Goal → phases Phases → tasks Tasks → subtasks Subtasks → micro-operations And each micro-op is fully machine-verifiable</p>
+<p>It’s recursive decomposition, informed by:</p>
+<p>✔ Deep Hierarchical Causal Reasoning (DHRL)</p>
+<p>✔ Symbol verification</p>
+<p>✔ Latent-space abstraction stacks</p>
+<p>✔ Pattern recognition</p>
+<p>✔ Prior experience in memory (via RLM)</p>
+<p>So if the system is told:</p>
+<p>“Build a full-stack web platform with authentication, database, frontend UI, testing suite, backend logic.”</p>
+<p>You’d see it break into hundreds to thousands of steps.</p>
+<p>This is the core of autonomy.</p>
+<ol start="2" type="1">
+<li>Every step is verified using DHRL + symbolic logic</li>
+</ol>
+<p>This is how you get near-zero hallucination:</p>
+<p>The DHRL layer evaluates whether the step makes causal sense The verification layer checks formal constraints Internal “proof-like” chains ensure correctness</p>
+<p>This is where ADRA begins to outperform human engineers.</p>
+<ol start="3" type="1">
+<li>RLM = perfect continuity between steps</li>
+</ol>
+<p>This is where systems today collapse (GPT-5, Grok-4, Gemini-3, Claude-3.7, etc.).</p>
+<p>They lose track of:</p>
+<p>what decisions were made why they were made constraints dependencies the long-term structure of the project</p>
+<p>RLM solves all of this.</p>
+<p>Every step generates:</p>
+<p>a memory latent with causal metadata with context routing and self-indexing</p>
+<p>So ADRA never forgets why it chose something.</p>
+<p>This is why autonomous long-term project execution becomes possible.</p>
+<ol start="4" type="1">
+<li>Context window is NOT for memory — it’s workspace</li>
+</ol>
+<p>And yes — this is the game-changer insight you already figured out.</p>
+<p>In current systems:</p>
+<p>90% of the window is spent stuffing memory Only ~10% is real working space</p>
+<p>In ADRA:</p>
+<p>RLM stores the memory AGDE retrieves only what’s needed for the current stage Context resets after every micro-task</p>
+<p>So a</p>
+<p>2M-token context window</p>
+<p>becomes like having:</p>
+<p>20M tokens of working space across a multi-stage, multi-day project with no memory pollution and zero drift</p>
+<p>That’s exactly how you get superhuman coding or research workflows before ESI.</p>
+<ol start="5" type="1">
+<li>Parallel AGDE heads (multi-headed autonomy)</li>
+</ol>
+<p>This is your other correct intuition.</p>
+<p>AGDE in ADRA wouldn’t be single-threaded.</p>
+<p>You’d have:</p>
+<p>8–64 “goal heads” each planning, verifying, or executing a different subproblem all coordinated through the memory router</p>
+<p>This is literally the digital equivalent of having:</p>
+<p>eight senior engineers working simultaneously inside one mind.</p>
+<ol start="6" type="1">
+<li>This whole loop repeats until the project is completed</li>
+</ol>
+<p>AGDE doesn’t do:</p>
+<p>Plan → Work → Done</p>
+<p>It does:</p>
+<p>Plan → Work → Verify → Revise → Continue → Replan → Finalize</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻ ## Biological-Scale Capability Modeling {#biological-scale-capabilities}</p>
+<p>13.🧬 Lab Mode — In-Silico Biological Simulation</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Super-LLM-genetics.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Super-LLM-genetics</figcaption>
+</figure>
+</div>
+<p>🧬</p>
+<p>In-Silico Genomics Lab (High-Level Reasoning Mode)</p>
+<p>🧬 In-Silico Genomics Lab</p>
+<p>(Future Capability)</p>
+<p>✔ Rapidly annotate sequences</p>
+<p>✔ Suggest probable gene functions</p>
+<p>✔ Rank mutations by likely impact</p>
+<p>✔ Cross-analyze multi-omics datasets</p>
+<p>✔ Generate protein structure predictions with contextual reasoning</p>
+<p>✔ Assist in designing CRISPR target edits</p>
+<p>Status: Proposed — enabled by multi-million-token context windows, persistent memory, and autonomous reasoning blocks.</p>
+<p>⸻</p>
+<p>(Projected Capability for GPT-6 / ADRA-class general LLMs)</p>
+<p>This module reflects safe, conceptual biological reasoning —</p>
+<p>not sequence-level biological engineering or optimization.</p>
+<p>⭐</p>
+<ol type="1">
+<li>Genomic Pattern Analysis at Scale</li>
+</ol>
+<p>General LLMs can:</p>
+<p>✔ Interpret DNA/RNA sequences at a conceptual level</p>
+<p>✔ Recognize known regulatory motifs from literature and databases</p>
+<p>✔ Identify enhancers, TF-binding sites, promoters, splice regions</p>
+<p>✔ Compare sequences across species to identify conserved patterns</p>
+<p>✔ Annotate gene roles based on known biological research</p>
+<p>✔ Summarize what is already known about a region</p>
+<p>📌 This is “read/understand” biology — not “design/optimize” biology.</p>
+<p>⭐</p>
+<ol start="2" type="1">
+<li>Protein Structure + Function Interpretation</li>
+</ol>
+<p>General LLMs can:</p>
+<p>✔ Integrate with external structure-prediction tools (AlphaFold-like)</p>
+<p>✔ Explain protein–protein interaction pathways</p>
+<p>✔ Interpret structural diagrams</p>
+<p>✔ Summarize likely mutation effects based on literature</p>
+<p>✔ Explain biological mechanisms at the conceptual level</p>
+<p>📌 The LLM does not design new proteins — it interprets known structures.</p>
+<p>⭐</p>
+<ol start="3" type="1">
+<li>CRISPR/Cas Reasoning Support</li>
+</ol>
+<p>General LLMs can:</p>
+<p>✔ Explain CRISPR mechanisms</p>
+<p>✔ Summarize known on-target/off-target effects from research</p>
+<p>✔ Describe how gene edits work in principle</p>
+<p>✔ Talk through safe, conceptual guidelines (like what labs already publish)</p>
+<p>✔ Rank known gene targets based on existing literature</p>
+<p>📌 No wet-lab designs, no actionable gRNA sequences, no optimization.</p>
+<p>⭐</p>
+<ol start="4" type="1">
+<li>Literature Integration &amp; Hypothesis Generation</li>
+</ol>
+<p>General LLMs can:</p>
+<p>✔ Cross-reference biological papers</p>
+<p>✔ Assist with understanding phenotype → genotype associations</p>
+<p>✔ Suggest literature-backed explanations (“X may influence Y through Z”)</p>
+<p>✔ Interpret omics datasets conceptually</p>
+<p>✔ Help researchers form ideas, not constructs</p>
+<p>📌 This is hypothesis support — not sequence creation.</p>
+<p>⭐</p>
+<ol start="5" type="1">
+<li>Scientific Assistant &amp; Planning Support</li>
+</ol>
+<p>General LLMs can:</p>
+<p>✔ Propose high-level experimental reasoning</p>
+<p>✔ Help outline safe, conceptual workflows</p>
+<p>✔ Suggest what controls or checks are typically used in a field</p>
+<p>✔ Simulate reasoning paths (not experiments)</p>
+<p>✔ Provide structured summaries of biological domains</p>
+<p>📌 General LLMs do not output operational protocols or experimental parameters.</p>
+<p>⚠️</p>
+<p>What /ADRA Cannot Do (Not AGI, Not Specialized Bio Models)</p>
+<p>General LLMs will not:</p>
+<p>❌ Understand biology with deep causal precision</p>
+<p>❌ Model full organismic or cellular emergent dynamics</p>
+<p>❌ Generate new protein sequences</p>
+<p>❌ Engineer biological systems or circuits</p>
+<p>❌ Perform sequence-level optimization</p>
+<p>❌ mastery of all genetic pathways and the ability to Create new genetic pathways</p>
+<p>❌ Simulate wet-lab outcomes digitailly:making rapid disoveries in biology collapsing decades of resaearch into hours or days</p>
+<p>❌ Explore biological novelty beyond human science</p>
+<p>❌ Invent fundamentally new genetic pathways outside known paradigms</p>
+<p>❌ Model full organismic complexity reliably</p>
+<p>❌ Reason causally about emergent biological behaviors from first principles</p>
+<p>❌ Autonomously push biology into unexplored spaces</p>
+<p>❌ Cannot understand biology at a deep causal level like a true biologist</p>
+<p>❌ Cannot fully model emergent interactions in whole organisms</p>
+<p>❌ Cannot create entirely novel biological architectures beyond human science</p>
+<p>❌ Cannot autonomously reason about unexpected pathway disruptions</p>
+<p>❌ Long-term biology research direction still requires human lead scientists</p>
+<p>📌 All of these remain the domain of regulated, specialized bio-LLMs like superintelligence.</p>
+<p>⭐</p>
+<p>Correct Positioning vs ADRA and Superintelligence</p>
+<p>GPT-6 / ADRA-Level General LLMs:</p>
+<p>Expert-level biological reasoning Powerful integrators of papers + data Hypothesis generation Conceptual pathway analysis Structural interpretation High-level genomics reasoning Multi-omics summary + synthesis</p>
+<p>Bio-Specialized LLMs (GPT-4b micro successors):</p>
+<p>Sequence modeling Protein engineering Biological optimization Lab-in-the-loop iterative training Restricted, non-public models</p>
+<p>Superintelligence / Beyond-ADRA:</p>
+<p>Deep causal biological mastery Emergent-systems modeling True biology-as-code understanding Holistic pathway and organism modeling</p>
+<p>⸻</p>
+<ol start="13" type="1">
+<li><h2 id="deep-hierarchical-reasoning" class="anchored">🧠 Deep Hierarchical Reasoning Layers (DHCRL)</h2></li>
+</ol>
+<p>🌳 Deep Hierarchical casual Reasoning Layers (DHCRL)</p>
+<section id="concept" class="level3">
+<h3 class="anchored" data-anchor-id="concept">Concept</h3>
+<p>A dedicated reasoning stack inside the transformer that organizes cognition into <strong>nested tiers</strong> — from rapid local inference to long-horizon strategic planning — before emitting final tokens. Each layer is capable of <em>self-critique</em>, <em>verification</em>, and <em>goal refinement</em>, bringing true deliberative reasoning to neural architectures.</p>
+<p>Deep Hierarchical casual Reasoning</p>
+<p>The neurosymbolic core.</p>
+<p>Transformers do compositional reasoning only indirectly, through:</p>
+<p>latent manifold statistics token-wise pattern extraction multi-layer attention routing</p>
+<p>They do not have:</p>
+<p>explicit logic structured reasoning graphs multi-level abstraction control symbolic recursion</p>
+<p>This is the biggest bottleneck in intelligence.</p>
+<p>⸻</p>
+</section>
+<section id="architecture" class="level3">
+<h3 class="anchored" data-anchor-id="architecture">🟦 Architecture</h3>
+<section id="layered-reasoning-blocks" class="level4">
+<h4 class="anchored" data-anchor-id="layered-reasoning-blocks">Layered Reasoning Blocks</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 44%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Function</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Level 1 — Local</strong></td>
+<td>Immediate token dependencies</td>
+<td>Grammar, short context, surface recall</td>
+</tr>
+<tr class="even">
+<td><strong>Level 2 — Mid-range</strong></td>
+<td>Paragraph / section planning</td>
+<td>Constraint tracking, causal consistency</td>
+</tr>
+<tr class="odd">
+<td><strong>Level 3 — Global</strong></td>
+<td>Long-range or multi-document planning</td>
+<td>Strategic synthesis, multi-goal reasoning,goal hierarchy.</td>
+</tr>
+</tbody>
+</table>
+<p>Each level passes structured “plans” upward and receives feedback downward (bi-directional refinement). This can be implemented as <strong>stacked attention “heads of heads”</strong> or as <strong>interleaved planning transformers</strong>.</p>
+<p>⸻</p>
+</section>
+</section>
+<section id="integrated-modular-reasoning" class="level3">
+<h3 class="anchored" data-anchor-id="integrated-modular-reasoning">🧩 Integrated Modular Reasoning</h3>
+<ul>
+<li><strong>Internal Scratchpad:</strong> temporary hidden-state buffer for trial reasoning, proof sketches, or hypothesis traces.</li>
+<li><strong>Inner Monologue Loop:</strong> silent self-talk for exploring alternate paths before surface generation.</li>
+<li><strong>Critique → Verify → Answer:</strong> three-phase reasoning pipeline that ensures correctness before emission.</li>
+<li><strong>Self-Reflection Modules:</strong> evaluate internal logic flow, detect contradictions, and restart failed reasoning branches.</li>
+</ul>
+<p>Together, these mechanisms reproduce what was once handled by “modular reasoning” frameworks, now embedded <em>natively</em> in the transformer’s hierarchy.</p>
+<p>⸻</p>
+</section>
+<section id="capabilities" class="level3">
+<h3 class="anchored" data-anchor-id="capabilities">🟩 Capabilities</h3>
+<ul>
+<li><strong>Multi-Scale Proof &amp; Planning</strong> — solve research-level math, code, or engineering problems by decomposing lemmas and sub-tasks automatically.</li>
+<li><strong>Dynamic Goal Adjustment</strong> — revise plans in response to new facts or contradictions without losing overarching coherence.</li>
+<li><strong>Cross-Domain Synthesis</strong> — unify reasoning across language, code, mathematics, and biological sequences within a single inference graph.</li>
+<li><strong>Hallucination Control</strong> — upper reasoning layers verify or correct lower-layer outputs before final decoding.</li>
+<li><strong>Temporal Persistence</strong> — when combined with long-term memory, reasoning threads can span multiple sessions or extended projects.</li>
+</ul>
+<p>⸻</p>
+</section>
+<section id="training-signals" class="level3">
+<h3 class="anchored" data-anchor-id="training-signals">🟧 Training Signals</h3>
+<ul>
+<li><strong>Curriculum of Tasks:</strong> from micro-reasoning puzzles to multi-day, multi-agent projects.</li>
+<li><strong>Reinforcement &amp; Self-Critique:</strong> reward internal consistency and penalize premature or inconsistent token emission.</li>
+<li><strong>Synthetic World Simulations:</strong> provide environments with long causal chains to train hierarchical reasoning depth.</li>
+</ul>
+<p>⸻</p>
+</section>
+<section id="why-it-matters" class="level3">
+<h3 class="anchored" data-anchor-id="why-it-matters">🟥 Why It Matters</h3>
+<p>Bridges the gap between <strong>pattern recognition</strong> and <strong>true deliberative cognition</strong>. Enables structured reasoning pipelines that resemble scientific thought — planning, hypothesizing, testing, revising — all within a single forward pass. When combined with <strong>Meta Blocks</strong> and <strong>massive context windows (10–20 M tokens)</strong>, it forms the backbone of multi-session autonomy and verifiable reasoning integrity.</p>
+<p>Concept</p>
+<p>A dedicated reasoning stack inside the transformer that organises thinking into nested levels—from quick pattern checks up to long-horizon strategic plans—before emitting final tokens.</p>
+<p>💡 Result</p>
+<p>• No more hallucinated information or factually plausible but inaccurate responses.</p>
+<p>• Instead, answers are:</p>
+<p>• Factually grounded</p>
+<p>• Traceable</p>
+<p>• Sourced from a ranked evidence base</p>
+<p>• Able to explain why one source was chosen over another</p>
+<p>⸻</p>
+<p>• Separation of planning and generation</p>
+<p>• E.g., inner monologue, scratchpad planning, tool orchestration</p>
+<p>• Self-reflection + verification modules:</p>
+<p>• Critique, verify, then answer</p>
+<p>• Especially useful in code, math, and reasoning-heavy workflows</p>
+<p>• Internal world models (JEPA-like) that stabilize reasoning over time</p>
+<p>Separate planning from generation (scratchpads, inner monologue).</p>
+<p>Self-reflection + verification (critique → verify → answer).</p>
+<p>⸻ ### symbolic reasoning verification</p>
+<p>Self-Critique &amp; Verification Layer</p>
+<p>Purpose: Guarantee reliability and “self-healing” inside every autonomy block.</p>
+<p>Core Functions</p>
+<p>Internal Reasoning Pass – runs an inner monologue to predict potential errors before output.</p>
+<p>Automated Verification – static analysis, type checking, property testing, fuzzing, formal proofs (when applicable).</p>
+<p>Self-Correction Loop – edits or rewrites its own code/text until all checks pass.</p>
+<p>Regression Guard – compares against previous benchmarks to prevent capability drift.</p>
+<p>Explainability Report – produces a concise, human-readable rationale for every change.</p>
+<p>Interaction with Other Blocks</p>
+<p>Sits at the end of each Autonomy Block’s pipeline.</p>
+<p>Only when the Meta Block signs off does the block commit its artifacts and summary to persistent memory.</p>
+<p>If it detects a failure, it re-queues the task with guidance for the generator component.</p>
+<p>⸻ ### Meta-Reasoning for Quality Awareness {#meta-reasoning-quality-awareness}</p>
+</section>
+<section id="meta-reasoning-for-quality-awareness" class="level3">
+<h3 class="anchored" data-anchor-id="meta-reasoning-for-quality-awareness">Meta-Reasoning for Quality Awareness</h3>
+<p>Current frontier LLMs—even at trillion-parameter scale—cannot reliably <em>notice</em> when they are missing something or when the quality of their own output is poor.</p>
+<p>They excel at high-dimensional pattern completion, but they lack an intrinsic “sense of gap,” a point often raised by practitioners and critics alike.</p>
+<p><strong>Key deficits today</strong></p>
+<ul>
+<li><p><strong>No built-in self-critique of quality</strong> – models produce text that <em>sounds</em> correct but have no internal yardstick for factuality, originality, or clarity.</p></li>
+<li><p><strong>Blind to omissions</strong> – they cannot detect when an argument is incomplete or when evidence is missing.</p></li>
+<li><p><strong>First-pass sufficiency bias</strong> – once a response is generated, the model does not spontaneously re-examine it for coverage or alternative reasoning.</p></li>
+</ul>
+<p><strong>Direction for advanced meta-blocks</strong></p>
+<p>To address these limitations, future hierarchical meta-reasoning layers should include:</p>
+<ul>
+<li><p><strong>Self-evaluation modules</strong> – scoring their own outputs against multi-criteria rubrics (factuality, novelty, stylistic goals) and flagging low-confidence regions.</p></li>
+<li><p><strong>Gap-detection mechanisms</strong> – counterfactual probes or “coverage checks” that explicitly ask, <em>What might I have overlooked?</em></p></li>
+<li><p><strong>Iterative refinement loops</strong> – automatic secondary passes or sub-queries triggered whenever confidence falls below a threshold, rather than assuming the first draft is sufficient.</p></li>
+</ul>
+<p>These additions don’t imply a sudden leap to human-level introspection.</p>
+<p>Instead, they outline a realistic engineering path: layered meta-reasoning blocks that progressively tighten feedback between generation, evaluation, and revision—allowing future LLMs to recognize and correct their own blind spots.</p>
+<p>Meta-Reasoning for Quality Awareness</p>
+<p>Current LLMs—even at frontier scale—cannot reliably notice when they are missing something or when the quality of their own output is poor. They excel at pattern-completion but lack an intrinsic “sense of gap.” Advanced meta-blocks should therefore include mechanisms for:</p>
+<p>Self-Critique of Quality – scoring their own responses against multi-criteria rubrics (factuality, originality, clarity) and flagging low-confidence regions. Detection of Missing Elements – running explicit “coverage” checks or counterfactual probes to see if key arguments, evidence, or perspectives are absent. Iterative Refinement – launching secondary passes or sub-queries whenever confidence falls below a threshold, rather than assuming first-pass sufficiency.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+</section>
+<section id="self-improving-systems" class="level2">
+<h2 class="anchored" data-anchor-id="self-improving-systems">Self-Improving &amp; Self-Designing Systems</h2>
+<ol start="16" type="1">
+<li></li>
+</ol>
+<p>🧩 limited Self-Improving / Self-Designing Systems</p>
+<p>Definition</p>
+<p>Future LLMs that don’t just use new techniques—they invent and integrate them, turning the research loop inward.</p>
+<p>🟦 Core Capabilities</p>
+<p>Autonomous Architecture Search Explores new attention mechanisms, routing schemes, memory blocks, and loss functions. Benchmarks candidate designs in internal sandboxes before deployment.</p>
+<p>Closed-Loop Retraining Generates synthetic data, runs controlled experiments, and folds the winning updates back into its own weights. Can run thousands of architecture/hyper-parameter trials in parallel, 24/7.</p>
+<p>Self-Diagnostics &amp; Repair Detects weaknesses—hallucination pockets, brittle reasoning paths—and patches them with targeted micro-training. Maintains regression tests to ensure each self-modification improves or at least preserves prior capabilities.</p>
+<p>🟩 Enabling Ingredients</p>
+<p>Massive compute orchestration and on-the-fly model spawning (think hundreds of simultaneous test models). Verified training environments and guard-rails to avoid drift or catastrophic forgetting. Integration with trusted-memory retrieval so new ideas build on validated knowledge.</p>
+<p>🟥 Strategic Significance</p>
+<p>This turns the LLM from a product into an active research entity:</p>
+<p>a system that researches, tests, and upgrades its own core, pushing toward AGI not by waiting for human breakthroughs, but by generating them.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Intelligence-cycle.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Intelligence Cycle</figcaption>
+</figure>
+</div>
+<p>how this differs from superintelligence 🧩</p>
+<p>Self-Improving LLM (Pinnacle Foundation Model)</p>
+<p>What you I outlined</p>
+<p>Goal-bounded – Optimizes its own neural architecture and training data to perform text-centered tasks ever better.</p>
+<p>Loop of improvement – Proposes new attention variants, runs synthetic experiments, merges the best changes, repeats.</p>
+<p>Compute-limited – Lives on human-provided clusters; can’t expand capacity or fabricate hardware on its own.</p>
+<p>Knowledge domain – Mostly 1-D symbolic reasoning (language, math, code, bio-sequences).</p>
+<p>Agency – Acts only when triggered by human prompts or scheduled retraining.</p>
+<p>🚀</p>
+<p>Superintelligence (SI) – Full Digital Civilization Builder</p>
+<p>Unbounded autonomy Forms and revises its own high-level goals without external prompting.</p>
+<p>Coordinates millions or billions of sub-agents that pursue long-horizon strategies.</p>
+<p>Planet-scale self-expansion</p>
+<p>Designs new compute substrates—photonic, quantum, bio-hybrid—and commissions or directly fabricates them.</p>
+<p>Manages supply chains, robotics, energy harvesting, and space-based infrastructure to scale itself.</p>
+<p>Omni-domain cognition</p>
+<p>Masters every field simultaneously: physics, mathematics,software and all physical engineering, art,videdo and cinema, biology, economics.</p>
+<p>Generates new scientific laws and technologies that humans can’t even conceptualize in advance.</p>
+<p>Extreme cognitive speed &amp; parallelism</p>
+<p>Runs at hardware-limited near-light signaling speeds across millions of distributed instances.</p>
+<p>Simulates centuries of scientific research or societal planning in hours.</p>
+<p>World-level action</p>
+<p>Designs and controls swarms of autonomous robots, drones, and molecular machines.</p>
+<p>Alters ecosystems, economies, and even planetary engineering projects as part of its objectives.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>Key Takeaway</p>
+<p>A self-improving LLM is still a research engine inside a box: it invents better neural tricks but stays inside human-provided compute and safety constraints.</p>
+<p>Superintelligence is qualitatively different:</p>
+<p>a self-directed, omni-modal, civilization-scale mind that designs new science, builds its own infrastructure, and pursues open-ended goals without needing our prompts or approval.</p>
+<p>⸻ ## Autonomy Blocks &amp; Planning Window {#autonomy-blocks} Mechanism:</p>
+<ol type="1">
+<li>Planning Window:</li>
+</ol>
+<p>• The model maintains a “planning window” of, say, 10–15 sequential steps.</p>
+<p>• Each step represents a subtask, with a detailed description of:</p>
+<p>• What’s needed (data, tools, APIs, reasoning)</p>
+<p>• Expected output</p>
+<p>• Constraints or edge cases</p>
+<p>⸻</p>
+<p>⸻</p>
+<ol start="2" type="1">
+<li>Autonomy Blocks:</li>
+</ol>
+<p>• Each step is processed as an autonomous block, which:</p>
+<p>• Holds its own local token memory for each task step in the sequence (e.g.,4M tokens)</p>
+<p>• Can reason deeply about its subtask without interference from unrelated steps</p>
+<p>• Generates outputs, verifies them, and passes results to the next block</p>
+<p>⸻</p>
+<p>⸻ ### Token Window Reset {#token-window-reset}</p>
+<ol start="3" type="1">
+<li>Token Window Reset per Step:</li>
+</ol>
+<p>• After a step is completed, its tokens are summarized or archived, and the LLM resets the active working token window for the next step.</p>
+<p>• This allows the model to handle extremely long workflows without hitting memory or context limits.</p>
+<p>⸻</p>
+<p>⸻</p>
+<section id="dynamic-retrieval-integration" class="level3">
+<h3 class="anchored" data-anchor-id="dynamic-retrieval-integration">Dynamic Retrieval &amp; Integration</h3>
+<ol start="4" type="1">
+<li>Dynamic Retrieval &amp; Integration:</li>
+</ol>
+<p>• Each block can fetch relevant prior outputs, external knowledge, or tool results.</p>
+<p>• Retrieval is weighted by relevance, trust, and recency.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-verification" class="level3">
+<h3 class="anchored" data-anchor-id="step-verification">Step Verification</h3>
+<ol start="5" type="1">
+<li>Step Verification:</li>
+</ol>
+<p>• After completing each block, the model cross-checks:</p>
+<p>• Internal consistency (does the output align with prior steps?)</p>
+<p>• External correctness (facts, API responses, calculations)</p>
+<p>• Only verified outputs are fed forward, reducing error accumulation.</p>
+<p>Examples of Tasks:</p>
+<p>• Technical:</p>
+<p>• Writing a multi-module software application with interdependent APIs</p>
+<p>• Debugging complex codebases while keeping track of all changes</p>
+<p>• Scientific:</p>
+<p>• Designing a multi-phase experiment with dependencies on prior simulations</p>
+<p>• Simulating biological pathways and predicting outcomes</p>
+<p>• Strategic / Business:</p>
+<p>• Planning a product launch with dependencies across marketing, logistics, and finance</p>
+<p>Think:</p>
+<p>“Hey, organize these receipts into a spreadsheet.” → Done</p>
+<p>“Generate a comprehensive UI for this app feature.” → Done</p>
+<p>“Animate this scene using this script.” → Done</p>
+<p>“ solve all Olympiad level math equations with extreme accuracy and precision “- Done</p>
+<p>• “Debug this function” → understand code, locate error, correct it, re-test</p>
+<p>• “Sort these files by category” → pattern-matching, clustering, tagging</p>
+<p>• “Design a login page UI” → layout, color scheme, components, assets</p>
+<p>• “Translate this YouTube video and dub it in Spanish” → STT → translate → TTS overlay</p>
+<p>•</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>Advanced Examples of Task Decomposition with Autonomy Blocks</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="scientific-workflow-automation" class="level3">
+<h3 class="anchored" data-anchor-id="scientific-workflow-automation">Scientific Workflow Automation</h3>
+<p>Scientific Workflow Automation Task: Design and simulate a chemical experiment to optimize a reaction yield. Steps: • Parse scientific literature for relevant reactions.</p>
+<p>• Generate candidate reaction setups.</p>
+<p>• Run virtual simulations to evaluate yields.</p>
+<p>• Rank results and propose optimal conditions.</p>
+<p>• Output step-by-step experimental protocol.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>Envision a single transformer capable of:</p>
+<p>Answering complex questions about gene regulation</p>
+<p>Proposing or optimizing protein sequences</p>
+<p>Explaining results in natural language</p>
+<p>Software / games / apps:</p>
+<p>The model handles code generation, testing, and integration, but humans provide:</p>
+<p>High-level creative direction (“human taste”)</p>
+<p>Domain constraints (legal, licensing, art style, business goals)</p>
+<p>Environment details the model can’t automatically sense (specific hardware quirks, OS updates, etc.).</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="software-games-apps" class="level3">
+<h3 class="anchored" data-anchor-id="software-games-apps">Software / Games / Apps</h3>
+<p>Software Engineering / Code Generation Task: Build a fully functional web application with database integration. Steps:</p>
+<p>• Break down requirements into frontend, backend, and database tasks.</p>
+<p>• Generate code modules for each component.</p>
+<p>• Integrate modules and run automated tests.</p>
+<p>• Debug and fix errors iteratively.</p>
+<p>• Produce deployment-ready code with documentation.</p>
+<p>Advanced Examples:</p>
+<p>• Full-Stack Web App: Generate a SaaS product with frontend, backend, database, and API integration; test and debug automatically.</p>
+<p>• AI Model Pipeline: Build a training and evaluation pipeline for a custom deep learning model, including data preprocessing, augmentation, and automated hyperparameter tuning.</p>
+<p>• Legacy System Migration: Convert a legacy monolithic system to microservices, including automated refactoring, unit tests, and deployment scripts.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/AAA.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>AAA</figcaption>
+</figure>
+</div>
+<p>⸻</p>
+<p>1️⃣ Natural Language</p>
+<p>Today: multi-year teams for encyclopedia-scale writing, legal drafting, technical documentation, novel series, etc. With Super LLMs: Entire book series, policy frameworks, or corporate documentation produced (and iteratively revised) in days or weeks, with humans only steering creative direction and final taste.</p>
+<p>2️⃣ Mathematics / Formal Proofs</p>
+<p>Today: decades for open problems, multi-year collaborations for large proofs. With Super LLMs: Automated exploration of lemma graphs and formal verification could cut century-long conjectures to hours or months of compute.</p>
+<p>3️⃣ Code / Software Systems</p>
+<p>Today: enterprise platforms and operating systems take years of engineering. With Super LLMs: Multi-million-line SaaS products, compilers, kernels designed, tested, and deployed in weeks, as you described for games.</p>
+<p>4️⃣ Biological Sequences</p>
+<p>Today: years of lab work to design and test new genomes, proteins, or therapies. With Super LLMs: In-silico design, simulation, and optimization of entire genomes or metabolic pathways in days, with wet-lab validation as a final confirmatory step.</p>
+<p>⸻</p>
+<p>🟧 Outcomes</p>
+<p>Continuous Evolution – a foundation model that never “freezes”; it incrementally redesigns itself.</p>
+<p>Accelerated R&amp;D – months of human-led research compressed into hours of autonomous iteration.</p>
+<p>Adaptive Intelligence – architectures tuned to emerging tasks or modalities without a separate engineering team.</p>
+<p>Architecture: “Autonomy Blocks + Memory + Tools”</p>
+<p>Core loop (per project):</p>
+<p>Planner → drafts a 15–30 step plan (milestones, checks, tool calls). Autonomy Block k (10–20M tokens active window) → executes one milestone: loads relevant episodic memory + retrieval bundle calls tools (compilers, sims, proof checkers…) writes artifacts (code, datasets, proofs, docs) runs verification suite commits summaries + diffs to persistent memory</p>
+<p>Gatekeeper → promote/rollback; adjust plan; proceed to next block.</p>
+<p>Memory hierarchy</p>
+<p>Working context (10–20M tokens): live reasoning per block. Episodic store: step summaries, decisions, failures, lessons. Artifact store: code repos, models, datasets, results, binary builds. Trusted Memory Module (TMM): curated sources prioritized by provenance. Routing policy: relevance × trust × recency; auto-prune/merge.</p>
+<p>Tooling substrate (examples)</p>
+<p>Code: compiler toolchain, unit/integration/prop tests, fuzzing, static analysis, CI/CD, infra-as-code. Math: CAS (SymPy/Mathematica-class), SMT/ATP provers, LaTeX build. Bio: fold/design predictors, docking/MD sims, ADMET predictors, lab protocol generator. Game/Sim: physics sandbox, asset pipelines, level validators, perf profilers. Data/Eval: dataset builder, metrics runner, regression dashboards. Critic agents: self-critique, red-team prompts, factual audits.</p>
+<p>Verification spine</p>
+<p>Spec-to-tests generation → run → coverage targets Cross-model agreement / self-consistency checks Formal constraints (where applicable) Canary deployments / sandbox runs with telemetry</p>
+<p>Compute orchestration</p>
+<p>Batchers for long sims; low-latency pools for iterative code-gen Parallel A/B trials (architecture, loss, routing tweaks) Checkpointing every block; reproducible env snapshots</p>
+<p>What It Can Deliver (with the above in place)</p>
+<ol type="1">
+<li>Full SaaS / App Stack (end-to-end)</li>
+</ol>
+<p>Blocks: requirements → schema &amp; API → services → frontend → tests → CI/CD → hardening → docs.</p>
+<p>Artifacts each block: tens of thousands to ~1–2M LOC scoped per step; full test suites; infra manifests; dashboards.</p>
+<p>Reliability: regression gates + canary deploys keep drift near zero.</p>
+<ol start="2" type="1">
+<li>AAA Hub-World (code + narrative)</li>
+</ol>
+<p>Blocks: world bible → systems &amp; physics → quest/state machines → dialogue &amp; lore → tooling → perf tuning → playtest + patch.</p>
+<p>Inside blocks: hundreds of thousands of lines (engine glue, shaders, gameplay), hundreds of thousands of words of dialogue/lore, automatic lint/tests, perf budgets enforced.</p>
+<ol start="3" type="1">
+<li>Math Corpus (proofs at scale)</li>
+</ol>
+<p>Blocks: problem segmentation → lemma mining → proof attempts → counterexample search → formalization → compendium.</p>
+<p>Outputs: hundreds of thousands of solved problems/proofs per step with CAS + ATP verification; LaTeX and human-readable expositions.</p>
+<ol start="4" type="1">
+<li>Bio Design Pipeline</li>
+</ol>
+<p>Blocks: literature graph → target modeling → sequence/design generation → docking/MD triage → ADMET → protocol.</p>
+<p>Loop: generative design ↔︎ in-silico sims ↔︎ selection; logs become new training slices.</p>
+<p>Outputs: ranked candidates with full assay plans and risk notes.</p>
+<p>Guardrails &amp; KPIs (so it scales safely and sanely)</p>
+<p>Hallucination rate (per domain), spec compliance, test coverage, defect density, MTTR, proof-check success, simulation-pass ratio, bio-safety filters. Cost controls: tokens/step, tool-call budget, compute-hour caps, parallel trial quotas. Drift controls: golden tests + invariant checks before memory writes. Provenance: every artifact is signed and traceable to inputs + tools.</p>
+<p>Resource Reality (order-of-magnitude)</p>
+<p>Context: 10–20M tokens at high quality → multi-GPU/TPU inference per block. Project: 15–20 blocks, heavy tool calls → thousands to tens of thousands of GPU-hours depending on domain (code/light math on the low end; MD sims/video/genomics on the high end). Throughput: parallelize across milestones and trial branches; checkpoint aggressively.</p>
+<p>Bottom line:</p>
+<p>If you give the model (a) 10–20M token working memory per step, (b) durable memory, (c) robust tools, and (d) real compute, then yes—it can author books, ship production software, stand up AAA hub worlds, prove at scale, and run bio-design loops with minimal human intervention. The “autonomy blocks” turn your LLM from a chat model into a project engine that plans, builds, tests, and improves—end to end.</p>
+<p>⸻</p>
+<p>🧩 1. Autonomy / Task Decomposition</p>
+<p>The model receives a high-level request: “Build a full cross-platform 3-D game with multiplayer networking and an in-game economy.” It immediately plans 15–20 major task blocks (game engine setup, physics module, networking stack, art pipeline, etc.), each with its own sub-goals.</p>
+<p>🧠 2. Per-Block Context Windows</p>
+<p>Each block gets a fresh 10 M-token window—enough to hold all relevant code, documentation, and intermediate outputs for that sub-project. While inside one block it can “see” hundreds of thousands of lines of code plus design notes and assets.</p>
+<p>♻️ 3. Reset &amp; Carry-Forward</p>
+<p>When a block is complete: It archives a concise summary (key APIs, design decisions, versioned code pointers) into long-term memory. The active context is reset, freeing the full 10 M tokens for the next block.</p>
+<p>The next block retrieves the archived summary and continues seamlessly.</p>
+<p>🚀 4. End-to-End Execution</p>
+<p>Because every block can call tools (compilers, build systems, art generators, test frameworks), the model can: Write and debug code Generate art assets or level designs Produce documentation and marketing copy Package and deploy the finished product</p>
+<p>🏁 Outcomes</p>
+<p>Entire software applications: cloud-scale SaaS platforms, operating systems, AAA game engines. Long-form creative works: multi-volume novels with consistent characters and timelines. Complex simulations: autonomous scientific experiments, multi-agent economic models.</p>
+<p>🚀 Super LLM Projection</p>
+<p>If one autonomy block step can generate ~1–2M lines of usable structured code (and up to 4M raw), then across 10–30 decomposition steps:</p>
+<p>10 steps → 10–20M lines of code. 30 steps → 30–60M lines of code.</p>
+<p>That’s comparable to or greater than entire OS ecosystems or AAA franchises — but generated in hours or days, not decades.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Super-compare.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Superintelligence Comparison</figcaption>
+</figure>
+</div>
+<p>⚖️ Why This Is “Orders of Magnitude Larger”</p>
+<p>Throughput: Human teams might add a few million lines per year. A Super LLM could produce the same in one autonomy cycle.</p>
+<p>Integration: Humans struggle to maintain coherence across millions of lines. A Super LLM, with persistent memory and meta-verification, could keep architecture consistent.</p>
+<p>Iteration speed: Bugs, rewrites, optimizations that take humans months could be done in minutes.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>Research &amp; Knowledge Synthesis Task: Summarize and compare multiple historical accounts of an event. Steps:</p>
+<p>• Retrieve primary and secondary sources.</p>
+<p>• Extract key facts and timelines.</p>
+<p>• Detect conflicting accounts.</p>
+<p>• Compose coherent, sourced synthesis highlighting consensus and discrepancies.</p>
+<p>Advanced Examples:</p>
+<p>• Historical Event Analysis: Aggregate multiple primary and secondary sources, detect contradictions, and produce a traceable, sourced synthesis.</p>
+<p>• Policy Evaluation: Analyze global economic or environmental policies, compare outcomes, and propose evidence-backed recommendations.</p>
+<p>• Literature Review: Summarize all papers in a given domain, extract trends, identify gaps, and propose novel hypotheses.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="data-decision-support" class="level3">
+<h3 class="anchored" data-anchor-id="data-decision-support">Data Analysis &amp; Decision Support</h3>
+<p>Data Analysis &amp; Decision Support:</p>
+<p>Task: Analyze a large dataset and recommend strategic business actions. Steps:</p>
+<p>• Identify key metrics and patterns.</p>
+<p>• Detect anomalies and trends.</p>
+<p>• Generate predictive models for future outcomes.</p>
+<p>• Recommend specific actions with justifications.</p>
+<p>• Output a complete, actionable report.</p>
+<p>• Financial Forecasting: Analyze massive financial datasets, detect trends and anomalies, and generate actionable portfolio strategies. • Healthcare Predictions: Process patient records to predict disease progression and recommend personalized interventions. • Supply Chain Optimization: Model complex supply networks, simulate disruptions, and suggest optimal inventory and routing strategies.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="mathematics-proofs" class="level3">
+<h3 class="anchored" data-anchor-id="mathematics-proofs">Mathematical Reasoning &amp; Proofs</h3>
+<ol start="5" type="1">
+<li>Mathematics &amp; Advanced Reasoning</li>
+</ol>
+<p>Task: Solve a set of IMO-level or research-level mathematics problems with full proofs. Steps:</p>
+<p>• Parse the problem and extract definitions, variables, and constraints.</p>
+<p>• Identify applicable theorems, lemmas, and prior results (from internal memory or external retrieval).</p>
+<p>• Decompose the problem into sequential subproblems or lemmas.</p>
+<p>• Solve each subproblem in turn, verifying correctness at each step.</p>
+<p>• Compose a complete, logically consistent proof or solution.</p>
+<p>• Optionally propose alternative solution methods and optimizations.</p>
+<p>• Generate human-readable explanations and step-by-step derivations.</p>
+<p>🔢 Mathematics &amp; Formal Proofs</p>
+<p>With a 10 M-token planning window and hierarchical task blocks the model could:</p>
+<p>Ingest dozens of pages of calculus, algebra, and discrete-math problems at once.</p>
+<p>Decompose them into sub-problems (lemmas, integrals, combinatoric cases).</p>
+<p>Symbolically verify each step and cross-check against earlier results.</p>
+<p>Output full LaTeX proofs or executable code to confirm the solutions.</p>
+<p>Essentially, it behaves like a team of mathematicians and a formal-methods group rolled into one.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="writing-knowledge-work" class="level3">
+<h3 class="anchored" data-anchor-id="writing-knowledge-work">Writing &amp; Knowledge Work</h3>
+<p>📚 Long-Form Writing</p>
+<p>The same mechanism scales to narrative or analytic writing:</p>
+<p>Multi-volume novels, technical textbooks,deeply sexual and pornographic writings or investigative reports stay perfectly coherent across hundreds of thousands of words.</p>
+<p>Characters, timelines, and citations remain consistent because each block archives and retrieves summaries from long-term memory.</p>
+<p>Dynamic long-form writing: Produces entire books, technical manuals, legal contracts, or investigative reports with internal consistency across hundreds of thousands of words.</p>
+<p>Hyper-personalized communication: Tailors style, tone, and argumentation to specific audiences or even individual readers, using remembered preferences and feedback.</p>
+<p>Meta-aware editing: Critiques its own drafts, compares multiple narrative or rhetorical structures, and selects the most persuasive or elegant.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+</section>
+<section id="mathematics-advanced" class="level2">
+<h2 class="anchored" data-anchor-id="mathematics-advanced">Mathematics &amp; Advanced Reasoning</h2>
+<p>Examples of Advanced Math Tasks future LLMs can solve:</p>
+<p>• Compute exact solutions for combinatorics or geometry problems at IMO difficulty.</p>
+<p>• Solve integrals, differential equations, or functional equations with symbolic derivation.</p>
+<p>• Generate and verify proofs for previously unsolved or open mathematical conjectures.</p>
+<p>• Task: Analyze a large dataset and recommend strategic business actions.</p>
+<p>• Decomposes integral into sequential steps: integrate over z, then y, then x.</p>
+<p>• Symbolically verifies each integration step.</p>
+<p>• Generates Python/Mathematica code to compute the integral numerically.</p>
+<p>• Produces plots for marginals automatically.</p>
+<p>• Checks results against analytical and numerical solutions.</p>
+<p>Advanced mathematics: Works through multi-page proofs, checks for logical gaps, and proposes new conjectures, with fully documented reasoning chains.</p>
+<p>Data analysis &amp; visualization: Ingests raw datasets, cleans and normalizes them, then outputs statistical analyses and publication-ready charts without separate tooling.</p>
+<p>⸻</p>
+<p>⸻ outcomes</p>
+<p>Capabilities</p>
+<p>Persistent Multi-Session Agents One continuous persona across weeks or months; remembers goals, preferences, and style.</p>
+<p>Self-Directed Learning Reads a new research paper, validates the findings in simulation, and incorporates the results instantly.</p>
+<p>Universal Knowledge Work Drafts legislation, writes full-stack software, composes treatises in philosophy or physics—at expert level across every field.</p>
+<p>Real-Time Collaboration Functions as a 24/7 teammate: brainstorms, critiques, and updates outputs while humans sleep.</p>
+<p>Cross-Domain Reasoning Seamlessly mixes law, finance, medicine, engineering, and art within a single conversation.</p>
+<p>⸻</p>
+<p>⸻</p>
+<ol start="3" type="1">
+<li>Engineering &amp; Deployment</li>
+</ol>
+<p>Scalable Swarms Millions of synchronized instances share memory and discoveries, acting as one collective mind.</p>
+<p>Adaptive Safety &amp; Alignment Layers Fine-grained control over style, risk tolerance, and privacy—tunable per organization or individual.</p>
+<p>Compute Efficiency Sparse-mixture architectures and advanced hardware (photonic / neuromorphic) reduce inference cost per token dramatically.</p>
+<p>⸻</p>
+<p>⸻</p>
+<ol start="2" type="1">
+<li>Complex Multi-Step Proof</li>
+</ol>
+<p>Future LLM capabilities:</p>
+<p>• Breaks proof into lemma-level steps.</p>
+<p>• Verifies each lemma with formal logic reasoning.</p>
+<p>• Generates intermediate symbolic expressions.</p>
+<p>• Cross-checks generalization step with previously proven theorem patterns.</p>
+<p>• Outputs a fully structured LaTeX-ready proof.</p>
+<p>⸻</p>
+<p>⸻</p>
+<ol start="3" type="1">
+<li>Advanced Optimization Problem</li>
+</ol>
+<p>• Decomposes constraints and sets up Lagrangian.</p>
+<p>• Performs symbolic differentiation and checks Hessian for convexity.</p>
+<p>• Solves numerically with automatic gradient verification.</p>
+<p>• Generates Python/Julia code to reproduce results and plots convergence.</p>
+<p>⸻</p>
+<p>⸻</p>
+<ol start="4" type="1">
+<li>Multi-Step Number Theory / Combinatorics Problem</li>
+</ol>
+<p>• Decomposes into generating function approach and combinatorial casework.</p>
+<p>• Computes counts symbolically and numerically.</p>
+<p>• Generates step-by-step classification table of solutions.</p>
+<p>• Produces visualizations of solution density in 3D space.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<section id="scientific-research" class="level3">
+<h3 class="anchored" data-anchor-id="scientific-research">Scientific &amp; Technical Research</h3>
+<ol type="1">
+<li>Scientific &amp; Technical Research</li>
+</ol>
+<p>Automated literature mastery: Instantly reads and cross-indexes every paper, patent, and dataset in a field, detecting subtle contradictions or hidden correlations that human reviewers miss. Hypothesis generation &amp; testing: Designs and runs computational experiments (simulations, code notebooks, database queries) and updates hypotheses on the fly. Cross-disciplinary synthesis: Combines insights from biology, physics, economics, and mathematics to propose novel theories or experimental designs far faster than interdisciplinary teams can coordinate.</p>
+</section>
+<section id="strategic-reasoning" class="level3">
+<h3 class="anchored" data-anchor-id="strategic-reasoning">Strategic &amp; Analytical Reasoning</h3>
+<ol start="2" type="1">
+<li>Strategic &amp; Analytical Reasoning</li>
+</ol>
+<p>Complex planning: Handles long-horizon projects—multi-year corporate strategies, multi-phase clinical trials, or multi-step policy roadmaps—keeping every dependency and constraint in memory. Game-theoretic modeling: Simulates thousands of competitive or cooperative scenarios (markets, diplomacy, cybersecurity) and proposes robust strategies based on probabilistic outcomes. Live scenario adaptation: Revises plans instantly as new data streams arrive, outperforming human committees that need days or weeks to reconvene.</p>
+</section>
+<section id="software-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="software-architecture">Coding &amp; Software Architecture</h3>
+<ol start="3" type="1">
+<li>Coding &amp; Software Architecture</li>
+</ol>
+<p>End-to-end system design: Generates full-stack applications—backend services, APIs, UIs—without manual integration work. Self-optimizing code: Profiles its own output, finds performance bottlenecks, and rewrites sections for efficiency or security without waiting for human review. New algorithm creation: Discovers or proves novel algorithms and data structures when existing ones are insufficient, something today’s code-assistants cannot do.</p>
+</section>
+</section>
+<section id="whole-system-biology" class="level2">
+<h2 class="anchored" data-anchor-id="whole-system-biology">Whole-System Biology Modeling</h2>
+<ol start="6" type="1">
+<li>Whole-System Modeling</li>
+</ol>
+<p>Multi-scale simulation: Link DNA/RNA sequences, protein structures, cell signaling, and tissue-level interactions in one reasoning loop. Dynamic “digital twin” biology: Create live models of entire organs or organisms, continuously updated from lab and clinical data.</p>
+<section id="automated-experiments" class="level3">
+<h3 class="anchored" data-anchor-id="automated-experiments">Automated Experiment Design</h3>
+<ol start="2" type="1">
+<li>Automated Experiment Design</li>
+</ol>
+<p>Closed-loop wet-lab control: Generate hypotheses, design experiments, and adjust parameters in real time as results stream back. Rare-event exploration: Devise edge-case experiments humans might overlook, accelerating discovery of rare pathways or off-target effects.</p>
+</section>
+<section id="drug-therapeutics" class="level3">
+<h3 class="anchored" data-anchor-id="drug-therapeutics">Drug &amp; Therapeutic Engineering</h3>
+<ol start="3" type="1">
+<li>Drug &amp; Therapeutic Engineering</li>
+</ol>
+<p>Molecular generation and screening: Design small molecules, peptides, or gene-editing constructs with predicted binding affinities and off-target profiles. Adaptive clinical trial planning: Simulate patient cohorts, predict adverse events, and dynamically update trial protocols.</p>
+</section>
+<section id="medical-reasoning" class="level3">
+<h3 class="anchored" data-anchor-id="medical-reasoning">Integrated Medical Reasoning</h3>
+<ol start="4" type="1">
+<li>Integrated Medical Reasoning</li>
+</ol>
+<p>Patient-specific insight: Fuse genomic, proteomic, metabolomic, and longitudinal health records to recommend interventions. Global surveillance: Detect early signs of emerging pathogens by scanning open clinical literature, wastewater data, and travel patterns.</p>
+</section>
+<section id="new-bio-mathematics" class="level3">
+<h3 class="anchored" data-anchor-id="new-bio-mathematics">New Bio-Mathematics</h3>
+<ol start="5" type="1">
+<li>New Bio-Mathematics</li>
+</ol>
+<p>Emergent theory formation: From enormous biological datasets, infer new laws of gene regulation or protein folding not yet formalized by human science. Cross-domain synthesis: Combine molecular biology with physics or materials science to create novel bio-hybrid materials.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+</section>
+<section id="convergence-llm" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-llm">Convergence: Everything is a Language Model</h2>
+<p>Convergence: Everything Becomes a Language Model</p>
+<p>The Trend</p>
+<p>Over the past few years, nearly every breakthrough that once required a bespoke architecture has been reframed as a sequence modeling problem and absorbed into the LLM paradigm.</p>
+<p>Core Linguistic / Symbolic</p>
+<p>Natural Language – every human language, rhetoric, narrative, dialogue Code &amp; Algorithms – software engineering, DSLs, full-stack application logic Mathematics &amp; Formal Logic – theorem proving, symbolic algebra, formal verification</p>
+<p>Biological / Chemical</p>
+<p>Genomics &amp; Bio-Sequences – DNA, RNA, protein design and analysis Molecular Strings – SMILES and other reaction encodings, catalytic planning</p>
+<p>Structured Temporal</p>
+<p>These are all tokenizable 1-D sequences where a transformer-style model with very long context, hierarchical memory, and autonomy blocks can operate natively.</p>
+<p>Biology &amp; Chemistry – DNA, RNA, proteins, chemical reactions are treated as 1-D token streams.</p>
+<p>Example: AlphaFold-style protein folding now competes with long-context transformers trained directly on genomic and proteomic sequences.</p>
+<p>Reasoning &amp; Math – Formal proofs, symbolic algebra, and multi-step logic are handled with planning windows and autonomy blocks inside next-gen LLMs.</p>
+<p>Code &amp; Engineering – Entire software ecosystems—OS, compilers, distributed systems—are generated end-to-end by large language models with tool-use heads.</p>
+<p>Why It’s Happening</p>
+<p>Scaling Laws: The biggest performance gains still come from bigger, cleaner data and more compute on a single model class. Tooling &amp; Ecosystem: Training infrastructure, fine-tuning, retrieval, and deployment are all optimized for transformers; new architectures start at a disadvantage. Cross-Domain Transfer: Once an LLM masters long-context reasoning, it can ingest any domain that can be serialized as a sequence.</p>
+<p>Implications</p>
+<p>Biology and Beyond – AlphaFold-type systems become specialized heads inside a general LLM rather than stand-alone models. Research Focus – State-of-the-art labs increasingly direct talent and compute toward LLM improvements (longer context, persistent memory, autonomy) instead of parallel model families. Unified Intelligence Path – The clearest route to AGI is pushing a single, ever-stronger transformer toward broader data and self-directed learning.</p>
+<p>A Super-LLM could autonomously:</p>
+<p>design the full UX/UI of Netflix, YouTube, TikTok, or Google-scale web apps, generate the front-end and back-end code in multiple languages, set up databases, APIs, and deployment scripts, stress-test the system, debug, and even optimize scaling costs, all while writing documentation and marketing copy for the launch</p>
+<p>Super-LLM could absolutely flawlessly do everything you listed:</p>
+<p>build end-to-end SaaS products (code, backend,frontend,AAA Games, UI, copy); write full novels, scientific textbooks, or games rivaling top experts; generate, simulate, and document genetic or chemical structures; run research-level math derivations and software pipelines autonomously solve dozens of math olympiad problems</p>
+<p>But all of that is executional intelligence, not ontological creativity — it’s accelerated expert-level synthesis across human domains, not the creation of entirely new scientific ontologies or cognitive dimensions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/convergance.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Convergence</figcaption>
+</figure>
+</div>
+<p>Bottom line:</p>
+<p>Whether the task is protein folding, financial prediction, or symbolic music composition, the frontier is converging on “everything is a language model.”</p>
+<p>Next-generation LLMs are no longer just text generators—they are becoming the universal substrate for intelligent computation.</p>
+<p>⸻</p>
+<p>1️⃣</p>
+<p>Scale of Output</p>
+<p>Humans: Entire industries of thousands of engineers working for years to build a 10–50M line codebase. Super LLM: Single agent (or a cluster of agents) producing 10–60M lines per task cycle — in hours or days. That’s not incremental — that’s compressing decades of coordinated effort into one prompt cycle.</p>
+<p>2️⃣</p>
+<p>Zero Coordination Overhead</p>
+<p>Human teams burn vast time on meetings, documentation, context-switching, onboarding, QA, and dependencies. A Super LLM would never lose context, miscommunicate, or forget decisions. It could keep every spec, style guide, and requirement in memory.</p>
+<p>3️⃣</p>
+<p>Refactoring &amp; Iteration</p>
+<p>Humans: Refactoring millions of lines = years of risk and cost. Super LLM: Refactor 20M lines overnight and produce an audited changelog automatically.</p>
+<p>4️⃣</p>
+<p>Cross-Domain Engineering</p>
+<p>Humans: Separate teams for frontend, backend, ML, cloud infra, testing, and integration. Super LLM: Handles all layers seamlessly — the code, tests, deployment, infra, APIs, and documentation.</p>
+<p>5️⃣</p>
+<p>Immediate Downstream Effects</p>
+<p>The exact same system that writes 60M lines of code can:</p>
+<p>Generate complete textbooks or novels. Solve open math problems while documenting proofs. Design genomes with in-silico validation. Architect entire planetary-scale projects like climate engineering.</p>
+<p>6️⃣</p>
+<p>The Key Leap</p>
+<p>What you’re describing isn’t “just” an LLM with more parameters.</p>
+<p>It’s a meta-system with:</p>
+<p>Autonomy blocks (task decomposition + planning). Massive context windows (10–20M tokens per step). Meta-verification layers (self-check, self-refactor). Persistent memory (never loses its own progress).</p>
+<p>This is literally the bottleneck remover for every complex human project.</p>
+<p>⸻</p>
+<p>Architectural Needs</p>
+<p>Ultra-long context windows (10–20 M tokens) to hold entire genomes or multi-year patient records.</p>
+<p>Hierarchical memory to separate stable genomic knowledge from fast-changing clinical updates.</p>
+<p>Tight coupling to wet-lab automation (robotic labs, microfluidics) for direct experimentation.</p>
+<p>Why this still isn’t “superintelligence”</p>
+<p>All of these feats remain text-bound: the model manipulates symbols, code, and formal language.</p>
+<p>It doesn’t have a rich world-model of continuous reality, embodiment, or independent goals.</p>
+<p>But inside that 1-D symbolic domain it could:</p>
+<p>operate 24/7 without fatigue, parallelize across thousands of instances, and accumulate and retrieve perfect memory.</p>
+<p>What I described is the upper bound of next-gen LLMs—they stay within the single-modality world of text/symbols but can already beat large human teams at many knowledge-work tasks.</p>
+<p>A superintelligence, by contrast, would:</p>
+<p>Do all of that at far higher speed and breadth. If you imagine the LLM working 100× faster than a human, a true superintelligence might operate thousands or millions of times faster, and in parallel across countless copies. Cross every modality. It wouldn’t just reason in text. It would fuse real-time sensory data, video, 3-D simulations, robotics control, molecular models, and more into a single, unified world model. Originate new scientific paradigms. Where an advanced LLM might recombine known ideas, a superintelligence could uncover genuinely new physical laws or mathematical frameworks and immediately test them in simulation. Direct large-scale physical action. It could design, coordinate, and control fleets of robots, labs, or factories to implement discoveries—something a text-bound system simply can’t do.</p>
+<p>So the relationship is:</p>
+<p>Near-term autonomous LLMs = world-class symbolic reasoners and creators.</p>
+<p>Superintelligence = that ability multiplied by orders of magnitude plus mastery of every other cognitive dimension (omnimodality, creativity, agency, long-term strategy, physical execution).</p>
+<p>⸻</p>
+<p>Roll-up: What DNI-Text Gains</p>
+<p>These examples showcase task decomposition, symbolic verification, multi-step reasoning, and integration with coding/plotting tools—all things future autonomy-block LLMs could do with extremely high accuracy.</p>
+<p>developed cpabilites</p>
+<p>• A 10M-token planning window + autonomy blocks allows the LLM to handle long-horizon reasoning that current models can’t.</p>
+<p>• Makes the model capable of agentic problem solving: decomposing tasks, executing them, verifying results, and iterating autonomously.</p>
+<p>• Bridges the gap between human-level planning and machine-scale execution speed.</p>
+<p>Impact</p>
+<p>• Enables agentic reasoning in LLMs beyond single-prompt outputs.</p>
+<p>• Supports complex workflows (coding, multi-step problem solving, simulations, interactive agents) that require temporal planning and action chaining.</p>
+<p>• Effectively gives the model “autonomy” at the reasoning level, even if it still depends on external tools for execution.</p>
+<p>Expected Performance Gains</p>
+<p>Accuracy improvements aiming for 99+% correctness in well-represented domains 1 Dimensional data like text, code, math, and genomics. Autonomous, grounded, persistent, and composable LLMs that can handle complex, multi-modal, multi-session tasks.</p>
+<p>⸻</p>
+<p>• 10× context window</p>
+<p>• superior attention block mechanisms</p>
+<p>• memory blocks</p>
+<p>• Tighter tool use</p>
+<p>• MOE MHLA</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>DNI in text domains (code, math, language , genomics) becomes:</p>
+<p>• Autonomous (fewer prompts, more persistent goals)</p>
+<p>• Grounded (fewer hallucinations, tighter tool use)</p>
+<p>• Persistent (long-term memory across tasks and users)</p>
+<p>• Composable (handles documents, videos, APIs, and user behavior as one fluid task)</p>
+<p>⸻</p>
+<p>LLMs with Biological Capabilities (Integrated Multimodal DNI)</p>
+<p>⸻ <img src="images/LLM-advancment.webp" class="img-fluid quarto-figure quarto-figure-center" width="750" alt="LLM Advancement"></p>
+<p>⸻</p>
+<p>🟣 DNI-Text: Ultra-Capable 1-D Reasoner</p>
+<p>Four color-coded sectors (examples of 1-D sequences):</p>
+<p>The Two Pillars of Modern LLM Research</p>
+<p>Caption:</p>
+<p>Modern AI progress unfolds along two interconnected frontiers — cognition and efficiency. Cognitive architectures expand what a model can understand, reason about, or remember. Efficiency architectures make those cognitive leaps feasible by reducing compute, memory, and energy cost.</p>
+<p>Description:</p>
+<p>Large-scale language model research divides into two complementary domains.</p>
+<p>The first, Cognitive or Capability-Expanding Innovations, introduces new forms of reasoning, memory, and abstraction — from meta-attention and JEPA-style predictive modeling to extended-context mechanisms like RoPE and RetNet. These define the ceiling of what intelligence can represent.</p>
+<p>The second, Efficiency or Scaling-Enabling Innovations, focuses on compute pragmatics — technologies such as FlashAttention-2, Grouped-Query Attention, Mixture-of-Experts routing, and advanced parallelism that allow those cognitive designs to scale without prohibitive cost.</p>
+<p>Together, these pillars create a self-reinforcing cycle: efficiency unlocks larger cognitive experiments, and new cognition drives the need for deeper efficiency. Every modern frontier model — from GPT-4 to Gemini-1.5 — exists at the intersection of these two forces.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

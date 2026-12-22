@@ -2,23 +2,87 @@ project:
   type: website
 
 website:
-  title: "my-ai-site"
+  title: "My AI Site"
   navbar:
     left:
-      - href: index.qmd
-        text: Home
-      - href: DeepSeek.qmd
-        text: DeepSeek
-      - href about.qmd
-        text:about
+      - text: "Home"
+        href: index.qmd
+      - text: "about-me"
+        href: about-me.qmd
+      - text: "State of the Art Models"
+        menu:
+          - text: "JEPA"
+            href: JEPA.qmd
+          - text: "AlphaFold"
+            href: Alpha-Fold.qmd
+          - text: "DeepSeek"
+            href: DeepSeek.qmd
+          - text: "MidJourney"
+            href: MidJourney.qmd
+          - text: "Veo 3"
+            href: Veo3.qmd
+          - text: "Omni-Modal Models"
+            href: omni-modal-models.qmd
+          - text: "Optimization in Deep Learning"
+            href: Optimization-in-Deep-Learning.qmd
+          - text: "Genie 3"
+            href: Genie-3.qmd
+      - text: "My Models"
+        menu:
+          - text: "Mixture of Experts LLM"
+            href: moe-llm.qmd
+      - text: "My Notes Section"
+        menu:
+          - text: "Frontiers-in-Image-Models"
+            href: frontiers-in-image-models.qmd
+          - text: "AI Polarization"
+            href: AI-polarization.qmd
+          - text: "Superintelligence"
+            href: my-notes-superintelligence.qmd
+          - text: "Tensors in Large Language Models"
+            href: Tensors-in-Large-Language-Models.qmd
+          - text: "the-myth-of-ai-cinema.qmd"
+            href: The-myth-of-AI-cinema.qmd
+          - text: "Mixture of Experts LLM"
+            href: Mixture-Of-Experts-LLM.qmd
+          - text: "Intelligence First, Safety Precisely"
+            href: intelligence-first-safety-precisely.qmd
+          - text: "LLM training"  
+            href: llm-training.qmd
+          - text: "large language model vision"  
+            href: large-language-model-vision.qmd
+          - text: "Routed-Latent-Memory"
+            href: routed-latent-memory.qmd
+          - text: "Frink-thoery-of-scaling"
+            href: Frink-thoery-of-scaling
+          - text: "ADRA"
+            href: ADRA.qmd
+      - text: "My Notes Section"         
+        menu:    
+          - text: Recursive-Research-Intelligence
+            href: Recursive-Research-Intelligence.qmd  
+          - text: "Inside-Soras-Architecture"
+            href: Inside-Sora’s-Architecture.qmd
+          - text: "UTI"
+            href: UTI.qmd
+          - text: Gemani-embedding-2.
+            href: Gemani-embedding-2.qmd
+          - text: impossibility-fallacy
+            href: impossibility-fallacy.qmd   
+          - text: LLM
+            href: LLM.qmd
+          - text: DIT
+            href: DIT.qmd 
+          - text: Dimensions          
+            href: Dimensions.qmd   
+          - text: AGI
+            href: AGI.qmd  
+          - text: causal attractor
+            href: causal attractor.qmd
 
+          
 format:
   html:
-    theme:
-      - cosmo
-      - brand
+    theme: cosmo
     css: styles.css
     toc: true
-  
-
-

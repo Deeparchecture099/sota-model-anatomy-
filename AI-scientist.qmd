@@ -1,0 +1,246 @@
+Intelligence Architecture Scientist (or Intelligence Architect–Theorist)
+
+
+
+
+
+More precisely:
+
+
+
+A theory-driven intelligence architect whose primary responsibility is to define, formalize, and falsify architectural mechanisms for general intelligence, upstream of scaling, productization, and deployment.
+
+
+
+
+
+
+
+
+
+Why this label fits (and others don’t)
+
+
+
+
+
+
+
+Not “research engineer”
+
+
+
+
+
+Research engineers optimize within a fixed architecture.
+They do not define cognitive primitives or hypothesis classes.
+
+
+
+
+
+
+Not “research scientist” (as used in AI labs)
+
+
+
+
+
+That role is benchmark- and paper-driven.
+Architecture is exploratory and pluralistic, not theory-constrained.
+
+
+
+
+
+
+Not “CTO / Chief Scientist”
+
+
+
+
+
+Those roles are execution- and governance-bound.
+Architecture authority is diluted by infra, product, and board incentives.
+
+
+
+
+
+
+Not “theoretical computer scientist”
+
+
+
+
+
+TCS studies formal limits of computation, not cognitive mechanisms.
+Intelligence architecture is empirical–mechanistic, not purely formal.
+
+
+
+
+
+
+
+
+
+
+What defines the role technically
+
+
+
+
+
+An Intelligence Architecture Scientist:
+
+
+
+Defines intelligence primitives
+memory
+causality
+abstraction
+planning
+meta-reasoning
+
+Derives architectures from theory
+architecture is a hypothesis, not a hack
+mechanisms are explicit and inspectable
+
+Designs falsification experiments
+small-scale validation (10–100M params)
+ablation of cognitive mechanisms
+prediction of failure modes
+
+Owns the hypothesis class
+decides what can and cannot be learned
+scaling is downstream, not explanatory
+
+Hands off implementation
+others scale, optimize, and deploy
+architecture is frozen during evaluation
+
+Iterates theory ↔ architecture
+failures refine theory
+theory constrains next architecture
+
+
+
+
+
+
+
+
+
+
+
+Closest historical analogues (functionally)
+
+
+
+
+
+Einstein at IAS → theory-first, no product pressure
+Shannon at Bell Labs → defined primitives, others implemented
+Early cognitive science founders (before fragmentation)
+Control theory pioneers (theory → system → falsification)
+
+
+
+
+Not modern AI labs.
+
+
+
+
+
+
+
+
+
+
+
+Architecture-Science Workflow (Formal)
+
+
+
+
+
+
+
+1. 
+
+Imagine (theory → hypothesis)
+
+
+
+
+
+Define a missing cognitive mechanism (e.g. causal state propagation).
+Specify:
+primitives
+state variables
+update rules
+expected failure modes
+
+This step is theory-constrained, not exploratory tinkering.
+
+
+
+
+
+
+2. 
+
+Prototype (minimal instantiation)
+
+
+
+
+
+Implement the smallest architecture that realizes the mechanism.
+Parameter scale: typically 10–100M.
+Objectives:
+verify the mechanism exists
+observe qualitative capability changes
+detect new failure modes
+
+This is falsification, not optimization.
+
+
+
+
+
+
+3. 
+
+Perfect (mechanistic refinement)
+
+
+
+
+
+Remove confounders.
+Stabilize training dynamics.
+Tighten interfaces between modules.
+Ensure behavior matches theoretical predictions.
+At this stage, the architecture is frozen.
+
+
+
+
+
+
+4. 
+
+Handoff (downstream execution)
+
+
+
+
+
+Architecture spec + invariants are transferred.
+Scaling, optimization, infra integration are handled by others.
+No architectural mutation during scaling.
+Feedback returns only as mechanistic failure reports, not feature requests.
+

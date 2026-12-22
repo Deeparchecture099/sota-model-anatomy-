@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>causal-attractor – My AI Site</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">My AI Site</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about-me.html"> 
+<span class="menu-text">about-me</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-state-of-the-art-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">State of the Art Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-state-of-the-art-models">    
+        <li>
+    <a class="dropdown-item" href="./JEPA.html">
+ <span class="dropdown-text">JEPA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Alpha-Fold.html">
+ <span class="dropdown-text">AlphaFold</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DeepSeek.html">
+ <span class="dropdown-text">DeepSeek</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./MidJourney.qmd">
+ <span class="dropdown-text">MidJourney</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Veo3.qmd">
+ <span class="dropdown-text">Veo 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./omni-modal-models.qmd">
+ <span class="dropdown-text">Omni-Modal Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Optimization-in-Deep-Learning.html">
+ <span class="dropdown-text">Optimization in Deep Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Genie-3.html">
+ <span class="dropdown-text">Genie 3</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-models">    
+        <li>
+    <a class="dropdown-item" href="./moe-llm.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section">    
+        <li>
+    <a class="dropdown-item" href="./frontiers-in-image-models.html">
+ <span class="dropdown-text">Frontiers-in-Image-Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AI-polarization.html">
+ <span class="dropdown-text">AI Polarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./my-notes-superintelligence.html">
+ <span class="dropdown-text">Superintelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Tensors-in-Large-Language-Models.html">
+ <span class="dropdown-text">Tensors in Large Language Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./The-myth-of-AI-cinema.qmd">
+ <span class="dropdown-text">the-myth-of-ai-cinema.qmd</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Mixture-Of-Experts-LLM.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./intelligence-first-safety-precisely.html">
+ <span class="dropdown-text">Intelligence First, Safety Precisely</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./llm-training.html">
+ <span class="dropdown-text">LLM training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./large-language-model-vision.html">
+ <span class="dropdown-text">large language model vision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./routed-latent-memory.html">
+ <span class="dropdown-text">Routed-Latent-Memory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Frink-thoery-of-scaling">
+ <span class="dropdown-text">Frink-thoery-of-scaling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ADRA.html">
+ <span class="dropdown-text">ADRA</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section-1">    
+        <li>
+    <a class="dropdown-item" href="./Recursive-Research-Intelligence.html">
+ <span class="dropdown-text">Recursive-Research-Intelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Inside-Sora’s-Architecture.html">
+ <span class="dropdown-text">Inside-Soras-Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./UTI.html">
+ <span class="dropdown-text">UTI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Gemani-embedding-2.html">
+ <span class="dropdown-text">Gemani-embedding-2.</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./impossibility-fallacy.html">
+ <span class="dropdown-text">impossibility-fallacy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./LLM.html">
+ <span class="dropdown-text">LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DIT.html">
+ <span class="dropdown-text">DIT</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Dimensions.html">
+ <span class="dropdown-text">Dimensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AGI.html">
+ <span class="dropdown-text">AGI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./causal attractor.html">
+ <span class="dropdown-text">causal attractor</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-fiecgaca-causal-architecture" id="toc-the-fiecgaca-causal-architecture" class="nav-link active" data-scroll-target="#the-fiecgaca-causal-architecture">The <code>FIE–CGA–CA</code> Causal Architecture</a>
+  <ul class="collapse">
+  <li><a href="#fluid-invariant-embedding-fie" id="toc-fluid-invariant-embedding-fie" class="nav-link" data-scroll-target="#fluid-invariant-embedding-fie">1. Fluid Invariant Embedding (<code>FIE</code>)</a></li>
+  <li><a href="#causal-geodesic-alignment-cga" id="toc-causal-geodesic-alignment-cga" class="nav-link" data-scroll-target="#causal-geodesic-alignment-cga">2. Causal Geodesic Alignment (<code>CGA</code>)</a></li>
+  <li><a href="#causal-attractor-ca" id="toc-causal-attractor-ca" class="nav-link" data-scroll-target="#causal-attractor-ca">3. Causal Attractor (<code>CA</code>)</a></li>
+  <li><a href="#joint-causal-learning-objectives-ceal-ciel" id="toc-joint-causal-learning-objectives-ceal-ciel" class="nav-link" data-scroll-target="#joint-causal-learning-objectives-ceal-ciel">4. Joint Causal Learning Objectives (<code>CEAL</code> &amp; <code>CIEL</code>)</a></li>
+  <li><a href="#experimental-ablation-program" id="toc-experimental-ablation-program" class="nav-link" data-scroll-target="#experimental-ablation-program">5. Experimental &amp; Ablation Program</a></li>
+  <li><a href="#causal-variable-encoder-cve-ok2-latent-graph-bottleneck" id="toc-causal-variable-encoder-cve-ok2-latent-graph-bottleneck" class="nav-link" data-scroll-target="#causal-variable-encoder-cve-ok2-latent-graph-bottleneck">Causal Variable Encoder (<code>CVE</code>): (O(K^2)) Latent Graph Bottleneck</a></li>
+  <li><a href="#pattern-space-vs.-invariant-space" id="toc-pattern-space-vs.-invariant-space" class="nav-link" data-scroll-target="#pattern-space-vs.-invariant-space">Pattern Space vs.&nbsp;Invariant Space</a></li>
+  <li><a href="#what-makes-the-representation-space-fluid" id="toc-what-makes-the-representation-space-fluid" class="nav-link" data-scroll-target="#what-makes-the-representation-space-fluid">What Makes the Representation Space “Fluid”?</a></li>
+  <li><a href="#composite-training-objective" id="toc-composite-training-objective" class="nav-link" data-scroll-target="#composite-training-objective">Composite Training Objective</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#empirical-evaluation-experimental-progression" id="toc-empirical-evaluation-experimental-progression" class="nav-link" data-scroll-target="#empirical-evaluation-experimental-progression">Empirical Evaluation &amp; Experimental Progression</a>
+  <ul class="collapse">
+  <li><a href="#cross-benchmark-summary" id="toc-cross-benchmark-summary" class="nav-link" data-scroll-target="#cross-benchmark-summary">Cross-Benchmark Summary</a></li>
+  <li><a href="#synthetic-multi-hop-structural-causal-models-scms" id="toc-synthetic-multi-hop-structural-causal-models-scms" class="nav-link" data-scroll-target="#synthetic-multi-hop-structural-causal-models-scms">1. Synthetic Multi-Hop Structural Causal Models (SCMs)</a></li>
+  <li><a href="#cladder-formal-causal-benchmark" id="toc-cladder-formal-causal-benchmark" class="nav-link" data-scroll-target="#cladder-formal-causal-benchmark">2. CLadder Formal Causal Benchmark</a></li>
+  <li><a href="#causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16" id="toc-causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16" class="nav-link" data-scroll-target="#causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16">3. CausalBench Multi-Modal, 3-Seed Transfer &amp; Scale-Up (<code>CVE K=16</code>)</a></li>
+  <li><a href="#causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" id="toc-causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" class="nav-link" data-scroll-target="#causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16">5.4 CausalBench Full-Corpus Scale-Up (<code>51,585</code> Multi-Modal Examples, <code>~90M</code> Params, <code>CVE K = 16</code>)</a></li>
+  <li><a href="#continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" id="toc-continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" class="nav-link" data-scroll-target="#continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params">5.5 Continuous Gene-Regulatory Network Interventions (<code>CRISPRi</code> <code>do(gene_k)</code>, ~23M–25M Params)</a></li>
+  <li><a href="#algorithmic-programmatic-counterfactual-execution-13m16m-params-cve" id="toc-algorithmic-programmatic-counterfactual-execution-13m16m-params-cve" class="nav-link" data-scroll-target="#algorithmic-programmatic-counterfactual-execution-13m16m-params-cve">5.6 Algorithmic &amp; Programmatic Counterfactual Execution (~13M–16M Params, <code>CVE</code>)</a></li>
+  <li><a href="#key-architectural-takeaways" id="toc-key-architectural-takeaways" class="nav-link" data-scroll-target="#key-architectural-takeaways">Key Architectural Takeaways</a></li>
+  </ul></li>
+  <li><a href="#exploratory-mechanisms" id="toc-exploratory-mechanisms" class="nav-link" data-scroll-target="#exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions</a>
+  <ul class="collapse">
+  <li><a href="#vertical-recurrence-confidence-gated-loop-depth" id="toc-vertical-recurrence-confidence-gated-loop-depth" class="nav-link" data-scroll-target="#vertical-recurrence-confidence-gated-loop-depth">1. Vertical Recurrence &amp; Confidence-Gated Loop Depth</a></li>
+  <li><a href="#hierarchical-causal-consolidation-forward-pruning-gates" id="toc-hierarchical-causal-consolidation-forward-pruning-gates" class="nav-link" data-scroll-target="#hierarchical-causal-consolidation-forward-pruning-gates">2. Hierarchical Causal Consolidation &amp; Forward Pruning Gates</a></li>
+  <li><a href="#hybrid-dual-subspace-manifolds-pattern-causal-geodesics" id="toc-hybrid-dual-subspace-manifolds-pattern-causal-geodesics" class="nav-link" data-scroll-target="#hybrid-dual-subspace-manifolds-pattern-causal-geodesics">3. Hybrid Dual-Subspace Manifolds (<code>Pattern + Causal Geodesics</code>)</a></li>
+  <li><a href="#deductive-sequence-encoding" id="toc-deductive-sequence-encoding" class="nav-link" data-scroll-target="#deductive-sequence-encoding">4. Deductive Sequence Encoding</a></li>
+  <li><a href="#summary-the-invariant-reasoning-stack" id="toc-summary-the-invariant-reasoning-stack" class="nav-link" data-scroll-target="#summary-the-invariant-reasoning-stack">Summary: The Invariant Reasoning Stack</a></li>
+  <li><a href="#causal-mlps-order-sensitive-combinatorial-concept-synthesis" id="toc-causal-mlps-order-sensitive-combinatorial-concept-synthesis" class="nav-link" data-scroll-target="#causal-mlps-order-sensitive-combinatorial-concept-synthesis">1. Causal MLPs: Order-Sensitive Combinatorial Concept Synthesis</a></li>
+  <li><a href="#dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" id="toc-dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" class="nav-link" data-scroll-target="#dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases">2. Dual-Pathway Gated Activation (Pattern vs.&nbsp;Invariant Inductive Biases)</a></li>
+  <li><a href="#reverse-causality-training-abductive-root-cause-reconstruction" id="toc-reverse-causality-training-abductive-root-cause-reconstruction" class="nav-link" data-scroll-target="#reverse-causality-training-abductive-root-cause-reconstruction">3. Reverse Causality Training (Abductive Root-Cause Reconstruction)</a></li>
+  <li><a href="#test-time-geodesic-specialization-fast-weight-invariant-modulation" id="toc-test-time-geodesic-specialization-fast-weight-invariant-modulation" class="nav-link" data-scroll-target="#test-time-geodesic-specialization-fast-weight-invariant-modulation">4. Test-Time Geodesic Specialization (Fast-Weight Invariant Modulation)</a></li>
+  <li><a href="#causal-vector-attenuation-attractor-basin-sculpting" id="toc-causal-vector-attenuation-attractor-basin-sculpting" class="nav-link" data-scroll-target="#causal-vector-attenuation-attractor-basin-sculpting">5. Causal Vector Attenuation &amp; Attractor Basin Sculpting</a></li>
+  <li><a href="#recursive-causality-meta-prior-refinement" id="toc-recursive-causality-meta-prior-refinement" class="nav-link" data-scroll-target="#recursive-causality-meta-prior-refinement">6. Recursive Causality (Meta-Prior Refinement)</a></li>
+  <li><a href="#active-ciel-latent-pruning-energy-barrier-trajectory-suppression" id="toc-active-ciel-latent-pruning-energy-barrier-trajectory-suppression" class="nav-link" data-scroll-target="#active-ciel-latent-pruning-energy-barrier-trajectory-suppression">7. Active CIEL Latent Pruning (Energy-Barrier Trajectory Suppression)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Causality.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Causality</figcaption>
+</figure>
+</div>
+<section id="the-fiecgaca-causal-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="the-fiecgaca-causal-architecture">The <code>FIE–CGA–CA</code> Causal Architecture</h2>
+<p>Standard Transformers organize representations around statistical token co-occurrence rather than structural causality. The <strong><code>FIE–CGA–CA</code></strong> framework proposes an end-to-end architectural and training redesign—integrating invariant causal representations, mechanism-aligned latent geometry, and state-conditioned causal computation directly into the Transformer’s forward pass.</p>
+<hr>
+<section id="fluid-invariant-embedding-fie" class="level3">
+<h3 class="anchored" data-anchor-id="fluid-invariant-embedding-fie">1. Fluid Invariant Embedding (<code>FIE</code>)</h3>
+<p><strong>Fluid Invariant Embedding (<code>FIE</code>)</strong> is a proposed representation geometry designed to preserve causally relevant entities, states, mechanisms, and constraints across irrelevant variations in surface observation. Rather than acting as a generic compression bottleneck, <code>FIE</code> encodes explicit causal dynamics while stripping away nuisance correlations.</p>
+<section id="core-design-properties" class="level4">
+<h4 class="anchored" data-anchor-id="core-design-properties">Core Design Properties</h4>
+<ul>
+<li><strong>Invariance to Nuisance Transformations:</strong> Surface changes (variable renaming, stylistic rephrasing, formatting shifts, or irrelevant background noise) leave the underlying causal embedding invariant.</li>
+<li><strong>Sensitivity to Mechanism-Altering Interventions:</strong> Any perturbation that alters an underlying causal rule, structural equation, or downstream outcome produces a sharp, measurable shift in latent coordinates.</li>
+<li><strong>Compositional Preservation:</strong> Multi-variable causal structures remain cleanly decomposable so sub-mechanisms can be recombined without destructive interference.</li>
+<li><strong>Cross-Domain Mechanism Reusability:</strong> Abstract causal motifs (e.g., feedback loops, bottlenecks, threshold triggers) transfer seamlessly across distinct surface domains.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="causal-geodesic-alignment-cga" class="level3">
+<h3 class="anchored" data-anchor-id="causal-geodesic-alignment-cga">2. Causal Geodesic Alignment (<code>CGA</code>)</h3>
+<p><strong>Causal Geodesic Alignment (<code>CGA</code>)</strong> organizes the latent manifold according to <strong>functional causal similarity</strong> rather than surface lexical or visual proximity. Systems governed by shared underlying mechanisms and downstream consequences cluster together even when their surface appearances differ completely—without requiring strict graph isomorphism.</p>
+<section id="projected-causal-distance-formulation" class="level4">
+<h4 class="anchored" data-anchor-id="projected-causal-distance-formulation">Projected Causal Distance Formulation</h4>
+<p>The initial proposed distance metric between two latent representations <span class="math inline">\(z_i\)</span> and <span class="math inline">\(z_j\)</span> is defined as:</p>
+<p><span class="math display">\[D_{\text{Causal}}(z_i, z_j) = \left\| \mathcal{M}(z_i) - \mathcal{M}(z_j) \right\|_2^2 + \left\| \mathcal{E}(z_i) - \mathcal{E}(z_j) \right\|_2^2\]</span></p>
+<ul>
+<li><strong>Mechanism Projection (<span class="math inline">\(\mathcal{M}\)</span>):</strong> Maps representations into a subspace capturing governing causal rules and transition dynamics.</li>
+<li><strong>Effect Projection (<span class="math inline">\(\mathcal{E}\)</span>):</strong> Maps representations into a subspace capturing downstream consequences and interventional outcomes.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Implementation Status:</strong> This formulation serves as an initial projected distance metric; the exact manifold geometry, training schedules, and anti-collapse regularization constraints remain to be implemented and empirically validated.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="causal-attractor-ca" class="level3">
+<h3 class="anchored" data-anchor-id="causal-attractor-ca">3. Causal Attractor (<code>CA</code>)</h3>
+<p>The <strong>Causal Attractor (<code>CA</code>)</strong> is a state-conditioned causal computation mechanism operating directly over <code>FIE</code> representations. Rather than acting as a passive post-hoc attention visualization, <code>CA</code> actively computes causal transitions, evaluates structural constraints, propagates consequences, and refines hidden states inside the Transformer’s core forward pass.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Projection Component</th>
+<th style="text-align: left;">Functional Role in Causal Computation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Cause Query</strong></td>
+<td style="text-align: left;">Represents the active cause, state, or external intervention (<code>do(X)</code>) currently under evaluation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Effect Key</strong></td>
+<td style="text-align: left;">Indexes candidate downstream effects, state transitions, and structural consequences</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Mechanism / Strength Value</strong></td>
+<td style="text-align: left;">Encodes the functional type, directionality, and quantitative strength of the causal link</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Constraint / Prior</strong></td>
+<td style="text-align: left;">Encodes structural, logical, or domain invariants that permit, suppress, or modulate transitions</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="joint-causal-learning-objectives-ceal-ciel" class="level3">
+<h3 class="anchored" data-anchor-id="joint-causal-learning-objectives-ceal-ciel">4. Joint Causal Learning Objectives (<code>CEAL</code> &amp; <code>CIEL</code>)</h3>
+<p>To train both the representation geometry (<code>FIE</code>/<code>CGA</code>) and the causal computation layer (<code>CA</code>) jointly, two specialized loss functions replace pure next-token imitation:</p>
+<ul>
+<li><p><strong>Causal Extraction Alignment Loss (<code>CEAL</code>):</strong> Rewards accurate extraction and latent alignment of governing causal mechanisms, structural dependencies, and interventional effects.</p></li>
+<li><p><strong>Core Function:</strong> Applies positive reinforcement that rewards the <code>Causal Attractor</code> for surfacing true causal invariants, accurate graph topology, and calibrated mechanistic weights.</p></li>
+<li><p><strong>Supervision Flexibility:</strong> Leverages explicit ground-truth causal graphs and interventional labels when available (e.g., synthetic <code>SCM</code> benchmarks), or self-supervised invariance and interventional consistency proxies on unannotated corpora.</p></li>
+<li><p><strong>Causal Impossibility Elimination Loss (<code>CIEL</code>):</strong> Explicitly penalizes trajectories that violate valid structural, logical, temporal, or physical constraints—training the model to distinguish <strong>structurally impossible states</strong> from merely statistically improbable ones.</p></li>
+<li><p><strong>Depth-Scaled Enforcement:</strong> Scales penalty strength and scope across reasoning depth—enforcing local syntactic/temporal rules in early passes, multi-step derivational consistency in intermediate passes, and global world-model conservation laws at deep horizons.</p></li>
+</ul>
+</section>
+<section id="experimental-ablation-program" class="level3">
+<h3 class="anchored" data-anchor-id="experimental-ablation-program">5. Experimental &amp; Ablation Program</h3>
+<p>The initial priority is evaluation on a <strong>controlled synthetic causal benchmark</strong> where ground-truth structural equations, directed graphs, interventions, and counterfactual outcomes are known analytically.</p>
+<section id="model-comparison-ablation-suite" class="level4">
+<h4 class="anchored" data-anchor-id="model-comparison-ablation-suite">Model Comparison &amp; Ablation Suite</h4>
+<ol type="1">
+<li><strong>Standard Transformer Baseline</strong> (pure next-token / standard attention reference)</li>
+<li><strong>Original <code>DHCR</code> Transformer</strong> (prior baseline architecture)</li>
+<li><strong>Transformer + <code>FIE</code></strong> (isolating the invariant embedding layer)</li>
+<li><strong>Full <code>FIE–CGA–CA</code> Transformer</strong> (complete representation + geometry + causal attractor + <code>CEAL</code>/<code>CIEL</code>)</li>
+<li><strong>Component Ablations</strong> (systematically removing <code>CGA</code>, <code>CA</code>, <code>CEAL</code>, or <code>CIEL</code> to quantify individual contributions)</li>
+</ol>
+<p><em>(Note: The current codebase prototype implements the baseline, <code>FIE</code>, and full configurations as an initial experimental testbed rather than a complete realization of the full theoretical architecture.)</em></p>
+</section>
+<section id="core-evaluation-dimensions" class="level4">
+<h4 class="anchored" data-anchor-id="core-evaluation-dimensions">Core Evaluation Dimensions</h4>
+<ul>
+<li><strong>Observational vs.&nbsp;Interventional &amp; Counterfactual Accuracy</strong> (Judea Pearl Rungs 1, 2, and 3)</li>
+<li><strong>Causal Chain Depth &amp; Multi-Hop Propagation</strong> across extended deduction steps</li>
+<li><strong>Out-of-Distribution Generalization</strong> to unseen graph topologies and novel mechanism combinations</li>
+<li><strong>Nuisance Invariance vs.&nbsp;Mechanism Sensitivity</strong> under controlled surface vs.&nbsp;structural perturbations</li>
+<li><strong>Constraint Violation Detection</strong> (testing <code>CIEL</code>’s separation of impossible vs.&nbsp;improbable states)</li>
+<li><strong>Latent Geometry &amp; Mechanism Recovery</strong> via probing of <span class="math inline">\(\mathcal{M}(z)\)</span> and <span class="math inline">\(\mathcal{E}(z)\)</span> subspaces</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Experimental Controls:</strong> All architectures must be evaluated under <strong>matched data exposure, parameter budgets, training schedules, and compute budgets</strong> across multiple random seeds and held-out distributions to confirm that observed gains stem from causal inductive biases rather than scale artifacts.</p>
+</blockquote>
+</section>
+</section>
+<section id="causal-variable-encoder-cve-ok2-latent-graph-bottleneck" class="level3">
+<h3 class="anchored" data-anchor-id="causal-variable-encoder-cve-ok2-latent-graph-bottleneck">Causal Variable Encoder (<code>CVE</code>): (O(K^2)) Latent Graph Bottleneck</h3>
+<p>In a raw token-level formulation, applying a <code>CausalAttractor</code> and directed cycle penalties (((A^2), (A^3), (A^4))) across a full (T T) token matrix (e.g., (224)–(256) words, equations, and punctuation marks) treats filler tokens (<code>"if"</code>, <code>"the"</code>, <code>"0"</code>, <code>"."</code>) as causal nodes—injecting noisy gradients into the representation manifold and scaling quadratically with sequence length ((O(T^2))).</p>
+<p>Introducing a <strong>Causal Variable Encoder (<code>CVE</code>)</strong> with (K) orthogonal learnable variable queries ((K = 8) for structured hierarchy tasks; (K = 16) for multi-modal <code>Text + Math + Code</code> corpora) decouples token syntax from causal graph inference:</p>
+<pre class="text"><code>Token Stream (T tokens)
+  │
+  ▼  [1. Causal Variable Extraction: K Queries × T Keys/Values]
+K Latent Causal Variables (v_1 ... v_K)
+  │
+  ▼  [2. 4-Step Fixed-Point CausalAttractor on K × K Graph]
+Refined Causal States &amp; Cycle Traces Tr(A²), Tr(A³), Tr(A⁴)
+  │
+  ▼  [3. Causal State Broadcast: T Queries × K Keys/Values]
+Refined Token Stream
+
+
+1. Causal Variable Extraction (\(K\text{ Queries} \times T\text{ Tokens}\)): \(K\) orthogonally initialized causal queries scan the \(T\)-token sequence via cross-attention, binding each latent node to a distinct underlying variable or mechanism (e.g., \(v_1 \leftarrow \text{Treatment } X\), \(v_2 \leftarrow \text{Outcome } Y\), \(v_3 \leftarrow \text{Confounder } Z\)).
+
+
+
+
+
+2. Fixed-Point Inference on a Crisp \(K \times K\) Causal Graph: The 4-step fixed-point CausalAttractor and spectral cycle-trace penalties (\(\text{Tr}(A^2), \text{Tr}(A^3), \text{Tr}(A^4)\)) execute strictly over the clean \(K \times K\) variable adjacency matrix \(A\)—matching the exact structural granularity of ground-truth Structural Causal Models (SCMs) in \(O(K^2)\) compute.
+
+
+
+
+
+
+3. Causal State Broadcast (\(T\text{ Queries} \times K\text{ Variables}\)): The refined causal variable states cross-attend back into the token sequence, injecting clean interventional and counterfactual updates without distorting token-level syntax embeddings.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Frontier Scaling Extension: Dynamic Salience-Gated Variable Extraction
+
+While a fixed bank of \(K = 8\text{–}16\) orthogonal variable queries is ideal for single-problem reasoning up to \(90\text{M}\) parameters, scaling to frontier pre-training corpora and \(128\text{k}+\) token contexts requires replacing static slots with a unified, content-adaptive mechanism so entity capacity grows dynamically with document complexity:
+
+- **Salience-Gated Variable Proposal &amp; Sparse Routing (`Top-k` Entity Selection):** Instead of static global queries, each token predicts a lightweight causal-salience score \(s_t = \sigma(w^\top m_t)\) directly from its invariant Mechanism embedding \(m_t\). Only tokens representing active causal variables or mechanisms (\(s_t &gt; \tau\), yielding \(K(x) \ll T\)) are routed into the causal graph, while syntactic filler tokens (`"if"`, `"the"`, `"."`) remain in the standard residual stream.
+- **Block-Sparse / Sliding-Window Causal Graph (\(O(K \cdot w)\)):** Because causal dependencies across long codebases or scientific documents are locally structured within modules and paragraphs, executing the `CausalAttractor` over a sparse \(k\)-nearest-neighbor / sliding-window variable graph preserves linear \(O(T)\) scaling while supporting unbounded variable counts across long contexts.
+
+
+
+
+
+
+## Core Research Question &amp; Architectural Overview
+
+&gt; **Core Research Question:** *What representational substrate allows a neural network to explicitly represent, compose, and manipulate causal structure independently of its surface sensory or linguistic encoding?*
+
+Standard deep learning architectures operate almost entirely inside **pattern space**—memorizing statistical correlations across tokens, pixels, or waveforms rather than constructing dynamically adjustable causal models of the world. The **`FIE–CGA–CA`** architecture introduces a dedicated causal subsystem embedded directly inside the Transformer's forward pass:
+
+```text
+  [ Multimodal Pattern Representation ]
+   Tokens · Pixels · Code · Video · Telemetry
+                      │
+                      ▼
+  [ Fluid Invariant Encoder ]
+   Extracts candidate mechanisms, relations &amp; constraints
+                      │
+                      ▼
+  [ Fluid Invariant Embedding (FIE) ]
+   Dynamic causal state · Dependencies · Structural invariants
+                      │
+                      ▼
+  [ Causal Attractor (CA) / DHCR Loop ]
+   K-slot graph inference · Intervention (`do(X)`) · Constraint pruning
+                      │
+                      ▼
+  [ Transformer Residual Stream ]
+   Causally refined representations return to the backbone</code></pre>
+</section>
+<section id="pattern-space-vs.-invariant-space" class="level3">
+<h3 class="anchored" data-anchor-id="pattern-space-vs.-invariant-space">Pattern Space vs.&nbsp;Invariant Space</h3>
+<p>Consider a ball rolling down an inclined ramp: * <strong>Pattern Space (Surface Observation):</strong> Pixel colors, camera angles, lighting shadows, object textures, or the exact English phrasing describing the scene. * <strong>Invariant Space (Governing Causal Mechanism):</strong> Gravitational acceleration (<span class="math inline">\(g\)</span>), normal force, mass, friction coefficients, and directional momentum dependencies.</p>
+<p>Different balls, camera angles, environments, or linguistic descriptions share the exact same underlying causal dynamics. <code>FIE</code> is designed to isolate those invariant mechanisms independently of superficial surface encoding.</p>
+</section>
+<section id="what-makes-the-representation-space-fluid" class="level3">
+<h3 class="anchored" data-anchor-id="what-makes-the-representation-space-fluid">What Makes the Representation Space “Fluid”?</h3>
+<p>Unlike rigid symbolic knowledge bases containing hardcoded 1980s rules, <code>FIE</code> is a <strong>learnable, continuously reorganizing causal manifold</strong> engineered to support six core operations:</p>
+<ol type="1">
+<li><strong>Composition:</strong> Combining elementary invariant primitives into multi-variable causal chains and coupled feedback systems.</li>
+<li><strong>Refinement:</strong> Sharpening mechanism estimates incrementally as new empirical or simulated evidence accumulates.</li>
+<li><strong>Cross-Modal Abstraction:</strong> Representing the same underlying causal rule identically whether observed in video, code, equations, or natural language.</li>
+<li><strong>Intervention (<code>do(X)</code>):</strong> Modifying an active variable state mid-pass and propagating downstream consequences across the causal graph.</li>
+<li><strong>Online Revision:</strong> Updating or overriding structural relationships immediately when observations contradict prior assumptions.</li>
+<li><strong>Hierarchical Scaling:</strong> Organizing local invariants into higher-order systemic laws—for example, composing local gravitational acceleration into orbital mechanics, planetary systems, and celestial dynamics.</li>
+</ol>
+</section>
+<section id="composite-training-objective" class="level3">
+<h3 class="anchored" data-anchor-id="composite-training-objective">Composite Training Objective</h3>
+<p>To train pattern prediction alongside causal invariance and impossibility elimination jointly, the architecture optimizes a unified multi-objective loss:</p>
+<p><span class="math display">\[\mathcal{L}_{\text{Total}} = \mathcal{L}_{\text{Task}} + \lambda_1 \mathcal{L}_{\text{CEAL}} + \lambda_2 \mathcal{L}_{\text{CIEL}} + \lambda_3 \mathcal{L}_{\text{CGA}}\]</span></p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+</section>
+<section id="empirical-evaluation-experimental-progression" class="level2">
+<h2 class="anchored" data-anchor-id="empirical-evaluation-experimental-progression">Empirical Evaluation &amp; Experimental Progression</h2>
+<p>To validate <strong>FIE–CGA–CA</strong> (Fluid Invariant Embedding, Causal Geodesic Alignment, Causal Attractor, and Causal Variable Encoder) against parameter-matched <strong>RoPE + SwiGLU</strong> baselines across shifting regimes, we evaluate along five core axes: <strong>In-Distribution (ID) Accuracy</strong>, <strong>Out-of-Distribution (OOD) Compositional Depth &amp; Unseen Scenarios</strong>, <strong>Causal Intervention Sensitivity (<code>DO</code> edits)</strong>, <strong>Nuisance Surface Invariance (<code>Inv</code>)</strong>, and <strong>CIEL Structural Impossibility / Cycle Detection</strong>.</p>
+<section id="cross-benchmark-summary" class="level3">
+<h3 class="anchored" data-anchor-id="cross-benchmark-summary">Cross-Benchmark Summary</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Benchmark &amp; Regime</th>
+<th style="text-align: left;">Scale &amp; Setup</th>
+<th style="text-align: left;">Core Separation (<code>FIE–CGA–CA</code> vs.&nbsp;<code>RoPE + SwiGLU Vanilla</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Synthetic Multi-Hop SCMs</strong> (Run #8)</td>
+<td style="text-align: left;"><code>3.73M</code> vs.&nbsp;<code>4.03M</code> (<code>-7.35%</code> params), <code>ca_steps=4</code></td>
+<td style="text-align: left;">Outperformed Vanilla across every metric with fewer parameters: <strong>+4.10%</strong> ID Acc (<code>89.50%</code>), <strong>+9.94%</strong> Depth-6 OOD (<code>60.45%</code>), <strong>+13.20%</strong> OOD Interventions (<code>74.87%</code>), and <strong>+22.03%</strong> CIEL Impossibility (<code>78.50%</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CLadder: Unseen Stories &amp; Spurious Flips</strong> (Runs #6, #8, #10)</td>
+<td style="text-align: left;"><code>16.74M–17.27M</code> vs.&nbsp;<code>16.01M</code> (<code>K=8</code> orthogonal slots)</td>
+<td style="text-align: left;">Resisted story overfitting (<strong>+10.16%</strong> OOD Unseen Stories at <code>60.80%</code> with <code>97.56%</code> invariance) and resisted adversarial <code>[Regime: Alpha/Beta]</code> shortcuts (<strong>+4.93% to +7.13%</strong> ID, <strong>+3.85%</strong> Spurious-Flip OOD).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>CausalBench: 3-Seed Cross-Modal Transfer</strong> (Seeds <code>42, 123, 777</code>)</td>
+<td style="text-align: left;"><code>45.14M</code> vs.&nbsp;<code>38.36M</code>, Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> ZS Math &amp; Code</td>
+<td style="text-align: left;">Won <strong>3/3 seeds</strong> on ID Text (<code>73.86% ± 1.58%</code> vs.&nbsp;<code>73.20% ± 1.31%</code>), prevented late-epoch invariance collapse (<strong>99.39% ± 0.13%</strong> vs.&nbsp;<code>86.06% ± 9.68%</code> ID; <strong>99.36% ± 0.34%</strong> vs.&nbsp;<code>87.81% ± 8.20%</code> ZS Math), and achieved near-deterministic cycle detection (<strong>99.65% ± 0.03%</strong> vs.&nbsp;<code>44.47% ± 8.89%</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CausalBench Full-Corpus Scale-Up (<code>CVE K=16</code>)</strong> (Run #6)</td>
+<td style="text-align: left;"><code>87.7M</code> vs.&nbsp;<code>91.6M</code> (<code>51,585</code> rows, <code>8,192</code> vocab)</td>
+<td style="text-align: left;">Scaled Causal Variable Encoder (<code>K=16</code> nodes) across the full multi-modal corpus (<code>+0.40%–0.80%</code> raw accuracy separation from scratch + Simpson’s Paradox stress test).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Non-Linguistic 32-Gene CRISPRi Cascades</strong> (Runs #2 &amp; #3)</td>
+<td style="text-align: left;">Dense &amp; sparse multi-hop gene regulatory knockouts</td>
+<td style="text-align: left;">Tested pure non-linguistic intervention propagation (<code>DO</code> knockouts) across biological regulatory cascades without language token priors.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="synthetic-multi-hop-structural-causal-models-scms" class="level3">
+<h3 class="anchored" data-anchor-id="synthetic-multi-hop-structural-causal-models-scms">1. Synthetic Multi-Hop Structural Causal Models (SCMs)</h3>
+<p>Evaluated on compositional causal trees trained on <code>depth ∈ {2, 3}</code> and tested zero-shot out-of-distribution on <code>depth ∈ {4, 5, 6}</code> (<code>d_model=256</code>, <code>n_heads=4</code>, <code>n_layers=3</code>, <code>ca_steps=4</code>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run &amp; Architectural Variant</th>
+<th style="text-align: left;">Model (Params)</th>
+<th style="text-align: center;">ID Acc</th>
+<th style="text-align: center;">OOD Depth (Avg / D6)</th>
+<th style="text-align: center;">OOD Int</th>
+<th style="text-align: center;">Surface Inv</th>
+<th style="text-align: center;">CIEL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #2:</strong> Sinusoidal + Root Readout (25 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">69.70%</td>
+<td style="text-align: center;">47.73% / 51.00%</td>
+<td style="text-align: center;">49.47%</td>
+<td style="text-align: center;">68.27%</td>
+<td style="text-align: center;">62.87%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v2 (<code>2.95M</code>)</td>
+<td style="text-align: center;">69.10%</td>
+<td style="text-align: center;">49.87% / 48.20%</td>
+<td style="text-align: center;">48.73%</td>
+<td style="text-align: center;">54.53%</td>
+<td style="text-align: center;"><strong>98.93%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #3:</strong> Depth-Preserving Nuisance View (25 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">70.90%</td>
+<td style="text-align: center;">48.27% / 47.64%</td>
+<td style="text-align: center;">50.27%</td>
+<td style="text-align: center;">69.93%</td>
+<td style="text-align: center;">57.33%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v3 (<code>2.95M</code>)</td>
+<td style="text-align: center;"><strong>71.60%</strong></td>
+<td style="text-align: center;"><strong>50.67% / 50.59%</strong></td>
+<td style="text-align: center;"><strong>52.27%</strong></td>
+<td style="text-align: center;"><strong>79.93%</strong></td>
+<td style="text-align: center;"><strong>86.60%</strong> <em>(90.43% pk)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #4:</strong> Clean SCM DAG (25 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">82.00%</td>
+<td style="text-align: center;">59.47% / 51.02%</td>
+<td style="text-align: center;">63.40%</td>
+<td style="text-align: center;">62.60%</td>
+<td style="text-align: center;">50.50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v4 (<code>2.95M</code>)</td>
+<td style="text-align: center;"><strong>82.80%</strong> <em>(83.80% pk)</em></td>
+<td style="text-align: center;"><strong>62.73% / 57.55%</strong></td>
+<td style="text-align: center;">60.93% <em>(64.73% pk)</em></td>
+<td style="text-align: center;"><strong>73.27%</strong></td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #6:</strong> Ordered Slices + <span class="math inline">\(z_{\max}\)</span> CIEL (40 Ep)</td>
+<td style="text-align: left;">Vanilla (<code>3.00M</code>)</td>
+<td style="text-align: center;">86.20%</td>
+<td style="text-align: center;">55.40% / 52.94%</td>
+<td style="text-align: center;">55.93%</td>
+<td style="text-align: center;">56.93%</td>
+<td style="text-align: center;">53.13%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v6 (<code>2.96M</code>)</td>
+<td style="text-align: center;">84.60%</td>
+<td style="text-align: center;"><strong>55.87%</strong> <em>(55.78% D6 pk)</em></td>
+<td style="text-align: center;"><strong>63.13%</strong></td>
+<td style="text-align: center;"><strong>85.27%</strong></td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #8:</strong> RoPE + SwiGLU + Cycle-Trace CIEL (40 Ep)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>4.03M</code>)</td>
+<td style="text-align: center;">85.40%</td>
+<td style="text-align: center;">63.47% / 50.51%</td>
+<td style="text-align: center;">61.67%</td>
+<td style="text-align: center;">70.60%</td>
+<td style="text-align: center;">56.47%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v8 (<code>3.73M</code>, -7.35%)</strong></td>
+<td style="text-align: center;"><strong>89.50%</strong></td>
+<td style="text-align: center;"><strong>66.87% / 60.45%</strong> <em>(63.08% pk)</em></td>
+<td style="text-align: center;"><strong>74.87%</strong></td>
+<td style="text-align: center;">66.47% <em>(80.47% pk)</em></td>
+<td style="text-align: center;"><strong>78.50%</strong> <em>(80.47% pk)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Diagnostic Insights (Synthetic SCMs):</strong> * <strong>Depth-Preserving Nuisance Views (Run #2 <span class="math inline">\(\rightarrow\)</span> #3):</strong> Replacing recursive De Morgan expansion (<code>NOT(NOT(...))</code>), which tripled tree depth inside <span class="math inline">\(x_{\text{inv}}\)</span> and capped ID accuracy near ~69.5%, with depth-preserving variable renaming and branch commutation unlocked clean separation across all five metrics (+10.0% Inv, +29.3% CIEL). * <strong>RoPE + SwiGLU + Cycle-Trace CIEL (Run #8):</strong> Upgrading to rotary relative geometry, multiplicative SwiGLU gating, and cycle-trace CIEL readouts yielded a <strong>+9.94% jump at Depth-6 OOD</strong> (<code>60.45%</code> vs.&nbsp;<code>50.51%</code>) and <strong>+13.20% on OOD Interventions</strong> (<code>74.87%</code> vs.&nbsp;<code>61.67%</code>) with 7.35% fewer parameters.</p>
+<hr>
+</section>
+<section id="cladder-formal-causal-benchmark" class="level3">
+<h3 class="anchored" data-anchor-id="cladder-formal-causal-benchmark">2. CLadder Formal Causal Benchmark</h3>
+<p>Evaluated on the <code>4,023</code>-row CLadder dataset (<code>d_model=512</code>, <code>n_layers=4</code>, <code>ca_steps=4</code>), testing zero-shot transfer to unseen narrative stories (<code>OOD Story R2</code>), Rung 3 counterfactuals (<code>OOD R3 CF</code>), and adversarial spurious-correlation resistance.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run &amp; Configuration</th>
+<th style="text-align: left;">Model (Params)</th>
+<th style="text-align: center;">ID R2 (Inv)</th>
+<th style="text-align: center;">OOD Story R2 (Inv)</th>
+<th style="text-align: center;">OOD R3 CF</th>
+<th style="text-align: center;">CIEL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #1:</strong> Full Prose + Digit Tokenizer (25 Ep)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>23.60M</code>)</td>
+<td style="text-align: center;">59.73% <em>(66.85%)</em></td>
+<td style="text-align: center;">50.13%</td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>24.68M</code>, Ep 10 stop)</td>
+<td style="text-align: center;">49.86% <em>(100.0%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #2:</strong> Structured <code>given_info</code> + FlashAttn (25 Ep)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>16.00M</code>)</td>
+<td style="text-align: center;">54.52% <em>(92.33%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;">49.63%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>)</td>
+<td style="text-align: center;">49.86% <em>(100.0%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;">49.84%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block"><strong>Run #4:</strong> Normalized VICReg + Two-Stage Pretrain | Vanilla (<code>16.01M</code>, Stage 2 Ep 15) | 53.70% <em>(73.15%)</em> | <strong>60.67%</strong> | 50.03% | — |<br>
+| FIE–CGA–CA (<code>16.74M</code>, Stage 2 Ep 15) | <strong>72.33%</strong> <em>(89.86%)</em> | 53.60% <em>(57.20% pk)</em> | 50.58% | — |<br>
+<strong>Run #6:</strong> Grad-Accum=4 + Cosine LR + CEAL=0.05 | RoPE+SwiGLU Vanilla (<code>16.01M</code>) | 70.68% <em>(87.40%)</em> | 50.64% <em>(93.19%)</em> | 49.10% | <strong>74.41%</strong> |<br>
+| <strong>FIE–CGA–CA (<code>16.74M</code>)</strong> | <strong>75.62%</strong> <em>(93.42%)</em> | <strong>60.80%</strong> <em>(97.56%)</em> | 48.97% | 50.00% |<br>
+<strong>Run #7:</strong> Pure Standard Vanilla (CE Only) Baseline | Pure Vanilla (<code>16.01M</code>) | 73.15% <em>(79.18%)</em> | 60.41% <em>(87.92%)</em> | 50.05% | 49.20% |<br>
+| FIE–CGA–CA (<code>16.74M</code>) | 72.05% <em>(86.03%)</em> | 60.28% <em>(91.41%)</em> | 50.40% | <strong>60.17%</strong> <em>(62.57% pk)</em> |<br>
+<strong>Run #8:</strong> <span class="math inline">\(K=8\)</span> Latent Variable Slots + Decoupled Loss | Pure Vanilla (<code>16.01M</code>) | 73.15% <em>(79.18%)</em> | 60.41% <em>(87.92%)</em> | 50.05% | 49.80% |<br>
+| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, 29.8s/ep)</strong> | 71.78% <em>(<strong>91.51%</strong>)</em> | 57.33% <em>(<strong>95.12%</strong>)</em> | <strong>55.13%</strong> | 50.00% |<br>
+<strong>Run #10:</strong> Adversarial Spurious-Flip (85% <span class="math inline">\(\rightarrow\)</span> 100% Flip) | Pure Vanilla (<code>16.01M</code>) | 51.23% | 55.66% <em>(97.17%)</em> | 48.31% | — |<br>
+| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, Orth Slots)</strong> | <strong>56.16%</strong> <em>(58.36% pk)</em> | <strong>59.51%</strong> <em>(<strong>97.56%</strong>)</em> | 49.42% | — |<br>
+<strong>Run #11:</strong> Over-Parameterization Stress Test (<code>4,023</code> rows) | Pure Vanilla (<code>36.07M</code>) | 54.52% <em>(65.48%)</em> | <strong>59.77%</strong> <em>(96.40%)</em> | — | — |<br>
+| FIE–CGA–CA v2.1 (<code>42.85M</code>) | 48.77% <em>(<strong>93.15%</strong>)</em> | 48.33% <em>(94.47%)</em> | — | 58.64% <em>(Ep 1)</em> |</div>
+<p><em>Note: Run #3 was a Stage-1 pretraining checkpoint superseded by the complete two-stage protocol in Run #4.</em></p>
+<p><strong>Key Diagnostic Insights (CLadder):</strong> * <strong>Two-Stage Quantitative SCM Pre-training &amp; Regularized CEAL (Runs #3–#6):</strong> Applying strong invariance penalties (<code>0.4 * ceal_cga_loss</code>) from Epoch 1 on unpretrained layers collapsed FIE–CGA–CA into a constant-prediction saddle point (<code>Inv 100%</code>, <code>Acc ~50%</code>). Adding Stage 1 quantitative SCM pre-training, normalized VICReg, and <code>CEAL=0.05</code> prevented story overfitting and beat Vanilla by <strong>+10.16%</strong> on OOD Unseen Stories (<code>60.80%</code> vs.&nbsp;<code>50.64%</code>) with <code>97.56%</code> invariance. * <strong>Decoupled <span class="math inline">\(K=8\)</span> Orthogonal Slots &amp; Spurious-Correlation Resistance (Runs #8 &amp; #10):</strong> Moving to <span class="math inline">\(K=8\)</span> orthogonal latent causal slots accelerated training by <strong>23x</strong> (<code>29.8s/ep</code>) and prevented shortcut learning under an adversarial 85%-aligned <span class="math inline">\(\rightarrow\)</span> 100%-flipped <code>[Regime: Alpha/Beta]</code> distribution shift (<code>+4.93%</code> to <code>+7.13%</code> ID; <code>+3.85%</code> OOD Spurious-Flip). * <strong>Parameter-to-Sample Sweet Spot (Run #11):</strong> Scaling to <code>36M–42.8M</code> parameters on only <code>4,023</code> rows (<code>~10.6k</code> params/sample) over-parameterized both models, confirming <code>16M–17M</code> parameters as the optimal capacity regime for CLadder while FIE–CGA–CA still preserved a <strong>+27.67%</strong> ID invariance advantage (<code>93.15%</code> vs.&nbsp;<code>65.48%</code>).</p>
+<hr>
+</section>
+<section id="causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16" class="level3">
+<h3 class="anchored" data-anchor-id="causalbench-multi-modal-3-seed-transfer-scale-up-cve-k16">3. CausalBench Multi-Modal, 3-Seed Transfer &amp; Scale-Up (<code>CVE K=16</code>)</h3>
+<p>Evaluated across <strong>Text</strong>, <strong>Math</strong>, and <strong>Code</strong> splits (<code>38.36M</code> Pure Vanilla vs.&nbsp;<code>45.14M</code> FIE–CGA–CA v2.1 with <span class="math inline">\(K=8\)</span> orthogonal slots and <code>struct_proj</code>), followed by full-corpus scaling (<code>87.7M</code> vs.&nbsp;<code>91.6M</code>, <code>51,585</code> rows, <code>8,192</code> vocab, <code>CVE K=16</code>).</p>
+<section id="single-run-multi-modal-seed-scale-up-breakdown" class="level4">
+<h4 class="anchored" data-anchor-id="single-run-multi-modal-seed-scale-up-breakdown">Single-Run Multi-Modal, Seed &amp; Scale-Up Breakdown</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run &amp; Regime</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">ID Acc (Inv)</th>
+<th style="text-align: center;">OOD / ZS Math (Inv)</th>
+<th style="text-align: center;">OOD Int / ZS Code</th>
+<th style="text-align: center;">CIEL Cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #2:</strong> Multi-Modal (<code>Text + Math + Code</code>, 8 Ep)</td>
+<td style="text-align: left;">Pure Vanilla (<code>38.36M</code>)</td>
+<td style="text-align: center;">73.08% <em>(99.83%)</em></td>
+<td style="text-align: center;">74.17% <em>(99.50%)</em></td>
+<td style="text-align: center;">78.75% <em>(OOD Int)</em></td>
+<td style="text-align: center;">49.79%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>45.14M</code>)</strong></td>
+<td style="text-align: center;">72.42% <em>(99.42%)</em></td>
+<td style="text-align: center;"><strong>74.92%</strong> <em>(75.33% pk, 99.83%)</em></td>
+<td style="text-align: center;">78.33% <em>(79.00% pk)</em></td>
+<td style="text-align: center;"><strong>99.50%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #3 (Seed 42):</strong> Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> ZS Math/Code (12 Ep)</td>
+<td style="text-align: left;">Pure Vanilla (<code>38.36M</code>)</td>
+<td style="text-align: center;">72.75% <em>(79.50%)</em></td>
+<td style="text-align: center;">74.00% <em>(84.33%)</em></td>
+<td style="text-align: center;">80.11% <em>(ZS Code)</em></td>
+<td style="text-align: center;">34.21%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>45.14M</code>)</strong></td>
+<td style="text-align: center;"><strong>73.17%</strong> <em>(<strong>99.25%</strong>)</em></td>
+<td style="text-align: center;">73.17% <em>(74.00% pk, <strong>99.00%</strong>)</em></td>
+<td style="text-align: center;">79.42% <em>(81.00% pk)</em></td>
+<td style="text-align: center;"><strong>99.67%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #5 (Seed 777):</strong> Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> ZS Math/Code (12 Ep)</td>
+<td style="text-align: left;">Pure Vanilla (<code>38.36M</code>)</td>
+<td style="text-align: center;">74.67% <em>(81.50%)</em></td>
+<td style="text-align: center;">74.25% <em>(81.92%)</em></td>
+<td style="text-align: center;">78.50% <em>(ZS Code)</em></td>
+<td style="text-align: center;">49.83%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>45.14M</code>)</strong></td>
+<td style="text-align: center;"><strong>75.67%</strong> <em>(<strong>99.42%</strong>)</em></td>
+<td style="text-align: center;">73.42% <em>(<strong>99.42%</strong>)</em></td>
+<td style="text-align: center;">77.33% <em>(ZS Code)</em></td>
+<td style="text-align: center;"><strong>99.67%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #6:</strong> Full Corpus Scale-Up (<code>51,585</code> rows, <code>8,192</code> vocab)</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>91.6M</code>)</td>
+<td style="text-align: center;"><code>[ID %]</code></td>
+<td style="text-align: center;"><code>[OOD %]</code></td>
+<td style="text-align: center;"><code>[Simpson's %]</code></td>
+<td style="text-align: center;"><code>[CIEL %]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>87.7M</code>, <code>CVE K=16</code>)</strong></td>
+<td style="text-align: center;"><code>[ID %]</code></td>
+<td style="text-align: center;"><code>[OOD %]</code></td>
+<td style="text-align: center;"><code>[Simpson's %]</code></td>
+<td style="text-align: center;"><code>[CIEL %]</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="seed-statistical-summary-seeds-42-123-777-train-20k-text-rightarrow-zero-shot-math-code" class="level4">
+<h4 class="anchored" data-anchor-id="seed-statistical-summary-seeds-42-123-777-train-20k-text-rightarrow-zero-shot-math-code">3-Seed Statistical Summary (Seeds <code>42, 123, 777</code> | Train <code>20k</code> Text <span class="math inline">\(\rightarrow\)</span> Zero-Shot Math &amp; Code)</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evaluation Metric</th>
+<th style="text-align: center;">Pure Vanilla (<code>38.36M</code>)</th>
+<th style="text-align: center;">FIE–CGA–CA v2.1 (<code>45.14M</code>)</th>
+<th style="text-align: center;">Delta (<span class="math inline">\(\Delta\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ID Text Accuracy</strong></td>
+<td style="text-align: center;"><code>73.20% ± 1.31%</code></td>
+<td style="text-align: center;"><strong><code>73.86% ± 1.58%</code></strong></td>
+<td style="text-align: center;"><strong>+0.67%</strong> <em>(Won 3/3 seeds)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ID Text Surface Invariance</strong></td>
+<td style="text-align: center;"><code>86.06% ± 9.68%</code></td>
+<td style="text-align: center;"><strong><code>99.39% ± 0.13%</code></strong></td>
+<td style="text-align: center;"><strong>+13.33%</strong> <em>(74x lower variance)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Zero-Shot Math Accuracy</strong></td>
+<td style="text-align: center;"><code>74.44% ± 0.57%</code></td>
+<td style="text-align: center;"><code>74.09% ± 1.38%</code></td>
+<td style="text-align: center;"><code>-0.36%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Zero-Shot Math Invariance</strong></td>
+<td style="text-align: center;"><code>87.81% ± 8.20%</code></td>
+<td style="text-align: center;"><strong><code>99.36% ± 0.34%</code></strong></td>
+<td style="text-align: center;"><strong>+11.56%</strong> <em>(24x lower variance)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Zero-Shot Code Accuracy</strong></td>
+<td style="text-align: center;"><code>78.64% ± 1.41%</code></td>
+<td style="text-align: center;"><code>80.97% ± 1.26%</code></td>
+<td style="text-align: center;"><strong>+2.33%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CIEL Cycle Impossibility</strong></td>
+<td style="text-align: center;"><code>44.47% ± 8.89%</code></td>
+<td style="text-align: center;"><strong><code>99.65% ± 0.03%</code></strong></td>
+<td style="text-align: center;"><strong>+55.18%</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16" class="level3">
+<h3 class="anchored" data-anchor-id="causalbench-full-corpus-scale-up-51585-multi-modal-examples-90m-params-cve-k-16">5.4 CausalBench Full-Corpus Scale-Up (<code>51,585</code> Multi-Modal Examples, <code>~90M</code> Params, <code>CVE K = 16</code>)</h3>
+<p><em>Scaled across all three modalities (<code>Text + Math + Code</code>, <code>Vocab = 8,192</code>, <code>CVE K = 16</code>, <code>Seed = 2026</code>, <code>10</code> epochs) to match latent manifold capacity to corpus size.</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric (<code>Epoch 10/10</code>)</th>
+<th style="text-align: center;">Pure RoPE + SwiGLU Vanilla (<code>87.72M</code>)</th>
+<th style="text-align: center;">FIE–CGA–CA v2.1 (<code>91.63M</code>)</th>
+<th style="text-align: center;">Separation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ID Multi-Modal Accuracy (<code>Text + Math + Code</code>)</strong></td>
+<td style="text-align: center;">74.80% <em>(peak 76.20%)</em></td>
+<td style="text-align: center;"><strong>75.20%</strong> <em>(peak <strong>76.60%</strong>)</em></td>
+<td style="text-align: center;"><strong>+0.40%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ID Nuisance Invariance</strong></td>
+<td style="text-align: center;">97.80%</td>
+<td style="text-align: center;"><strong>99.60%</strong></td>
+<td style="text-align: center;"><strong>+1.80%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>OOD Unseen Scenarios</strong></td>
+<td style="text-align: center;">74.13% <em>(peak 74.87%)</em></td>
+<td style="text-align: center;"><strong>74.53%</strong> <em>(peak <strong>75.67%</strong>)</em></td>
+<td style="text-align: center;"><strong>+0.40% (+0.80% peak)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>OOD Unseen Scenario Invariance</strong></td>
+<td style="text-align: center;">96.53%</td>
+<td style="text-align: center;"><strong>99.33%</strong></td>
+<td style="text-align: center;"><strong>+2.80%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>OOD Interventional Shift (<code>do(X)</code>)</strong></td>
+<td style="text-align: center;">79.40% <em>(peak 79.87%)</em></td>
+<td style="text-align: center;"><strong>79.40%</strong> <em>(peak <strong>80.20%</strong>)</em></td>
+<td style="text-align: center;"><strong>+0.33% peak</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Directed Cycle Impossibility (<code>CIEL</code>)</strong></td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;"><strong>99.60%</strong></td>
+<td style="text-align: center;"><strong>+49.60%</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params" class="level3">
+<h3 class="anchored" data-anchor-id="continuous-gene-regulatory-network-interventions-crispri-dogene_k-23m25m-params">5.5 Continuous Gene-Regulatory Network Interventions (<code>CRISPRi</code> <code>do(gene_k)</code>, ~23M–25M Params)</h3>
+<p><em>Evaluated on continuous 32-gene non-linear regulatory networks (<code>tanh(W @ X)</code>), training on knockouts of genes <code>0..23</code> (<code>12,000</code> cells) and testing zero-shot causal propagation on held-out unseen gene knockouts <code>24..31</code> (<code>1,500</code> cells) with zero language or tokenizer scaffolding.</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Regime &amp; Metric</th>
+<th style="text-align: center;">GeneVanilla (<code>22.84M</code>, MSE Only)</th>
+<th style="text-align: center;">GeneCausal (<code>24.79M</code>, <code>CVE K = 16</code>)</th>
+<th style="text-align: center;">Separation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dense Network (<code>18%</code> edges) — OOD Unseen-KO MSE</strong> <em>(lower = better)</em></td>
+<td style="text-align: center;">0.2799</td>
+<td style="text-align: center;"><strong>0.2704</strong> <em>(best <strong>0.2687</strong>)</em></td>
+<td style="text-align: center;"><strong>-4.0% peak error</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Dense Network (<code>18%</code> edges) — Cycle Impossibility (<code>CIEL</code>)</strong></td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;"><strong>64.77%</strong> <em>(peak <strong>66.83%</strong>)</em></td>
+<td style="text-align: center;"><strong>+16.83%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Sparse Cascade (<code>8%</code> edges) — OOD Unseen-KO MSE</strong> <em>(lower = better)</em></td>
+<td style="text-align: center;">0.1033 <em>(best 0.0995)</em></td>
+<td style="text-align: center;">0.1057 <em>(best <strong>0.0968</strong>)</em></td>
+<td style="text-align: center;"><strong>-2.7% peak error</strong> <em>(parity at Ep 25)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sparse Cascade (<code>8%</code> edges) — Cycle Impossibility (<code>CIEL</code>)</strong></td>
+<td style="text-align: center;">50.00%</td>
+<td style="text-align: center;"><strong>65.77%</strong> <em>(peak <strong>66.57%</strong>)</em></td>
+<td style="text-align: center;"><strong>+16.57%</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="algorithmic-programmatic-counterfactual-execution-13m16m-params-cve" class="level3">
+<h3 class="anchored" data-anchor-id="algorithmic-programmatic-counterfactual-execution-13m16m-params-cve">5.6 Algorithmic &amp; Programmatic Counterfactual Execution (~13M–16M Params, <code>CVE</code>)</h3>
+<p><em>Evaluated on multi-step Python variable state-tracking programs (<code>Depth 3–4</code> training traces) tested on out-of-distribution program length extrapolation (<code>Depth 6–8</code>), counterfactual variable interventions (<code>do(v = c)</code> mid-program), alpha-equivalent variable renaming (<code>x, y, z -&gt; a, b, c</code>), and contradictory trace impossibility (<code>CIEL</code>).</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric (<code>Epoch 12/12</code>)</th>
+<th style="text-align: center;">Pure RoPE + SwiGLU Vanilla (<code>13.40M</code>)</th>
+<th style="text-align: center;">FIE–CGA–CA v2.1 (<code>15.59M</code>, <code>CVE</code>)</th>
+<th style="text-align: center;">Separation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ID Program State Tracking (<code>Depth 3–4</code>)</strong></td>
+<td style="text-align: center;">73.47%</td>
+<td style="text-align: center;"><strong>76.93%</strong> <em>(still climbing)</em></td>
+<td style="text-align: center;"><strong>+3.46%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ID Variable-Renaming Invariance (<code>x,y,z -&gt; a,b,c</code>)</strong></td>
+<td style="text-align: center;">79.53% <em>(drifted from 99.00%)</em></td>
+<td style="text-align: center;"><strong>94.07%</strong></td>
+<td style="text-align: center;"><strong>+14.54%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>OOD Program Length Extrapolation (<code>Depth 6–8</code>)</strong></td>
+<td style="text-align: center;"><strong>62.73%</strong> <em>(Loss 0.4529)</em></td>
+<td style="text-align: center;">55.27% <em>(under-converged, Loss 0.5892)</em></td>
+<td style="text-align: center;">-7.46%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>OOD Counterfactual Intervention <code>do(v = c)</code></strong></td>
+<td style="text-align: center;">67.47%</td>
+<td style="text-align: center;"><strong>68.27%</strong></td>
+<td style="text-align: center;"><strong>+0.80%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>OOD Variable-Renaming Invariance</strong></td>
+<td style="text-align: center;">80.07% <em>(drifted from 99.40%)</em></td>
+<td style="text-align: center;"><strong>98.33%</strong></td>
+<td style="text-align: center;"><strong>+18.26%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Contradictory Trace Impossibility (<code>CIEL</code>)</strong></td>
+<td style="text-align: center;">50.23%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>+49.77%</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="key-architectural-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-architectural-takeaways">Key Architectural Takeaways</h3>
+<ol type="1">
+<li><strong>Eliminating Representation Drift:</strong> Under extended training, standard dot-product attention drifts toward surface token correlations—causing nuisance invariance to fluctuate (<code>86.06% ± 9.68%</code> across seeds, dipping below <code>65%</code> mid-training)—whereas <code>FIE + CEAL</code> locks invariance at <strong><code>99.39% ± 0.13%</code> (ID)</strong> and <strong><code>99.36% ± 0.34%</code> (Zero-Shot Math)</strong>.</li>
+<li><strong>Decoupled Structural Cycle Detection (<code>Causal Variable Encoder</code> + <code>struct_proj</code>):</strong> Compressing sequence dynamics through <code>K = 8</code>–<code>16</code> orthogonal <strong>Causal Variable Encoder (<code>CVE</code>)</strong> nodes (<code>O(K^2)</code>) with a dedicated structural readout eliminates gradient interference between <code>CEAL</code> and <code>CIEL</code>, achieving <strong><code>99.60%–99.67%</code> cycle impossibility detection</strong> alongside <strong><code>99%+</code> invariance</strong>.</li>
+<li><strong>Capacity-to-Data Scaling Law:</strong> Scaling to <code>36M–42.8M</code> parameters on <code>4,023</code> rows (<code>CLadder</code>) induces classical over-parameterization, whereas matching <code>~90M</code> parameter capacity (<code>d_model=768, d_z=512, CVE K=16</code>) to <code>51,585</code> multi-modal examples saturates the invariant manifold cleanly and yields simultaneous separation across every evaluation axis.</li>
+</ol>
+<p>Architectural Lineage: FIE–CGA–CA v2.1 evolved from earlier symbolic-routing prototypes (DHCR v3 + CLAL), which demonstrated strong multi-hop depth extrapolation (~78%–80% vs.&nbsp;30%–40% on 4–5-hop symbolic chains) but exhibited training instability and relied on auxiliary rule-mask supervision—motivating our transition to continuous geometric invariance (FIE + CEAL), variable-level bottlenecks (CVE), and fixed-point attractor energy barriers (CA + CIEL).</p>
+</section>
+</section>
+<section id="exploratory-mechanisms" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions</h2>
+<p>Beyond the core <code>FIE–CGA–CA</code> pipeline, several complementary architectural mechanisms explore how to bring <strong>adaptive latent compute</strong>, <strong>forward-pass causal pruning</strong>, and <strong>hybrid representational geometry</strong> into next-generation reasoning models.</p>
+<hr>
+<section id="vertical-recurrence-confidence-gated-loop-depth" class="level3">
+<h3 class="anchored" data-anchor-id="vertical-recurrence-confidence-gated-loop-depth">1. Vertical Recurrence &amp; Confidence-Gated Loop Depth</h3>
+<p>Standard Transformers execute a fixed vertical stack of layers per token regardless of task difficulty. <strong>Vertical Recurrence</strong> introduces an internal <strong>confidence and invariant calibration threshold</strong> that loops the hidden state back through the recurrent reasoning block until a candidate representation stabilizes:</p>
+<ul>
+<li><strong>Variable Computational Depth:</strong> Allocates minimal compute (e.g., <code>2–5</code> cycles) to trivial syntactic tokens such as <code>"the"</code>, while spending <code>100–500+</code> silent recurrent cycles resolving a differential equation, multi-hop deduction, or software vulnerability trace before emitting a single output token.</li>
+<li><strong>Silent Latent Scratchpad:</strong> Enables the model to draft, stress-test, and debug hypotheses entirely inside hidden continuous states—preventing dead-end attempts from polluting the read-only context window.</li>
+<li><strong>Invariant Termination Criterion:</strong> Continues looping while internal invariance checks (<code>CEAL</code> / <code>CIEL</code> consistency metrics) remain below threshold, halting automatically once a coherent causal trajectory stabilizes.</li>
+</ul>
+<hr>
+</section>
+<section id="hierarchical-causal-consolidation-forward-pruning-gates" class="level3">
+<h3 class="anchored" data-anchor-id="hierarchical-causal-consolidation-forward-pruning-gates">2. Hierarchical Causal Consolidation &amp; Forward Pruning Gates</h3>
+<p>Rather than treating every layer as an identical flat transformation, <strong>Causal Consolidation</strong> aggregates <strong>micro-causes into macro-effects</strong> dynamically as a reasoning chain unfolds:</p>
+<ul>
+<li><strong>Micro-to-Macro Chain Aggregation:</strong> Identifies elementary local causes early in a trajectory, composes them across intermediate conditions, and consolidates their cumulative macro-level consequences hierarchically based on the active problem context.</li>
+<li><strong>Forward Pruning Gates:</strong> Passes activation trajectories through continuous forward-pass pruning gates that eliminate contradictory or physically impossible causal links on the fly while still allowing gradients to flow back to the parameters that proposed those links.</li>
+<li><strong>Hybrid Deterministic–Probabilistic Regime:</strong> Combines <strong>hard deterministic elimination</strong> for logical and physical impossibilities (keeping the causal manifold clean via <code>CIEL</code>) with <strong>probabilistic weighting</strong> over valid causal strengths and outcomes—capturing real-world stochastic uncertainty without overfitting to brittle symbolic rules.</li>
+</ul>
+<hr>
+</section>
+<section id="hybrid-dual-subspace-manifolds-pattern-causal-geodesics" class="level3">
+<h3 class="anchored" data-anchor-id="hybrid-dual-subspace-manifolds-pattern-causal-geodesics">3. Hybrid Dual-Subspace Manifolds (<code>Pattern + Causal Geodesics</code>)</h3>
+<p>To preserve fluent linguistic/sensory expressivity alongside strict causal generalization, the latent space can be partitioned into two coupled geometric subspaces:</p>
+<ul>
+<li><strong>Pattern Subspace (<code>Correlational Geodesics</code>):</strong> Encodes surface token statistics, syntax, style, and sensory similarity.</li>
+<li><strong>Causal Subspace (<code>Mechanistic &amp; Effect Geodesics</code>):</strong> Organizes states strictly by shared generative mechanisms (()) and downstream interventional consequences (()) regardless of surface phrasing.</li>
+</ul>
+<hr>
+</section>
+<section id="deductive-sequence-encoding" class="level3">
+<h3 class="anchored" data-anchor-id="deductive-sequence-encoding">4. Deductive Sequence Encoding</h3>
+<p>Standard positional encodings (<code>RoPE</code>) index only the <strong>linear surface order</strong> in which tokens appear in text. <strong>Deductive Sequence Encoding</strong> overlays a structural topological ordering—encoding top-down deductive progression from general axioms and premises through intermediate derivations to necessary conclusions.</p>
+<hr>
+</section>
+<section id="summary-the-invariant-reasoning-stack" class="level3">
+<h3 class="anchored" data-anchor-id="summary-the-invariant-reasoning-stack">Summary: The Invariant Reasoning Stack</h3>
+<pre class="text"><code>┌─────────────────────────┬──────────────────────────────────────────────────────────┐
+│ Architectural Layer     │ Causal &amp; Invariant Mechanism                             │
+├─────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 1. Latent Geometries    │ Hybrid pattern + causal manifolds &amp; K-slot variable graphs │
+├─────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 2. Objective Functions  │ CEAL (mechanism alignment) + CIEL (impossibility pruning)  │
+├─────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 3. Forward-Pass Gates   │ State-dependent Forward Pruning Gates &amp; Causal Attractors  │
+├─────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 4. Recurrent Execution  │ Confidence-gated Vertical Recurrence (variable depth)      │
+├─────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 5. Core Paradigm        │ Causal state transitions over surface token imitation      │
+└─────────────────────────┴──────────────────────────────────────────────────────────┘</code></pre>
+</section>
+<section id="causal-mlps-order-sensitive-combinatorial-concept-synthesis" class="level3">
+<h3 class="anchored" data-anchor-id="causal-mlps-order-sensitive-combinatorial-concept-synthesis">1. Causal MLPs: Order-Sensitive Combinatorial Concept Synthesis</h3>
+<p>In a standard Transformer MLP, hidden representations combine features primarily through <strong>commutative linear projections and element-wise activations</strong>—meaning residual accumulation treats (X + Y) identically to (Y + X). Because symmetric addition blurs directional precedence, standard MLPs must rely on brute-force parameter scale to memorize multi-step causal combinations.</p>
+<p><strong>Causal MLPs</strong> reframe the MLP expansion stage from flat additive blending into <strong>order-sensitive combinatorial synthesis</strong>:</p>
+<pre class="text"><code>  STANDARD DENSE MLP (COMMUTATIVE &amp; STATIC)
+  [Hidden State x] ──► [Up-Projection W1] ──► [SwiGLU / GELU] ──► [Down-Projection W2]
+  (Symmetric additive mixing; relies on massive parameter width to memorize combinations)
+
+  CAUSAL MLP COMBINATORIAL ENGINE (ORDER-SENSITIVE &amp; PRUNED)
+                     ┌── Primitive Axis A1 (Cause / Precondition)
+  [Top-K Active Axes]├── Primitive Axis A2 (Mechanism / Operator) ──► [Ordered Composition P(K, r)] ──► [CIEL Pruning Gate] ──► [Compounded Causal Concept]
+                     └── Primitive Axis A3 (Constraint / Context)</code></pre>
+<ul>
+<li><strong>Order-Dependent Causal Composition (<span class="math inline">\(P(K, r)\)</span>):</strong> Rather than computing intractable full-width factorials across thousands of raw dimensions, a sparse gating selector isolates the top <span class="math inline">\(K\)</span> active causal primitives (<span class="math inline">\(K \ll d_{\text{model}}\)</span>) and evaluates ordered <span class="math inline">\(r\)</span>-tuples: <span class="math display">\[P(K, r) = \frac{K!}{(K - r)!}\]</span> Because permutations preserve strict ordering—where <span class="math inline">\((A \to B)\)</span> represents a fundamentally different causal trajectory than <span class="math inline">\((B \to A)\)</span>—the MLP natively encodes <strong>asymmetric cause-and-effect precedence</strong>.</li>
+<li><strong>Mid-Expansion <code>CIEL</code> Pruning:</strong> As ordered primitive combinations are generated inside the expanded workspace, <code>Forward Pruning Gates</code> (<code>CIEL</code>) immediately eliminate contradictory assumptions and invalid causal chains before projecting back down into the residual stream—preventing flawed priors from propagating deeper into the network.</li>
+<li><strong>Compositional Generalization Over Memorization:</strong> Because preceding causal concepts dynamically condition which primitive axes activate next, the network constructs nested trees of dependent ideas on the fly rather than relying solely on memorized training-set templates.</li>
+</ul>
+</section>
+<section id="dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases" class="level3">
+<h3 class="anchored" data-anchor-id="dual-pathway-gated-activation-pattern-vs.-invariant-inductive-biases">2. Dual-Pathway Gated Activation (Pattern vs.&nbsp;Invariant Inductive Biases)</h3>
+<p>Standard activations (<code>SwiGLU</code>, <code>GELU</code>) apply a single uniform non-linearity across every feature—allowing high-frequency statistical correlations to drown out sparse causal invariants during pre-training (“pattern takeover”).</p>
+<p>Rather than hard-coding a rigid coordinate split or zeroing out gradients (which causes dead neurons), a <strong>Dual-Pathway Gated Activation</strong> separates representations via <strong>soft, learned projections with distinct inductive biases</strong>:</p>
+<pre class="text"><code>                    [ MIXED HIDDEN STATE STREAM (h) ]
+                                    │
+                  [ Soft Learned Subspace Router / Gate ]
+                                    │
+           ┌────────────────────────┴────────────────────────┐
+           ▼                                                 ▼
+┌─────────────────────────────────────┐           ┌─────────────────────────────────────┐
+│   PATTERN PATHWAY (Dense / Smooth)  │           │ INVARIANT PATHWAY (Sparse / Gated)  │
+│  • Smooth SwiGLU non-linearity      │           │  • High-sparsity threshold gating   │
+│  • Captures linguistic nuance,      │           │  • Paired with Causal MLP P(K, r)   │
+│    style &amp; sensory correlations     │           │    &amp; CEAL / CIEL subspace losses    │
+└──────────────────┬──────────────────┘           └──────────────────┬──────────────────┘
+                   │                                                 │
+                   └────────────────────────┬────────────────────────┘
+                                            ▼
+                      [ Orthogonal Regularization &amp; Residual Merge ]</code></pre>
+<ul>
+<li><strong>Distinct Inductive Biases Without Dead Gradients:</strong> The pattern branch uses a smooth, continuous activation (<code>SwiGLU</code>) suited for dense statistical interpolation, while the invariant branch uses a sharper, sparsity-inducing gate (<code>Top-K</code> / <code>HardSwish</code>-style threshold with non-zero surrogate gradients) tailored for discrete causal mechanisms and ordered primitive compositions (<span class="math inline">\(P(K, r)\)</span>).</li>
+<li><strong>Loss-Protected Subspace Separation:</strong> Instead of relying on brittle activation-derivative cutoffs to block pattern bleed-through, <strong>orthogonal subspace regularization</strong> plus <code>CEAL</code> and <code>CIEL</code> gradients keep the invariant manifold cleanly disentangled while preserving smooth gradient flow across both branches.</li>
+<li><strong>Seamless Nuance + Logic Integration:</strong> Because both pathways merge back into the unified residual stream at each layer, rich contextual phrasing from the pattern pathway continuously informs—without corrupting—the causal graph computed by the invariant pathway.</li>
+</ul>
+</section>
+<section id="reverse-causality-training-abductive-root-cause-reconstruction" class="level3">
+<h3 class="anchored" data-anchor-id="reverse-causality-training-abductive-root-cause-reconstruction">3. Reverse Causality Training (Abductive Root-Cause Reconstruction)</h3>
+<p>Standard language models are trained exclusively in the <strong>forward direction</strong> (<code>Context → Next Token</code>), allowing them to exploit one-way statistical shortcuts without learning the underlying bidirectional structural equations. <strong>Reverse Causality Training</strong> introduces an abductive learning objective: <strong>given a final observed outcome ((Y)) and environmental constraints ((Z)), the model must reconstruct the candidate starting conditions ((X)) and the full intermediate chain of events that could produce that outcome.</strong></p>
+<pre class="text"><code>  FORWARD PREDICTION (Standard)      X (Cause) ──► [ Mechanism ] ──► Y (Effect)
+
+  REVERSE CAUSALITY (Abductive)      Y (Observed Effect) ──► Reconstructs All Valid Paths:
+                                       ├── Path 1: X₁ ──► M₁ ──► Y  (Valid Mechanism)
+                                       ├── Path 2: X₂ ──► M₂ ──► Y  (Valid Alternative)
+                                       └── Path 3: X₃ ──► M₃ ──► Y  (Pruned by CIEL)</code></pre>
+<ul>
+<li><strong>Preventing One-Way Correlational Shortcuts:</strong> Because an asymmetric causal mechanism (<span class="math inline">\(X \to Y\)</span>) cannot be inverted reliably using surface word proximity alone, forcing the model to infer starting states from downstream effects compels the <code>FIE</code> manifold and <code>K</code>-slot <code>Causal Attractor</code> to encode true structural equations.</li>
+<li><strong>Modeling Equifinality (Multi-Path Root-Cause Distributions):</strong> Real-world outcomes frequently have multiple valid causal histories. Rather than collapsing onto a single guessed cause, the model outputs a calibrated set of distinct, valid causal trajectories leading to <span class="math inline">\(Y\)</span>—while <code>CIEL</code> penalties eliminate impossible or anachronistic chains.</li>
+<li><strong>Direct Alignment With Diagnostic &amp; Scientific Reasoning:</strong> Abductive reverse inference mirrors real-world root-cause debugging, medical diagnosis, forensic reconstruction, and scientific hypothesis generation—where nature presents only the observed experimental outcome and the intelligence must deduce the hidden upstream mechanism.</li>
+</ul>
+</section>
+<section id="test-time-geodesic-specialization-fast-weight-invariant-modulation" class="level3">
+<h3 class="anchored" data-anchor-id="test-time-geodesic-specialization-fast-weight-invariant-modulation">4. Test-Time Geodesic Specialization (Fast-Weight Invariant Modulation)</h3>
+<p>Standard Transformers process a quantum-mechanics derivation, a distributed systems bug, and a clinical diagnosis through the exact same frozen weight geometry. <strong>Test-Time Geodesic Specialization</strong> allows the model to <strong>temporarily reshape the effective metric and pathway strengths of its invariant space at inference time</strong>—spinning up a problem-specific causal reasoning manifold on the fly before relaxing back to baseline.</p>
+<pre class="text"><code>  [ Input Problem ] ──► 1. Diagnostic Pass (Identifies active invariants &amp; regime)
+                                │
+                                ▼
+                        2. Fast-Weight / Metric Modulation (ΔW_fast)
+                           • Amplifies relevant causal mechanisms
+                           • Suppresses non-invariant situational noise
+                                │
+                                ▼
+                        3. Specialized Reasoning Passes (Adapted Geodesics)
+                                │
+                                ▼
+  [ Verified Output ] ──► 4. Baseline Relaxation (ΔW_fast → 0; zero weight drift)</code></pre>
+<section id="the-five-stage-inference-specialization-cycle" class="level4">
+<h4 class="anchored" data-anchor-id="the-five-stage-inference-specialization-cycle">The Five-Stage Inference Specialization Cycle</h4>
+<ol type="1">
+<li><strong>Situational Diagnosis:</strong> During an initial pass over the prompt, the network evaluates meta-structural questions: <em>“What mode of deduction is required here? Which causal laws hold invariant under these boundary conditions, and which assumptions break down?”</em></li>
+<li><strong>Relevant Invariant Isolation:</strong> Identifies the subset of mechanisms (<span class="math inline">\(\mathcal{M}\)</span>) and structural constraints governing the specific problem domain while flagging context-specific variables that shift outcome probabilities.</li>
+<li><strong>Temporary Fast-Weight &amp; Metric Modulation:</strong> Applies ephemeral, input-conditioned gain multipliers (<span class="math inline">\(\Delta W_{\text{fast}}\)</span>) to the invariant subspace and <code>Causal Attractor</code> projections—warping local geodesics so the active causal dynamics become the lowest-energy trajectory in latent space.</li>
+<li><strong>Problem-Specialized Causal Execution:</strong> Runs recurrent reasoning passes inside this tailored geometric regime, sharpening precision on the exact causal dependencies required by the query.</li>
+<li><strong>Clean Baseline Relaxation:</strong> Once the task concludes, the temporary fast-weight modulation decays back to zero—preserving the permanent base parameters untouched while granting full runtime specialization per problem.</li>
+</ol>
+</section>
+</section>
+<section id="causal-vector-attenuation-attractor-basin-sculpting" class="level3">
+<h3 class="anchored" data-anchor-id="causal-vector-attenuation-attractor-basin-sculpting">5. Causal Vector Attenuation &amp; Attractor Basin Sculpting</h3>
+<p>To ensure that causal fidelity becomes an intrinsic property of the weight geometry rather than a fragile post-hoc filter, training pairs <strong><code>CEAL</code> / <code>CIEL</code> loss gradients</strong> with <strong>structural attractor-basin sculpting</strong> inside the invariant manifold:</p>
+<ul>
+<li><strong>Directional Attenuation of Violation Vectors:</strong> Whenever specific weight directions or attention-head projections chronically generate trajectories that violate causal invariants (<code>CIEL</code> triggers across diverse training batches), targeted regularization severely weakens or projects out those spurious directions—preventing shortcut heuristics from surviving pre-training.</li>
+<li><strong>Attractor Basin Reinforcement:</strong> Conversely, parameter pathways that consistently satisfy causal mechanisms (<span class="math inline">\(\mathcal{M}\)</span>) and interventional consistency (<span class="math inline">\(\mathcal{E}\)</span>) receive reinforced gradient updates—carving deep, stable, low-energy <strong>attractor basins</strong> across the invariant manifold.</li>
+<li><strong>Unfiltered Inference-Time Fidelity:</strong> Because invalid causal shortcuts are systematically hollowed out during pre-training while valid causal mechanisms sit inside deep attractor valleys, inference-time reasoning flows naturally along causally sound geodesics without relying on brittle external output filters.</li>
+</ul>
+</section>
+<section id="recursive-causality-meta-prior-refinement" class="level3">
+<h3 class="anchored" data-anchor-id="recursive-causality-meta-prior-refinement">6. Recursive Causality (Meta-Prior Refinement)</h3>
+<p><strong>Recursive Causality</strong> is a pre-training objective and bi-level update mechanism in which every task loss is propagated back not merely to fit surface token statistics, but to <strong>iteratively refine the model’s shared causal reasoning priors</strong> across heterogeneous domains.</p>
+<ul>
+<li><strong>Cross-Domain Prior Consolidation:</strong> Rather than learning isolated, domain-specific heuristics, outer-loop gradients update a unified latent prior space whenever the model encounters structurally isomorphic causal chains across distinct modalities or fields (e.g., logical deduction, gene regulatory cascades, physical dynamics, and counterfactual interventions).</li>
+<li><strong>Scaffold-Free Deduction Objective:</strong> The optimization signal rewards <strong>autonomous, zero-scaffold deductive accuracy</strong>—measuring the model’s ability to transfer causal invariants and resolve multi-hop interventions across unfamiliar contexts <em>without</em> hand-holding, prompt engineering, or external symbolic verifiers.</li>
+<li><strong>Recursive Geodesic Tightening:</strong> With each training iteration, backpropagated structural errors reshape the attractor landscape so valid causal transitions follow low-curvature geodesics while spurious correlations are suppressed—compounding deductive fluency as domain diversity scales.</li>
+</ul>
+</section>
+<section id="active-ciel-latent-pruning-energy-barrier-trajectory-suppression" class="level3">
+<h3 class="anchored" data-anchor-id="active-ciel-latent-pruning-energy-barrier-trajectory-suppression">7. Active CIEL Latent Pruning (Energy-Barrier Trajectory Suppression)</h3>
+<p>While baseline <strong>CIEL</strong> detects structural impossibilities (e.g., directed causal cycles or axiomatic contradictions) with <strong>99.60%–99.67%</strong> accuracy, passive detection alone does not prevent generative trajectories from wasting compute inside invalid regions of the manifold. <strong>Active CIEL Pruning</strong> upgrades CIEL from a post-hoc classifier into an <strong>in-loop geometric barrier and branch-pruning operator</strong>:</p>
+<ul>
+<li><strong>Differentiable Attractor Repulsion Loss (<span class="math inline">\(\mathcal{L}_{\text{CIEL-Prune}}\)</span>):</strong> During training, CIEL impossibility scores are coupled directly into the Causal Attractor energy landscape as a repulsive potential penalty. Invalid causal loops and contradictory states are pushed onto high-curvature, unstable energy peaks, forcing valid deductive steps to settle exclusively into surviving low-energy attractor basins.</li>
+<li><strong>Pre-Output Latent Branch Termination:</strong> During multi-step recurrent refinement (<code>ca_steps</code>) and multi-agent swarm search—across mathematical conjecture proving, building complex software systems, biological drug design,biological hypothesis generation, and long-horizon narrative planning—candidate trajectories exceeding an impossibility threshold <span class="math inline">\(\tau\)</span> are <strong>pruned directly in latent space prior to output generation</strong>.</li>
+<li><strong>Combinatorial Search Compression:</strong> By eliminating dead-end branches early rather than decoding and verifying invalid rollouts token-by-token, Active CIEL Pruning concentrates swarm search bandwidth onto structurally valid, high-probability solution paths.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

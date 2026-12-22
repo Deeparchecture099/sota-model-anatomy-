@@ -1,11 +1,68 @@
 {
-  "about.qmd": {
-    "about.html": "026c0f63"
+  "about-me.qmd": {
+    "about-me.html": "49208f00"
   },
-  "index.qmd": {
-    "index.html": "1501a35a"
+  "ADRA.qmd": {
+    "ADRA.html": "28853128"
+  },
+  "AGI.qmd": {
+    "AGI.html": "1d200a3b"
+  },
+  "AGMDE.qmd": {
+    "AGMDE.html": "31625ccf"
+  },
+  "AI-polarization.qmd": {
+    "AI-polarization.html": "e724e0c7"
+  },
+  "AI-scientist.qmd": {
+    "AI-scientist.html": "5a8bf7fe"
+  },
+  "Alpha-Fold.qmd": {
+    "Alpha-Fold.html": "6c04a913"
+  },
+  "backpropagation.qmd": {
+    "backpropagation.html": "bbb76fbb"
+  },
+  "causal attractor.qmd": {
+    "causal attractor.html": "9ab78a20"
   },
   "DeepSeek.qmd": {
-    "DeepSeek.html": "dd5810fd"
+    "DeepSeek.html": "6f9e8163"
+  },
+  "Dimensions-of-superintelligence.qmd": {
+    "Dimensions-of-superintelligence.html": "bd84dde2"
+  },
+  "Dimensions.qmd": {
+    "Dimensions.html": "78d5c714"
+  },
+  "DIT.qmd": {
+    "DIT.html": "f2bb4f4c"
+  },
+  "Frink-thoery-of-scaling.qmd": {
+    "Frink-thoery-of-scaling.html": "04f8b7ee"
+  },
+  "frontiers-in-image-models.qmd": {
+    "frontiers-in-image-models.html": "6d1bd084"
+  },
+  "Gemani-embedding-2.qmd": {
+    "Gemani-embedding-2.html": "0967a70b"
+  },
+  "Genie-3.qmd": {
+    "Genie-3.html": "b7733674"
+  },
+  "images/Alpha-Fold.qmd": {
+    "Alpha-Fold.html": "8052c5b0"
+  },
+  "impossibility-fallacy.qmd": {
+    "impossibility-fallacy.html": "9d5c7f55"
+  },
+  "index.qmd": {
+    "index.html": "daabd9e2"
+  },
+  "Inside-Sora’s-Architecture.qmd": {
+    "Inside-Sora’s-Architecture.html": "5cb54895"
+  },
+  "intelligence-first-safety-precisely.qmd": {
+    "intelligence-first-safety-precisely.html": "e8d638c6"
   }
 }

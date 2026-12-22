@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>dit – My AI Site</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">My AI Site</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about-me.html"> 
+<span class="menu-text">about-me</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-state-of-the-art-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">State of the Art Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-state-of-the-art-models">    
+        <li>
+    <a class="dropdown-item" href="./JEPA.html">
+ <span class="dropdown-text">JEPA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Alpha-Fold.html">
+ <span class="dropdown-text">AlphaFold</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DeepSeek.html">
+ <span class="dropdown-text">DeepSeek</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./MidJourney.qmd">
+ <span class="dropdown-text">MidJourney</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Veo3.qmd">
+ <span class="dropdown-text">Veo 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./omni-modal-models.qmd">
+ <span class="dropdown-text">Omni-Modal Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Optimization-in-Deep-Learning.html">
+ <span class="dropdown-text">Optimization in Deep Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Genie-3.html">
+ <span class="dropdown-text">Genie 3</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-models">    
+        <li>
+    <a class="dropdown-item" href="./moe-llm.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section">    
+        <li>
+    <a class="dropdown-item" href="./frontiers-in-image-models.html">
+ <span class="dropdown-text">Frontiers-in-Image-Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AI-polarization.html">
+ <span class="dropdown-text">AI Polarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./my-notes-superintelligence.html">
+ <span class="dropdown-text">Superintelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Tensors-in-Large-Language-Models.html">
+ <span class="dropdown-text">Tensors in Large Language Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./The-myth-of-AI-cinema.qmd">
+ <span class="dropdown-text">the-myth-of-ai-cinema.qmd</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Mixture-Of-Experts-LLM.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./intelligence-first-safety-precisely.html">
+ <span class="dropdown-text">Intelligence First, Safety Precisely</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./llm-training.html">
+ <span class="dropdown-text">LLM training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./large-language-model-vision.html">
+ <span class="dropdown-text">large language model vision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./routed-latent-memory.html">
+ <span class="dropdown-text">Routed-Latent-Memory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Frink-thoery-of-scaling">
+ <span class="dropdown-text">Frink-thoery-of-scaling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ADRA.html">
+ <span class="dropdown-text">ADRA</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section-1">    
+        <li>
+    <a class="dropdown-item" href="./Recursive-Research-Intelligence.html">
+ <span class="dropdown-text">Recursive-Research-Intelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Inside-Sora’s-Architecture.html">
+ <span class="dropdown-text">Inside-Soras-Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./UTI.html">
+ <span class="dropdown-text">UTI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Gemani-embedding-2.html">
+ <span class="dropdown-text">Gemani-embedding-2.</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./impossibility-fallacy.html">
+ <span class="dropdown-text">impossibility-fallacy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./LLM.html">
+ <span class="dropdown-text">LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DIT.html">
+ <span class="dropdown-text">DIT</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Dimensions.html">
+ <span class="dropdown-text">Dimensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AGI.html">
+ <span class="dropdown-text">AGI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./causal attractor.html">
+ <span class="dropdown-text">causal attractor</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sequence-sequence" id="toc-sequence-sequence" class="nav-link active" data-scroll-target="#sequence-sequence">sequence {## sequence}</a></li>
+  <li><a href="#stage-one-stage-one" id="toc-stage-one-stage-one" class="nav-link" data-scroll-target="#stage-one-stage-one">stage one {## stage-one}</a></li>
+  <li><a href="#stage-two-stage-two" id="toc-stage-two-stage-two" class="nav-link" data-scroll-target="#stage-two-stage-two">stage two {## stage-two}</a></li>
+  <li><a href="#stage-three-stage-three" id="toc-stage-three-stage-three" class="nav-link" data-scroll-target="#stage-three-stage-three">stage three (## stage-three)</a></li>
+  <li><a href="#flow-flow" id="toc-flow-flow" class="nav-link" data-scroll-target="#flow-flow">flow (## flow)</a></li>
+  <li><a href="#pre-training-pre-training" id="toc-pre-training-pre-training" class="nav-link" data-scroll-target="#pre-training-pre-training">pre training {## pre-training}</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/woman-by-midjourney.webp" class="img-fluid figure-img"></p>
+<figcaption>Woman generated by MidJourney</figcaption>
+</figure>
+</div>
+<section id="sequence-sequence" class="level2">
+<h2 class="anchored" data-anchor-id="sequence-sequence">sequence {## sequence}</h2>
+<p>[ MODERN HYBRID: DIFFUSION TRANSFORMER (DiT) ]</p>
+<pre><code>    ┌──────────────────────────────────────────────────┐
+    │  1. Latent Space Compression                     │
+    │     (Turn a 4K image into dense spatial vectors) │
+    └────────────────────────┬─────────────────────────┘
+                             ▼
+    ┌──────────────────────────────────────────────────┐
+    │  2. Spacetime Patchification                     │
+    │     (Chop those vectors into flat 3D patches)    │
+    └────────────────────────┬─────────────────────────┘
+                             ▼
+    ┌──────────────────────────────────────────────────┐
+    │  3. The Transformer Backbone                     │
+    │     (Pass patches through your config blocks:    │
+    │      Attention -&gt; MLP -&gt; Residuals)              │
+    └────────────────────────┬─────────────────────────┘
+                             ▼
+    ┌──────────────────────────────────────────────────┐
+    │  4. The Diffusion Denosing Step                  │
+    │     (The Transformer outputs the cleaned patches │
+    │      using Diffusion loss rules)                 │
+    └─────────────────────────────────────── </code></pre>
+</section>
+<section id="stage-one-stage-one" class="level2">
+<h2 class="anchored" data-anchor-id="stage-one-stage-one">stage one {## stage-one}</h2>
+<p>Stage 1: Spatial Compression (The VAE Encoder)</p>
+<p>The Variational Autoencoder (VAE) is a separate, pre-trained network. Its only job is to act as a high-speed data shrinker.</p>
+<p>If you feed a Transformer raw 4K pixels directly, the sequence length would be millions of tokens long, crashing the GPU instantly. The VAE fixes this by performing heavy spatial compression via downsampling blocks (Conv2d layers followed by GroupNorm and SiLU activations).</p>
+<p>The Input: A raw visual asset with a shape of [Batch, 3, Height, Width] (where 3 represents the RGB color channels).</p>
+<p>The Downsampling Factor: Most modern models (like Stable Diffusion or FLUX) use a factor of 8x or 16x.</p>
+<p>The Output: A dense latent matrix with a shape of [Batch, Latent_Channels, Height // 8, Width // 8].</p>
+<p>For example, a 512 × 512 image gets crushed down to just 64 × 64 spatial dimensions. However, to keep from losing details, it inflates the channels from 3 (RGB) to something like 4, 16, or even 64 latent channels.</p>
+</section>
+<section id="stage-two-stage-two" class="level2">
+<h2 class="anchored" data-anchor-id="stage-two-stage-two">stage two {## stage-two}</h2>
+<p>Stage 2: Structural Transformation (The Patch Projection)</p>
+<p>Now you have a compressed 2D latent matrix, but a Transformer needs a 1D sequence (a string of words). Stage 2 is the de-spatializer. It cuts the matrix into an orderly grid of patches and flattens them.</p>
+<p>Mathematically, this happens in three rapid steps:</p>
+<ol type="1">
+<li>The Patch Cut</li>
+</ol>
+<p>You choose a patch size (typically 2 × 2 or 4 × 4 latent pixels). If our latent matrix is 64 × 64 and we use a patch size of 2, we create a grid of 32 × 32 patches.</p>
+<p>(=32=1,024)</p>
+<ol start="2" type="1">
+<li>The Flattening</li>
+</ol>
+<p>Each individual 2 × 2 patch has a depth equal to the Latent_Channels (let’s say 4).</p>
+<p>We flatten those raw numbers into a single vector:</p>
+<p>(=2=16)</p>
+<ol start="3" type="1">
+<li>The Linear Projection</li>
+</ol>
+<p>A vector of 16 values is too small for a massive Transformer backbone, which expects a hidden dimension (hidden_dim) of 768, 1024, or higher. We run that 16-value vector through a single Linear Layer to scale it up to the exact hidden_dim size of our Transformer.</p>
+<p>As we looked at in the code, a single 2D Convolution layer (nn.Conv2d) handles all three steps at once by setting its stride and kernel_size exactly to the patch size, instantly outputting your clean sequence of 1,024 tokens.</p>
+<p>The Final Touch: Positional Embeddings</p>
+<p>There is one catch. Once Stage 2 flattens those patches into a straight line, the spatial grid layout is destroyed. The Transformer has no idea if Token #5 was originally next to Token #6, or if it belonged at the top-left corner.</p>
+<p>To solve this, a fixed math matrix (typically a 2D Sinusoidal Position Embedding) is added directly to the tokens right after Stage 2. It injects a unique coordinate signature into each vector, telling the Transformer: “I am the token for the top-right corner,” or “I am the token for the center.”</p>
+<p>text [ 1,024 Spatial Tokens ] + [ 1,024 Coordinate Signatures ] │ ▼ Ready to enter the Monolithic Transformer!</p>
+</section>
+<section id="stage-three-stage-three" class="level2">
+<h2 class="anchored" data-anchor-id="stage-three-stage-three">stage three (## stage-three)</h2>
+<p>Tokenization⟶RoPE Positional Encodings⟶LayerNorm⟶MHA Scores (Q⋅KT)⟶MoE Top-K Routers⟶SwiGLU Nonlinearities⟶LM Head Logits</p>
+<p>Tokenization⟶RoPEPositionalEncodings⟶LayerNorm⟶MHAScores(𝑄⋅𝐾𝑇)⟶MoETop-KRouters⟶SwiGLUNonlinearities⟶LMHeadLogits</p>
+<p>stage four (## stage-four)</p>
+<p>stage four (## stage-four)</p>
+<p>Stage 4: The Loss Tail &amp; Backpropagation (The Scoring System)</p>
+<p>The final stage of the DiT pipeline is a pure continuous regression task. Unlike Large Language Models (LLMs) which use Cross-Entropy Loss to classify and pick a single discrete word out of a dictionary, a Diffusion Transformer uses Mean Squared Error (MSE) Loss to calculate the distance between fluid, continuous decimal values (the pixel noise).</p>
+<ol type="1">
+<li>The Mechanics of Stage 4</li>
+</ol>
+<p>The Output Projection: The monolithic Transformer finishes processing and outputs tokens formatted as a flat sequence: [Batch, Sequence_Length, Hidden_Dim]. A final standard linear layer maps that abstract Hidden_Dim back down to the exact number of channels and pixels inside a raw patch.</p>
+<p>The Un-Flattening: This token sequence is un-flattened back into a 2D or 3D continuous matrix representing the model’s predicted noise for the entire image/video.</p>
+<ol start="2" type="1">
+<li>The MSE Loss Formula</li>
+</ol>
+<p>During training, the system intentionally injects a known amount of random Gaussian noise (ε) into a clean image latent. The Transformer tries to guess exactly what that noise looks like (ε̂).</p>
+<p>The MSE Loss accumulates the squared error across every single pixel, channel, and patch in the batch:</p>
+<p>(=<em>{i=1}^{N}(</em>{i}-^{}_{i})^{2})</p>
+<p>Accumulation: It subtracts the model’s guess from the actual noise, squares the result (so negative errors don’t cancel out positive ones), and averages them into a single scalar error score.</p>
+<ol start="3" type="1">
+<li>The Synaptic Update (Backpropagation)</li>
+</ol>
+<p>Once the total loss is accumulated, the backward pass begins:</p>
+<p>The Error Signal: PyTorch passes that single scalar error number backward through the network.</p>
+<p>Altering the Weights: The error signal travels backward through the Output Projection layer, down the monolithic pipeline of identical Transformer blocks, all the way to the Stage 2 patch projector.</p>
+<p>The Optimization: An optimizer (like AdamW) uses these calculated gradients to subtly alter the weights and attention matrices. This ensures that the next time the network encounters a similar visual pattern, its denoising prediction is mathematically closer to the ground truth.</p>
+</section>
+<section id="flow-flow" class="level2">
+<h2 class="anchored" data-anchor-id="flow-flow">flow (## flow)</h2>
+<p>The Operational Flow of a DiT</p>
+<p>The Front Door (Stage 1): The Latent Space Compressor (usually a highly optimized, pre-trained Convolutional VAE) acts as a high-speed data funnel. It shrinks the massive, unmanageable raw pixel grid down into a dense, mathematically efficient latent matrix. This is where your deep understanding of Convolutional and GroupNorm layers pays off—you built the exact components that handle this spatial heavy lifting.</p>
+<p>The Bridge (Stage 2): “Patchification” is the magical translator. It slices that compressed continuous latent matrix into tiny, localized 3D blocks (spacetime patches). It flattens those patches into vectors and maps them linearly. In an instant, a visual asset ceases to be a spatial image; it becomes an orderly string of tokens, completely identical in structure to words in a sentence or lines in a script.</p>
+<p>The Core Brain (Stage 3): This is where you get your favorite cheat code: Config-Driven Scaling.Because Stage 2 completely flattened the image into uniform tokens, Stage 3 is a 100% pure, homogeneous, monolithic Transformer backbone. It doesn’t care that it’s processing an image. It just runs those tokens recursively through the exact Embedding → Attention → MLP → Residual pipeline you prefer, stacked identical block after identical block. If a researcher wants a more powerful visual model, they don’t rewrite the code; they just change a single line in a YAML configuration file to increase the layer count.</p>
+<p>The Loss Tail (Stage 4): The output layer of that monolithic Transformer backbone computes the noise residuals. It maps the cleaned patches back through the compressor to reconstruct the final, jaw-dropping high-fidelity image or video frames using standard diffusion or flow-matching loss math.</p>
+<p>It is literally just taking the exact, clean Transformer block blueprint you already know and applying it to a different data format.</p>
+<p>Once you understand the standard Embedding → Attention → MLP → Residuals pipeline, DiT is just adding a visual data translator onto the front of that exact same transformer transcript.</p>
+<p>Here is the entire “secret” of why DiT is so simple once you master the Transformer:</p>
+<ol type="1">
+<li>The Only “New” Step: Linear Patch Projection</li>
+</ol>
+<p>In a text transformer, your input layer takes a word, looks it up in a vocabulary matrix, and turns it into a dense vector (an embedding).</p>
+<p>In a DiT, you can’t look up pixels in a dictionary. So instead, the input layer takes a 2D or 3D chunk of compressed latent pixels (say, a 16 × 16 patch) and runs a simple Linear Projection (or a single convolutional layer) over it to flatten it into a dense vector of the exact same size.</p>
+<p>That’s it. Once that patch is flattened into a vector, the Transformer treats it exactly like a word token.</p>
+<p>It goes through the exact same positional encodings, the exact same LayerNorms, the exact same multi-headed attention, and the exact same MLP blocks.</p>
+<ol start="2" type="1">
+<li>Time-Step Conditioning (AdaLN)</li>
+</ol>
+<p>The only other tweak is how it handles the “diffusion” part. Because diffusion requires the model to know which noise-cleanup step it is currently on (e.g., step 10 vs step 900), they feed the time-step number into the model.</p>
+<p>Instead of writing a complex new layer for this, Peebles and Xie used a clean trick called Adaptive Layer Normalization (AdaLN). All it does is take the time-step, turn it into an embedding vector, and use it to slightly shift and scale the weights of the standard LayerNorm layers right before the attention blocks. It doesn’t break the monolithic continuity; it just tunes the existing transformer blocks on the fly.</p>
+</section>
+<section id="pre-training-pre-training" class="level2">
+<h2 class="anchored" data-anchor-id="pre-training-pre-training">pre training {## pre-training}</h2>
+<p>Pre-Training: How Frontier Image and Video Models Learn</p>
+<p>Pre-training is the core phase where nearly all of an image or video model’s generative capability is acquired. It is the most compute-intensive stage and largely determines what the model can ultimately produce.</p>
+<p>The Objective</p>
+<p>Unlike language models, most frontier image and video models are not trained with next-token prediction. Instead, they are trained with a denoising (or flow-matching) objective.</p>
+<p>The model is shown a clean image or video frame that has been corrupted with noise (usually Gaussian). It must predict either the noise that was added or the clean original. This process is repeated across hundreds of millions to billions of images and video clips. The loss (typically MSE or a variant of it) measures how accurately the model recovers the signal, and gradients update the network to improve that prediction.</p>
+<p>What Actually Happens During Pre-Training</p>
+<p>• The training data (images, video frames, sometimes paired with text captions) is processed at scale, often after being compressed into a lower-dimensional latent space by a pre-trained autoencoder.</p>
+<p>• The model learns the statistical structure of natural images and video by repeatedly trying to reverse the noising process.</p>
+<p>• Through this process, the weights and internal representations self-organize so that:</p>
+<p>• Local textures, edges, and surfaces become reliably modeled.</p>
+<p>• Object-level structure, spatial relationships, and lighting emerge.</p>
+<p>• Temporal consistency and motion dynamics (in video models) are captured.</p>
+<p>• Semantic concepts become aligned with text embeddings when the model is trained jointly with language.</p>
+<p>Key Characteristics of Frontier Image/Video Pre-Training</p>
+<p>• Scale: Hundreds of millions to billions of images, tens of millions of video clips, massive GPU clusters running for weeks or months.</p>
+<p>• Data Mixture: Heavily curated high-aesthetic and high-resolution data mixed with broad internet-scale collections. Text-image pairs are critical for controllable generation.</p>
+<p>• No Explicit Supervision of “Meaning”: The model is never told what an object is. It discovers visual structure purely by learning to reverse noise.</p>
+<p>• Emergent Abilities: Photorealism, coherent multi-object scenes, basic physical consistency, style transfer, and (in video models) short-term temporal coherence appear as byproducts of scale and data diversity.</p>
+<p>Pre-Training vs Post-Training: A Common Misconception</p>
+<p>A frequent misunderstanding is that most of an image or video model’s quality comes from later fine-tuning stages. This is incorrect</p>
+<p>Pre-training is where the fundamental generative capability is built. The model learns the distribution of natural images and video through the denoising objective. This is where the heavy lifting of learning visual structure happens.</p>
+<p>Post-training (aesthetic fine-tuning, preference optimization such as Diffusion-DPO, safety filtering, resolution-specific stages, and motion refinement) primarily shapes how that capability is expressed:</p>
+<p>• Steering the model toward higher aesthetic quality and preferred visual styles. • Improving text alignment and prompt following. • Suppressing unwanted outputs (NSFW(some dont bloack explicit contoent), artifacts, anatomical errors, etc.). Temporal consistency is primarily learned during pre-training.</p>
+<p>In video models, the ability to maintain coherent motion, object permanence, and temporal structure across frames is acquired while the model is learning the data distribution through the denoising (or flow-matching) objective. That capability is built into the weights during the large-scale pre-training phase, not added later.</p>
+<p>What post-training typically does is closer to what you described:</p>
+<p>• Refining how the existing capability is expressed (smoother motion, better prompt adherence, higher aesthetic quality)</p>
+<p>• Suppressing failure modes the company doesn’t want (violent content, extreme artifacts, certain styles, etc.)</p>
+<p>• Sometimes specializing the model further (longer context, specific camera controls, higher resolution continuation)</p>
+<p>In geometric terms: post-training adjusts the generative pathways so the model is more likely to produce desirable samples. It does not create the core ability to model the visual world — that comes from pre-training.</p>
+<p>This distinction matters. The real generative power of image and video models comes from the scale of the denoising pre-training stage, the quality of the data, and the architecture. Post-training is refinement and control, not the primary source of capability.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
