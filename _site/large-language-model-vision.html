@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>large-language-model-vision – My AI Site</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">My AI Site</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about-me.html"> 
+<span class="menu-text">about-me</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-state-of-the-art-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">State of the Art Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-state-of-the-art-models">    
+        <li>
+    <a class="dropdown-item" href="./JEPA.html">
+ <span class="dropdown-text">JEPA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Alpha-Fold.html">
+ <span class="dropdown-text">AlphaFold</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DeepSeek.html">
+ <span class="dropdown-text">DeepSeek</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./MidJourney.qmd">
+ <span class="dropdown-text">MidJourney</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Veo3.qmd">
+ <span class="dropdown-text">Veo 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./omni-modal-models.qmd">
+ <span class="dropdown-text">Omni-Modal Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Optimization-in-Deep-Learning.html">
+ <span class="dropdown-text">Optimization in Deep Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Genie-3.html">
+ <span class="dropdown-text">Genie 3</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-models" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Models</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-models">    
+        <li>
+    <a class="dropdown-item" href="./moe-llm.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section">    
+        <li>
+    <a class="dropdown-item" href="./frontiers-in-image-models.html">
+ <span class="dropdown-text">Frontiers-in-Image-Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AI-polarization.html">
+ <span class="dropdown-text">AI Polarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./my-notes-superintelligence.html">
+ <span class="dropdown-text">Superintelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Tensors-in-Large-Language-Models.html">
+ <span class="dropdown-text">Tensors in Large Language Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./The-myth-of-AI-cinema.qmd">
+ <span class="dropdown-text">the-myth-of-ai-cinema.qmd</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Mixture-Of-Experts-LLM.html">
+ <span class="dropdown-text">Mixture of Experts LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./intelligence-first-safety-precisely.html">
+ <span class="dropdown-text">Intelligence First, Safety Precisely</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./llm-training.html">
+ <span class="dropdown-text">LLM training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./large-language-model-vision.html">
+ <span class="dropdown-text">large language model vision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./routed-latent-memory.html">
+ <span class="dropdown-text">Routed-Latent-Memory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Frink-thoery-of-scaling">
+ <span class="dropdown-text">Frink-thoery-of-scaling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ADRA.html">
+ <span class="dropdown-text">ADRA</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-my-notes-section-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">My Notes Section</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-my-notes-section-1">    
+        <li>
+    <a class="dropdown-item" href="./Recursive-Research-Intelligence.html">
+ <span class="dropdown-text">Recursive-Research-Intelligence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Inside-Sora’s-Architecture.html">
+ <span class="dropdown-text">Inside-Soras-Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./UTI.html">
+ <span class="dropdown-text">UTI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Gemani-embedding-2.html">
+ <span class="dropdown-text">Gemani-embedding-2.</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./impossibility-fallacy.html">
+ <span class="dropdown-text">impossibility-fallacy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./LLM.html">
+ <span class="dropdown-text">LLM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./DIT.html">
+ <span class="dropdown-text">DIT</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Dimensions.html">
+ <span class="dropdown-text">Dimensions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./AGI.html">
+ <span class="dropdown-text">AGI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./causal attractor.html">
+ <span class="dropdown-text">causal attractor</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#table-of-contents" id="toc-table-of-contents" class="nav-link active" data-scroll-target="#table-of-contents">Table of Contents</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">1. Overview</a></li>
+  <li><a href="#system-architecture" id="toc-system-architecture" class="nav-link" data-scroll-target="#system-architecture">2. System Architecture</a></li>
+  <li><a href="#roles-of-each-component" id="toc-roles-of-each-component" class="nav-link" data-scroll-target="#roles-of-each-component">3. Roles of Each Component</a></li>
+  <li><a href="#how-the-label-emerges" id="toc-how-the-label-emerges" class="nav-link" data-scroll-target="#how-the-label-emerges">4. How the “Label” Emerges</a></li>
+  <li><a href="#fusion-mechanisms" id="toc-fusion-mechanisms" class="nav-link" data-scroll-target="#fusion-mechanisms">5. Fusion Mechanisms</a></li>
+  <li><a href="#tensor-level-view" id="toc-tensor-level-view" class="nav-link" data-scroll-target="#tensor-level-view">6. Tensor-Level View</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">7. Example</a></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">8. Key Takeaways</a>
+  <ul class="collapse">
+  <li><a href="#tldr" id="toc-tldr" class="nav-link" data-scroll-target="#tldr">TL;DR</a></li>
+  </ul></li>
+  <li><a href="#tensor-level-anatomy-of-multimodal-fusion" id="toc-tensor-level-anatomy-of-multimodal-fusion" class="nav-link" data-scroll-target="#tensor-level-anatomy-of-multimodal-fusion">9. Tensor-Level Anatomy of Multimodal Fusion</a>
+  <ul class="collapse">
+  <li><a href="#step-1-input-image" id="toc-step-1-input-image" class="nav-link" data-scroll-target="#step-1-input-image">🔹 Step 1 — Input Image</a></li>
+  <li><a href="#step-2-patchify" id="toc-step-2-patchify" class="nav-link" data-scroll-target="#step-2-patchify">🔹 Step 2 — Patchify</a></li>
+  <li><a href="#step-3-vision-transformer-vit" id="toc-step-3-vision-transformer-vit" class="nav-link" data-scroll-target="#step-3-vision-transformer-vit">🔹 Step 3 — Vision Transformer (ViT)</a></li>
+  <li><a href="#step-4-projection-layer" id="toc-step-4-projection-layer" class="nav-link" data-scroll-target="#step-4-projection-layer">🔹 Step 4 — Projection Layer</a></li>
+  <li><a href="#step-5-token-fusion" id="toc-step-5-token-fusion" class="nav-link" data-scroll-target="#step-5-token-fusion">🔹 Step 5 — Token Fusion</a></li>
+  <li><a href="#step-6-joint-attention-in-the-llm" id="toc-step-6-joint-attention-in-the-llm" class="nav-link" data-scroll-target="#step-6-joint-attention-in-the-llm">🔹 Step 6 — Joint Attention in the LLM</a></li>
+  <li><a href="#step-7-feed-forward-reasoning" id="toc-step-7-feed-forward-reasoning" class="nav-link" data-scroll-target="#step-7-feed-forward-reasoning">🔹 Step 7 — Feed-Forward Reasoning</a></li>
+  <li><a href="#step-8-output-projection" id="toc-step-8-output-projection" class="nav-link" data-scroll-target="#step-8-output-projection">🔹 Step 8 — Output Projection</a></li>
+  <li><a href="#shape-summary" id="toc-shape-summary" class="nav-link" data-scroll-target="#shape-summary">⚙️ Shape Summary</a></li>
+  <li><a href="#takeaway" id="toc-takeaway" class="nav-link" data-scroll-target="#takeaway">🧩 Takeaway</a></li>
+  </ul></li>
+  <li><a href="#visuals-visuals" id="toc-visuals-visuals" class="nav-link" data-scroll-target="#visuals-visuals">visuals {##Visuals}</a>
+  <ul class="collapse">
+  <li><a href="#Visual-one" id="toc-Visual-one" class="nav-link" data-scroll-target="#Visual-one">visual-one</a></li>
+  <li><a href="#visual-two-visual-two" id="toc-visual-two-visual-two" class="nav-link" data-scroll-target="#visual-two-visual-two">visual-two {##Visual-two}</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="table-of-contents" class="level2">
+<h2 class="anchored" data-anchor-id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#1-overview">1. Overview</a></li>
+<li><a href="#2-system-architecture">2. System Architecture</a></li>
+<li><a href="#3-roles-of-each-component">3. Roles of Each Component</a></li>
+<li><a href="#4-how-the-label-emerges">4. How the Label Emerges</a></li>
+<li><a href="#5-fusion-mechanisms">5. Fusion Mechanisms</a></li>
+<li><a href="#6-tensor-level-view">6. Tensor-Level View</a></li>
+<li><a href="#7-example">7. Example</a></li>
+<li><a href="#8-key-takeaways">8. Key Takeaways</a></li>
+<li><a href="#9-tensor-level-anatomy-of-multimodal-fusion">Tensor-Level Anatomy of Multimodal Fusion</a></li>
+<li><a href="#-step-1--input-image">🔹 Step 1 — Input Image</a>
+<ul>
+<li><a href="#-step-2--patchify">🔹 Step 2 — Patchify</a></li>
+<li><a href="#-step-3--vision-transformer-vit">🔹 Step 3 — Vision Transformer (ViT)</a></li>
+<li><a href="#-step-4--projection-layer">🔹 Step 4 — Projection Layer</a></li>
+<li><a href="#-step-5--token-fusion">🔹 Step 5 — Token Fusion</a></li>
+<li><a href="#-step-6--joint-attention-in-the-llm">🔹 Step 6 — Joint Attention in the LLM</a></li>
+<li><a href="#-step-7--feed-forward-reasoning">🔹 Step 7 — Feed-Forward Reasoning</a></li>
+<li><a href="#-step-8--output-projection">🔹 Step 8 — Output Projection</a></li>
+<li><a href="#️-shape-summary">⚙️ Shape Summary</a></li>
+<li><a href="#-takeaway">🧩 Takeaway</a></li>
+</ul></li>
+</ul>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">1. Overview</h2>
+<p>Modern “multimodal” LLMs such as <strong>GPT-4o</strong>, <strong>Gemini 2</strong>, and <strong>Claude 3 Opus</strong> are often described as <em>seeing</em> or <em>understanding</em> images.</p>
+<p>In reality, <strong>the LLM never looks at pixels</strong>.</p>
+<p>It receives <strong>dense visual embeddings</strong> produced by a separate <strong>vision transformer encoder (ViT)</strong>.</p>
+<p>The <strong>reasoning and interpretation</strong> — the actual “understanding” — happen entirely inside the LLM.</p>
+<p>⸻</p>
+<p>⸻</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/LLm-image-recognition.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>LLM Image Recognition</figcaption>
+</figure>
+</div>
+</section>
+<section id="system-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="system-architecture">2. System Architecture</h2>
+<p>Image (RGB pixels)</p>
+<p>↓</p>
+<p>Patchify (e.g., 16×16 patches)</p>
+<p>↓</p>
+<p>Vision Transformer (ViT / CLIP-style encoder)</p>
+<p>↓</p>
+<p>Visual Tokens [v₁, v₂, …, vₙ]</p>
+<p>↓</p>
+<p>Projection Layer (dimension alignment)</p>
+<p>↓</p>
+<p>Language Transformer (LLM backbone)</p>
+<p>↓</p>
+<p>Text Output (caption, classification, reasoning)</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="roles-of-each-component" class="level2">
+<h2 class="anchored" data-anchor-id="roles-of-each-component">3. Roles of Each Component</h2>
+<div class="line-block">Component | Function | Analogy |</div>
+<div class="line-block"><strong>Vision Transformer (ViT)</strong> | Encodes raw pixels into high-dimensional vectors; captures spatial &amp; texture patterns | Retina / early visual cortex |</div>
+<div class="line-block"><strong>Projection Layer</strong> | Maps visual embeddings into the same vector space as text tokens | Optic nerve |</div>
+<div class="line-block"><strong>Language Transformer (LLM)</strong> | Performs reasoning, abstraction, explanation, and dialogue | Prefrontal cortex |</div>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="how-the-label-emerges" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-label-emerges">4. How the “Label” Emerges</h2>
+<p>The ViT does <strong>not</strong> send a label such as “cat” or “dog.”</p>
+<p>Instead, it sends a <strong>set of learned embeddings</strong> that geometrically encode <em>cat-ness</em> — shapes, edges, fur texture, posture.</p>
+<p>The <strong>LLM</strong> then interprets those embeddings through cross-attention and generates the word <em>“cat”</em> when prompted.</p>
+<p>During multimodal training, models learn these mappings through paired datasets:</p>
+<p>Input: [image embeddings] + “Describe the image.”</p>
+<p>Target: “A brown cat wearing glasses.”</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="fusion-mechanisms" class="level2">
+<h2 class="anchored" data-anchor-id="fusion-mechanisms">5. Fusion Mechanisms</h2>
+<div class="line-block">Mode | Description | Used By |</div>
+<div class="line-block"><strong>Feature Projection (Concat)</strong> | Project visual tokens into LLM embedding space, concatenate before text | GPT-4o, Gemini 1.5 |</div>
+<div class="line-block"><strong>Cross-Attention Fusion</strong> | LLM has vision-specific attention layers that attend to visual tokens directly | Gemini 2, Kosmos-2 |</div>
+<div class="line-block"><strong>Joint Token Space (Unified Encoder)</strong> | Vision and text share transformer blocks | Experimental research only |</div>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="tensor-level-view" class="level2">
+<h2 class="anchored" data-anchor-id="tensor-level-view">6. Tensor-Level View</h2>
+<p>At runtime:</p>
+<ol type="1">
+<li><p><strong>ViT output</strong> → sequence of embeddings <code>V ∈ ℝⁿˣᵈᵥ</code></p></li>
+<li><p><strong>Projection layer</strong> → map to text dimension <code>P(V) ∈ ℝⁿˣᵈₜ</code></p></li>
+<li><p><strong>Token concatenation</strong>:</p></li>
+</ol>
+<p>[ P(v₁)…P(vₙ) t₁…tₘ]</p>
+<ol start="4" type="1">
+<li><strong>LLM attention</strong> operates jointly:</li>
+</ol>
+<ul>
+<li><p>Queries (Q), Keys (K), Values (V) built over both image and text tokens</p></li>
+<li><p>Cross-modal reasoning emerges naturally</p></li>
+</ul>
+<ol start="5" type="1">
+<li><strong>Output logits</strong> → textual response (caption, classification, or reasoning chain)</li>
+</ol>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="example" class="level2">
+<h2 class="anchored" data-anchor-id="example">7. Example</h2>
+<p>Prompt:</p>
+<blockquote class="blockquote">
+<p>“What’s unusual about this image?”</p>
+</blockquote>
+<p>ViT encodes patches → <code>[fur pattern] [eyes] [object: glasses] [pose] [background] …</code></p>
+<p>LLM cross-attends to those embeddings and concludes:</p>
+<blockquote class="blockquote">
+<p>“Cats don’t usually wear glasses — that’s unusual.”</p>
+</blockquote>
+<p>The <em>reasoning</em> and <em>judgment</em> occur in the <strong>language model</strong>, not the vision model.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">8. Key Takeaways</h2>
+<ul>
+<li><p>🧠 <strong>LLM = reasoning engine</strong>, not sensor.</p></li>
+<li><p>🖼️ <strong>Vision Transformer = sensory encoder</strong>, not interpreter.</p></li>
+<li><p>⚙️ <strong>Projection layer = bridge</strong> between modalities.</p></li>
+<li><p>🔄 <strong>Training objective</strong> teaches the LLM to map from visual geometry to linguistic meaning.</p></li>
+</ul>
+<p>⸻</p>
+<p>⸻</p>
+<section id="tldr" class="level3">
+<h3 class="anchored" data-anchor-id="tldr">TL;DR</h3>
+<blockquote class="blockquote">
+<p>Multimodal LLMs don’t “see” — they <em>think about what’s been seen</em>.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>The vision encoder translates pixels into a token language, and the LLM performs all higher-order cognition on that internal code. the ViT has no idea what it’s looking at in human terms. It’s just compressing visual structure into embeddings — dense geometric coordinates in feature space.</p>
+</blockquote>
+<p>It’s the LLM that translates that geometry into language and reasoning.</p>
+<p>So when a multimodal model says “a cat sitting on a couch,” here’s what actually happened:</p>
+<p>Vision Transformer:</p>
+<p>Encodes the image into ~1,000 visual tokens, each representing patch-level structure (edges, textures, color gradients).</p>
+<p>It has never been told “this is a cat” — it only knows patterns.</p>
+<p>Projection layer:</p>
+<p>Aligns the ViT’s embedding space with the LLM’s token space — same dimensionality, compatible distributions.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>LLM (text transformer): Performs attention over both text and visual embeddings, infers relationships (“round ears + fur + tail = cat”), then produces the natural-language description.</p>
+<p>So the LLM is really doing “vision-language reasoning.”</p>
+<p>The ViT is a preprocessor, not a thinker — the LLM is the cognitive core.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+</section>
+<section id="tensor-level-anatomy-of-multimodal-fusion" class="level2">
+<h2 class="anchored" data-anchor-id="tensor-level-anatomy-of-multimodal-fusion">9. Tensor-Level Anatomy of Multimodal Fusion</h2>
+<p>Let’s trace a single RGB image as it moves through a modern multimodal LLM pipeline — from raw pixels to natural-language reasoning.</p>
+<p>⸻</p>
+<p>⸻</p>
+<section id="step-1-input-image" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-input-image">🔹 Step 1 — Input Image</h3>
+<p>Image tensor: (H, W, 3)</p>
+<p>Example: (512, 512, 3)</p>
+<p>Each pixel has 3 channels (R, G, B).</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-2-patchify" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-patchify">🔹 Step 2 — Patchify</h3>
+<p>The image is divided into small fixed-size patches.</p>
+<p>Patch size: 16×16</p>
+<p>Number of patches N = (H/16) × (W/16) = 1024</p>
+<p>Each patch is flattened → 16×16×3 = 768-D vector.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-3-vision-transformer-vit" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-vision-transformer-vit">🔹 Step 3 — Vision Transformer (ViT)</h3>
+<p>Each patch embedding passes through multiple transformer blocks:</p>
+<p>Input: (N, D_v) = (1024, 768)</p>
+<p>Output: (N, D_v) = (1024, 1024)</p>
+<p>The ViT learns rich spatial features — edges, texture, color, geometry —</p>
+<p>but <strong>no language semantics</strong>.</p>
+<p>Result: a sequence of <strong>visual embeddings</strong></p>
+<p><code>V ∈ ℝⁿˣᵈᵛ  =  (1024, 1024)</code></p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-4-projection-layer" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-projection-layer">🔹 Step 4 — Projection Layer</h3>
+<p>We map the visual embeddings into the <strong>text-token dimension</strong> <code>D_t</code>.</p>
+<p>Linear projection: W_proj ∈ ℝᵈᵛˣᵈᵗ</p>
+<p>P(V) = V × W_proj</p>
+<p>Output: (N, D_t) = (1024, 4096)</p>
+<p>Now the visual vectors live in the same space as the LLM’s word tokens.</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-5-token-fusion" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-token-fusion">🔹 Step 5 — Token Fusion</h3>
+<p>The visual tokens are concatenated before the text tokens.</p>
+<p>[ P(v₁)…P(v₁₀₂₄) t₁…tₘ ]</p>
+<p>Sequence length <code>L = N + M</code></p>
+<p>Typical values: <code>N≈1024</code>, <code>M≈512–2048</code>.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-6-joint-attention-in-the-llm" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-joint-attention-in-the-llm">🔹 Step 6 — Joint Attention in the LLM</h3>
+<p>Within the transformer blocks:</p>
+<p>Q, K, V ∈ ℝˡˣᵈₜ (e.g., 4096)</p>
+<p>Attention weights: softmax(QKᵀ / √d_t)</p>
+<p>The LLM now attends <em>across</em> both modalities:</p>
+<ul>
+<li><p>attends from words → visual tokens (cross-attention)</p></li>
+<li><p>attends within visual tokens (self-attention)</p></li>
+<li><p>attends within words (language context)</p></li>
+</ul>
+<p>This is where <strong>semantic grounding</strong> happens.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-7-feed-forward-reasoning" class="level3">
+<h3 class="anchored" data-anchor-id="step-7-feed-forward-reasoning">🔹 Step 7 — Feed-Forward Reasoning</h3>
+<p>Each transformer block integrates visual + textual context:</p>
+<p>Residual + MLP → LayerNorm → Next Block</p>
+<p>Through dozens of blocks, the model builds an internal conceptual map:</p>
+<blockquote class="blockquote">
+<p>“Fur texture + eye shape + whisker geometry → cat.”</p>
+</blockquote>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="step-8-output-projection" class="level3">
+<h3 class="anchored" data-anchor-id="step-8-output-projection">🔹 Step 8 — Output Projection</h3>
+<p>Finally, logits are produced for the vocabulary:</p>
+<p>LLM hidden state: (L, D_t)</p>
+<p>→ Linear head W_vocab ∈ ℝᵈᵗˣᵛ (V = vocab size)</p>
+<p>→ Softmax → Text output</p>
+<p>Example Output:</p>
+<blockquote class="blockquote">
+<p>“A brown cat wearing glasses.”</p>
+</blockquote>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="shape-summary" class="level3">
+<h3 class="anchored" data-anchor-id="shape-summary">⚙️ Shape Summary</h3>
+<div class="line-block">Stage | Tensor Shape | Description |</div>
+<p>|——–|—————|————-|</p>
+<div class="line-block">Raw image | (512, 512, 3) | RGB pixels |</div>
+<div class="line-block">Patches | (1024, 768) | Flattened 16×16 regions |</div>
+<div class="line-block">ViT output | (1024, 1024) | Visual embeddings |</div>
+<div class="line-block">Projected visual tokens | (1024, 4096) | Aligned to LLM dimension |</div>
+<div class="line-block">Text tokens | (M, 4096) | Natural-language embeddings |</div>
+<div class="line-block">Fused sequence | (N + M, 4096) | Multimodal context |</div>
+<div class="line-block">Output logits | (V) | Vocabulary predictions |</div>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+</section>
+<section id="takeaway" class="level3">
+<h3 class="anchored" data-anchor-id="takeaway">🧩 Takeaway</h3>
+<ul>
+<li><p>ViT encodes <em>structure</em> → LLM interprets <em>meaning</em>.</p></li>
+<li><p>Every image becomes <strong>a language of embeddings</strong>, and the transformer learns to <strong>speak that language</strong>.</p></li>
+<li><p>Once fused, text and vision are no longer separate — both live as tokens in the same high-dimensional reasoning space.</p></li>
+</ul>
+</section>
+</section>
+<section id="visuals-visuals" class="level2">
+<h2 class="anchored" data-anchor-id="visuals-visuals">visuals {##Visuals}</h2>
+<section id="Visual-one" class="level3">
+<h3 class="anchored" data-anchor-id="Visual-one">visual-one</h3>
+<p>✅</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Vision-LLM.webp" class="img-fluid figure-img" width="750"></p>
+<figcaption>Vision LLM</figcaption>
+</figure>
+</div>
+<p>VISUAL 1 — Full-Multimodal Pipeline Diagram</p>
+<p>This is the canonical diagram every serious multimodal doc needs.</p>
+<pre><code>     ┌─────────────────────────┐
+
+     │       Image (RGB)       │
+
+     └─────────────┬───────────┘
+
+                   │
+
+           Patchify (16×16)
+
+                   │
+
+     ┌─────────────▼──────────────┐
+
+     │   Vision Transformer (ViT) │
+
+     │  Spatial → Feature Embeds  │
+
+     └─────────────┬──────────────┘
+
+                   │ V ∈ ℝⁿˣᵈᵥ
+
+           Linear Projection
+
+                   │ P(V) ∈ ℝⁿˣᵈₜ
+
+     ┌─────────────▼─────────────┐
+
+     │  Fused Token Sequence      │
+
+     │ [P(v₁)…P(vₙ) t₁…tₘ]        │
+
+     └─────────────┬─────────────┘
+
+                   │
+
+          Language Transformer
+
+                   │
+
+     ┌─────────────▼─────────────┐
+
+     │      Reasoning + Text     │
+
+     └─────────────┬─────────────┘
+
+                   │
+
+             Output Logits
+
+                   │
+
+          “A brown cat wearing glasses.”</code></pre>
+<p>Where to place it:</p>
+<p>Directly after Section 2: System Architecture.</p>
+</section>
+<section id="visual-two-visual-two" class="level3">
+<h3 class="anchored" data-anchor-id="visual-two-visual-two">visual-two {##Visual-two}</h3>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>✅</p>
+<p>VISUAL 2 — Tensor Shape Evolution Table</p>
+<p>A crisp table lets the reader see the pipeline in one shot.</p>
+<p>Stage Shape Meaning</p>
+<p>────────────────────────────────────────────────────────────────────</p>
+<p>Raw image (512, 512, 3) Pixels</p>
+<p>Patchify (1024, 768) 16×16 RGB patches</p>
+<p>ViT output (1024, 1024) Visual embeddings</p>
+<p>Project to text dim (1024, 4096) Aligned tokens</p>
+<p>Text tokens (M, 4096) Normal LLM embeddings</p>
+<p>Fused sequence (1024+M, 4096) Joint context</p>
+<p>Attention matrices (L, L) Full multimodal attention</p>
+<p>LLM hidden state (L, 4096) Mixed-mode reasoning</p>
+<p>Output logits (V) Vocabulary prediction</p>
+<p>Drop this under Section 9.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>✅</p>
+<p>VISUAL 3 — Cross-Attention Map</p>
+<p>This visual explains exactly how the model “looks” at the image while generating text.</p>
+<pre><code> Text Token Query "cat"
+
+              │
+
+              ▼
+
+┌─────────────────────────────────┐
+
+│        Attention Matrix         │
+
+│ Q(text) · K(visual)ᵀ           │
+
+└─────────────────────────────────┘
+
+   ▲       ▲       ▲       ▲
+
+   │       │       │       │</code></pre>
+<p>[p₁] [p₂] [p₃] … [pₙ]</p>
+<p>Patch embeddings from ViT</p>
+<p>Strong activations → ears, fur, tail</p>
+<p>Weak activations → background, couch</p>
+<p>This makes your page look like a real multimodal interpretability document.</p>
+<p>Place this right after “How the label emerges.”</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>✅</p>
+<p>VISUAL 4 — “LLM Reasoning Stack”</p>
+<p>This shows the conceptual climb from geometry → semantics.</p>
+<p>┌──────────────────────────────┐</p>
+<p>│ Natural Language │</p>
+<p>│ (“A brown cat wearing…”) │</p>
+<p>└──────────────▲───────────────┘</p>
+<pre><code>              │</code></pre>
+<p>┌──────────────┼───────────────┐</p>
+<p>│ Semantic Concepts │</p>
+<p>│ cat, glasses, object roles │</p>
+<p>└──────────────▲───────────────┘</p>
+<pre><code>              │</code></pre>
+<p>┌──────────────┼───────────────┐</p>
+<p>│ Multimodal Attention │</p>
+<p>│ links visual + text tokens │</p>
+<p>└──────────────▲───────────────┘</p>
+<pre><code>              │</code></pre>
+<p>┌──────────────┼───────────────┐</p>
+<p>│ ViT Geometry + Patterns │</p>
+<p>│ fur, edges, colors, posture │</p>
+<p>└──────────────┼───────────────┘</p>
+<pre><code>              │</code></pre>
+<p>┌──────────────┴───────────────┐</p>
+<p>│ Raw Pixels (RGB) │</p>
+<p>└──────────────────────────────┘</p>
+<p>This makes your article visually explain the cognitive ladder inside multimodal models.</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>⸻</p>
+<p>✅</p>
+<p>VISUAL 5 — “What the ViT Actually Sees vs What the LLM Thinks”</p>
+<p>Very powerful for readers:</p>
+<p>Vision Encoder (ViT) Output</p>
+<p>┌────────────────────────────────────────┐</p>
+<p>│ Patch embeddings: │</p>
+<p>│ • edge orientations │</p>
+<p>│ • fur texture gradients │</p>
+<p>│ • local color histograms │</p>
+<p>│ • blob and contour activations │</p>
+<p>└────────────────────────────────────────┘</p>
+<pre><code>         ✘ No concepts  
+
+         ✘ No objects  
+
+         ✘ No language  
+
+         ✘ No “cat”</code></pre>
+<p>▼ Passed into LLM as vectors ▼</p>
+<p>Language Model Interpretation</p>
+<p>┌────────────────────────────────────────┐</p>
+<p>│ “round ears + whisker pattern + │</p>
+<p>│ bilateral symmetry → cat” │</p>
+<p>│ │</p>
+<p>│ “fur + eyes + object = glasses” │</p>
+<p>└────────────────────────────────────────┘</p>
+<pre><code>         ✔ Concepts  
+
+         ✔ Objects  
+
+         ✔ Relationships  
+
+         ✔ Explanations  </code></pre>
+<p>This pair nails the entire philosophy of multimodal alignment.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
