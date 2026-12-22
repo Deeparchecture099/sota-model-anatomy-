@@ -254,15 +254,15 @@ Evaluated on the `4,023`-row CLadder dataset (`d_model=512`, `n_layers=4`, `ca_s
 | | FIE–CGA–CA (`16.74M`) | 49.86% *(100.0%)* | 49.10% | 49.84% | 50.00% |
 
 | **Run #4:** Normalized VICReg + Two-Stage Pretrain | Vanilla (`16.01M`, Stage 2 Ep 15) | 53.70% *(73.15%)* | **60.67%** | 50.03% | — |
-| | FIE–CGA–CA (`16.74M`, Stage 2 Ep 15) | **72.33%** *(89.86%)* | 53.60% *(57.20% pk)* | 50.58% | — |
+| | FIE–CGA–CA (`16.74M`, Stage 2 Ep 15) | **72.33%** *(89.86%)* | 53.67% *(57.20% pk)* | 50.58% | — |
 | **Run #6:** Grad-Accum=4 + Cosine LR + CEAL=0.05 | RoPE+SwiGLU Vanilla (`16.01M`) | 70.68% *(87.40%)* | 50.64% *(93.19%)* | 49.10% | **74.41%** |
 | | **FIE–CGA–CA (`16.74M`)** | **75.62%** *(93.42%)* | **60.80%** *(97.56%)* | 48.97% | 50.00% |
 | **Run #7:** Pure Standard Vanilla (CE Only) Baseline | Pure Vanilla (`16.01M`) | 73.15% *(79.18%)* | 60.41% *(87.92%)* | 50.05% | 49.20% |
 | | FIE–CGA–CA (`16.74M`) | 72.05% *(86.03%)* | 60.28% *(91.41%)* | 50.40% | **60.17%** *(62.57% pk)* |
 | **Run #8:** $K=8$ Latent Variable Slots + Decoupled Loss | Pure Vanilla (`16.01M`) | 73.15% *(79.18%)* | 60.41% *(87.92%)* | 50.05% | 49.80% |
-| | **FIE–CGA–CA v2 (`17.27M`, 29.8s/ep)** | 71.78% *(**91.51%**)* | 57.33% *(**95.12%**)* | **55.13%** | 50.00% |
+| | **FIE–CGA–CA v2 (`17.27M`, 29.8s/ep)** | 71.78% *(**91.51%**)* | 58.33% *(**95.12%**)* | **55.13%** | 50.00% |
 | **Run #10:** Adversarial Spurious-Flip (85% $\rightarrow$ 100% Flip) | Pure Vanilla (`16.01M`) | 51.23% | 55.66% *(97.17%)* | 48.31% | — |
-| | **FIE–CGA–CA v2 (`17.27M`, Orth Slots)** | **56.16%** *(58.36% pk)* | **59.51%** *(**97.56%**)* | 49.42% | — |
+| | **FIE–CGA–CA v2 (`17.27M`, Orth Slots)** | **57.16%** *(58.36% pk)* | **59.51%** *(**97.56%**)* | 49.42% | — |
 | **Run #11:** Over-Parameterization Stress Test (`4,023` rows) | Pure Vanilla (`36.07M`) | 54.52% *(65.48%)* | **59.77%** *(96.40%)* | — | — |
 | | FIE–CGA–CA v2.1 (`42.85M`) | 48.77% *(**93.15%**)* | 48.33% *(94.47%)* | — | 58.64% *(Ep 1)* |
 
@@ -292,8 +292,6 @@ Evaluated across **Text**, **Math**, and **Code** splits (`38.36M` Pure Vanilla 
 | | **FIE–CGA–CA v2.1 (`45.14M`)** | **73.17%** *(**99.25%**)* | 73.17% *(74.00% pk, **99.00%**)* | 79.42% *(81.00% pk)* | **99.67%** |
 | **Run #5 (Seed 777):** Train `20k` Text $\rightarrow$ ZS Math/Code (12 Ep) | Pure Vanilla (`38.36M`) | 74.67% *(81.50%)* | 74.25% *(81.92%)* | 78.50% *(ZS Code)* | 49.83% |
 | | **FIE–CGA–CA v2.1 (`45.14M`)** | **75.67%** *(**99.42%**)* | 73.42% *(**99.42%**)* | 77.33% *(ZS Code)* | **99.67%** |
-| **Run #6:** Full Corpus Scale-Up (`51,585` rows, `8,192` vocab) | RoPE+SwiGLU Vanilla (`91.6M`) | `[ID %]` | `[OOD %]` | `[Simpson's %]` | `[CIEL %]` |
-| | **FIE–CGA–CA v2.1 (`87.7M`, `CVE K=16`)** | `[ID %]` | `[OOD %]` | `[Simpson's %]` | `[CIEL %]` |
 
 #### 3-Seed Statistical Summary (Seeds `42, 123, 777` | Train `20k` Text $\rightarrow$ Zero-Shot Math & Code)
 

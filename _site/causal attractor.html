@@ -799,15 +799,15 @@ Standard deep learning architectures operate almost entirely inside **pattern sp
 </tbody>
 </table>
 <div class="line-block"><strong>Run #4:</strong> Normalized VICReg + Two-Stage Pretrain | Vanilla (<code>16.01M</code>, Stage 2 Ep 15) | 53.70% <em>(73.15%)</em> | <strong>60.67%</strong> | 50.03% | — |<br>
-| FIE–CGA–CA (<code>16.74M</code>, Stage 2 Ep 15) | <strong>72.33%</strong> <em>(89.86%)</em> | 53.60% <em>(57.20% pk)</em> | 50.58% | — |<br>
+| FIE–CGA–CA (<code>16.74M</code>, Stage 2 Ep 15) | <strong>72.33%</strong> <em>(89.86%)</em> | 53.67% <em>(57.20% pk)</em> | 50.58% | — |<br>
 <strong>Run #6:</strong> Grad-Accum=4 + Cosine LR + CEAL=0.05 | RoPE+SwiGLU Vanilla (<code>16.01M</code>) | 70.68% <em>(87.40%)</em> | 50.64% <em>(93.19%)</em> | 49.10% | <strong>74.41%</strong> |<br>
 | <strong>FIE–CGA–CA (<code>16.74M</code>)</strong> | <strong>75.62%</strong> <em>(93.42%)</em> | <strong>60.80%</strong> <em>(97.56%)</em> | 48.97% | 50.00% |<br>
 <strong>Run #7:</strong> Pure Standard Vanilla (CE Only) Baseline | Pure Vanilla (<code>16.01M</code>) | 73.15% <em>(79.18%)</em> | 60.41% <em>(87.92%)</em> | 50.05% | 49.20% |<br>
 | FIE–CGA–CA (<code>16.74M</code>) | 72.05% <em>(86.03%)</em> | 60.28% <em>(91.41%)</em> | 50.40% | <strong>60.17%</strong> <em>(62.57% pk)</em> |<br>
 <strong>Run #8:</strong> <span class="math inline">\(K=8\)</span> Latent Variable Slots + Decoupled Loss | Pure Vanilla (<code>16.01M</code>) | 73.15% <em>(79.18%)</em> | 60.41% <em>(87.92%)</em> | 50.05% | 49.80% |<br>
-| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, 29.8s/ep)</strong> | 71.78% <em>(<strong>91.51%</strong>)</em> | 57.33% <em>(<strong>95.12%</strong>)</em> | <strong>55.13%</strong> | 50.00% |<br>
+| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, 29.8s/ep)</strong> | 71.78% <em>(<strong>91.51%</strong>)</em> | 58.33% <em>(<strong>95.12%</strong>)</em> | <strong>55.13%</strong> | 50.00% |<br>
 <strong>Run #10:</strong> Adversarial Spurious-Flip (85% <span class="math inline">\(\rightarrow\)</span> 100% Flip) | Pure Vanilla (<code>16.01M</code>) | 51.23% | 55.66% <em>(97.17%)</em> | 48.31% | — |<br>
-| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, Orth Slots)</strong> | <strong>56.16%</strong> <em>(58.36% pk)</em> | <strong>59.51%</strong> <em>(<strong>97.56%</strong>)</em> | 49.42% | — |<br>
+| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, Orth Slots)</strong> | <strong>57.16%</strong> <em>(58.36% pk)</em> | <strong>59.51%</strong> <em>(<strong>97.56%</strong>)</em> | 49.42% | — |<br>
 <strong>Run #11:</strong> Over-Parameterization Stress Test (<code>4,023</code> rows) | Pure Vanilla (<code>36.07M</code>) | 54.52% <em>(65.48%)</em> | <strong>59.77%</strong> <em>(96.40%)</em> | — | — |<br>
 | FIE–CGA–CA v2.1 (<code>42.85M</code>) | 48.77% <em>(<strong>93.15%</strong>)</em> | 48.33% <em>(94.47%)</em> | — | 58.64% <em>(Ep 1)</em> |</div>
 <p><em>Note: Run #3 was a Stage-1 pretraining checkpoint superseded by the complete two-stage protocol in Run #4.</em></p>
@@ -886,22 +886,6 @@ Standard deep learning architectures operate almost entirely inside **pattern sp
 <td style="text-align: center;">73.42% <em>(<strong>99.42%</strong>)</em></td>
 <td style="text-align: center;">77.33% <em>(ZS Code)</em></td>
 <td style="text-align: center;"><strong>99.67%</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Run #6:</strong> Full Corpus Scale-Up (<code>51,585</code> rows, <code>8,192</code> vocab)</td>
-<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>91.6M</code>)</td>
-<td style="text-align: center;"><code>[ID %]</code></td>
-<td style="text-align: center;"><code>[OOD %]</code></td>
-<td style="text-align: center;"><code>[Simpson's %]</code></td>
-<td style="text-align: center;"><code>[CIEL %]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><strong>FIE–CGA–CA v2.1 (<code>87.7M</code>, <code>CVE K=16</code>)</strong></td>
-<td style="text-align: center;"><code>[ID %]</code></td>
-<td style="text-align: center;"><code>[OOD %]</code></td>
-<td style="text-align: center;"><code>[Simpson's %]</code></td>
-<td style="text-align: center;"><code>[CIEL %]</code></td>
 </tr>
 </tbody>
 </table>
