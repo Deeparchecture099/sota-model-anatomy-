@@ -797,20 +797,104 @@ Standard deep learning architectures operate almost entirely inside **pattern sp
 <td style="text-align: center;">49.84%</td>
 <td style="text-align: center;">50.00%</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #4:</strong> Normalized VICReg + Two-Stage Pretrain</td>
+<td style="text-align: left;">Vanilla (<code>16.01M</code>, Stage 2 Ep 15)</td>
+<td style="text-align: center;">53.70% <em>(73.15%)</em></td>
+<td style="text-align: center;"><strong>60.67%</strong></td>
+<td style="text-align: center;">50.03%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>, Stage 2 Ep 15)</td>
+<td style="text-align: center;"><strong>72.33%</strong> <em>(89.86%)</em></td>
+<td style="text-align: center;">53.67% <em>(57.20% pk)</em></td>
+<td style="text-align: center;">50.58%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #6:</strong> Grad-Accum=4 + Cosine LR + CEAL=0.05</td>
+<td style="text-align: left;">RoPE+SwiGLU Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">70.68% <em>(87.40%)</em></td>
+<td style="text-align: center;">50.64% <em>(93.19%)</em></td>
+<td style="text-align: center;">49.10%</td>
+<td style="text-align: center;"><strong>74.41%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA (<code>16.74M</code>)</strong></td>
+<td style="text-align: center;"><strong>75.62%</strong> <em>(93.42%)</em></td>
+<td style="text-align: center;"><strong>60.80%</strong> <em>(97.56%)</em></td>
+<td style="text-align: center;">48.97%</td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #7:</strong> Pure Standard Vanilla (CE Only) Baseline</td>
+<td style="text-align: left;">Pure Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">73.15% <em>(79.18%)</em></td>
+<td style="text-align: center;">60.41% <em>(87.92%)</em></td>
+<td style="text-align: center;">50.05%</td>
+<td style="text-align: center;">49.20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA (<code>16.74M</code>)</td>
+<td style="text-align: center;">72.05% <em>(86.03%)</em></td>
+<td style="text-align: center;">60.28% <em>(91.41%)</em></td>
+<td style="text-align: center;">50.40%</td>
+<td style="text-align: center;"><strong>60.17%</strong> <em>(62.57% pk)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #8:</strong> <span class="math inline">\(K=8\)</span> Latent Variable Slots + Decoupled Loss</td>
+<td style="text-align: left;">Pure Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">73.15% <em>(79.18%)</em></td>
+<td style="text-align: center;">60.41% <em>(87.92%)</em></td>
+<td style="text-align: center;">50.05%</td>
+<td style="text-align: center;">49.80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2 (<code>17.27M</code>, 29.8s/ep)</strong></td>
+<td style="text-align: center;">71.78% <em>(<strong>91.51%</strong>)</em></td>
+<td style="text-align: center;">58.33% <em>(<strong>95.12%</strong>)</em></td>
+<td style="text-align: center;"><strong>55.13%</strong></td>
+<td style="text-align: center;">50.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #10:</strong> Adversarial Spurious-Flip (85% <span class="math inline">\(\rightarrow\)</span> 100% Flip)</td>
+<td style="text-align: left;">Pure Vanilla (<code>16.01M</code>)</td>
+<td style="text-align: center;">51.23%</td>
+<td style="text-align: center;">55.66% <em>(97.17%)</em></td>
+<td style="text-align: center;">48.31%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>FIE–CGA–CA v2 (<code>17.27M</code>, Orth Slots)</strong></td>
+<td style="text-align: center;"><strong>56.16%</strong> <em>(58.36% pk)</em></td>
+<td style="text-align: center;"><strong>59.51%</strong> <em>(<strong>97.56%</strong>)</em></td>
+<td style="text-align: center;">49.42%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Run #11:</strong> Over-Parameterization Stress Test (<code>4,023</code> rows)</td>
+<td style="text-align: left;">Pure Vanilla (<code>36.07M</code>)</td>
+<td style="text-align: center;">54.52% <em>(65.48%)</em></td>
+<td style="text-align: center;"><strong>59.77%</strong> <em>(96.40%)</em></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FIE–CGA–CA v2.1 (<code>42.85M</code>)</td>
+<td style="text-align: center;">48.77% <em>(<strong>93.15%</strong>)</em></td>
+<td style="text-align: center;">48.33% <em>(94.47%)</em></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">58.64% <em>(Ep 1)</em></td>
+</tr>
 </tbody>
 </table>
-<div class="line-block"><strong>Run #4:</strong> Normalized VICReg + Two-Stage Pretrain | Vanilla (<code>16.01M</code>, Stage 2 Ep 15) | 53.70% <em>(73.15%)</em> | <strong>60.67%</strong> | 50.03% | — |<br>
-| FIE–CGA–CA (<code>16.74M</code>, Stage 2 Ep 15) | <strong>72.33%</strong> <em>(89.86%)</em> | 53.67% <em>(57.20% pk)</em> | 50.58% | — |<br>
-<strong>Run #6:</strong> Grad-Accum=4 + Cosine LR + CEAL=0.05 | RoPE+SwiGLU Vanilla (<code>16.01M</code>) | 70.68% <em>(87.40%)</em> | 50.64% <em>(93.19%)</em> | 49.10% | <strong>74.41%</strong> |<br>
-| <strong>FIE–CGA–CA (<code>16.74M</code>)</strong> | <strong>75.62%</strong> <em>(93.42%)</em> | <strong>60.80%</strong> <em>(97.56%)</em> | 48.97% | 50.00% |<br>
-<strong>Run #7:</strong> Pure Standard Vanilla (CE Only) Baseline | Pure Vanilla (<code>16.01M</code>) | 73.15% <em>(79.18%)</em> | 60.41% <em>(87.92%)</em> | 50.05% | 49.20% |<br>
-| FIE–CGA–CA (<code>16.74M</code>) | 72.05% <em>(86.03%)</em> | 60.28% <em>(91.41%)</em> | 50.40% | <strong>60.17%</strong> <em>(62.57% pk)</em> |<br>
-<strong>Run #8:</strong> <span class="math inline">\(K=8\)</span> Latent Variable Slots + Decoupled Loss | Pure Vanilla (<code>16.01M</code>) | 73.15% <em>(79.18%)</em> | 60.41% <em>(87.92%)</em> | 50.05% | 49.80% |<br>
-| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, 29.8s/ep)</strong> | 71.78% <em>(<strong>91.51%</strong>)</em> | 58.33% <em>(<strong>95.12%</strong>)</em> | <strong>55.13%</strong> | 50.00% |<br>
-<strong>Run #10:</strong> Adversarial Spurious-Flip (85% <span class="math inline">\(\rightarrow\)</span> 100% Flip) | Pure Vanilla (<code>16.01M</code>) | 51.23% | 55.66% <em>(97.17%)</em> | 48.31% | — |<br>
-| <strong>FIE–CGA–CA v2 (<code>17.27M</code>, Orth Slots)</strong> | <strong>57.16%</strong> <em>(58.36% pk)</em> | <strong>59.51%</strong> <em>(<strong>97.56%</strong>)</em> | 49.42% | — |<br>
-<strong>Run #11:</strong> Over-Parameterization Stress Test (<code>4,023</code> rows) | Pure Vanilla (<code>36.07M</code>) | 54.52% <em>(65.48%)</em> | <strong>59.77%</strong> <em>(96.40%)</em> | — | — |<br>
-| FIE–CGA–CA v2.1 (<code>42.85M</code>) | 48.77% <em>(<strong>93.15%</strong>)</em> | 48.33% <em>(94.47%)</em> | — | 58.64% <em>(Ep 1)</em> |</div>
 <p><em>Note: Run #3 was a Stage-1 pretraining checkpoint superseded by the complete two-stage protocol in Run #4.</em></p>
 <p><strong>Key Diagnostic Insights (CLadder):</strong> * <strong>Two-Stage Quantitative SCM Pre-training &amp; Regularized CEAL (Runs #3–#6):</strong> Applying strong invariance penalties (<code>0.4 * ceal_cga_loss</code>) from Epoch 1 on unpretrained layers collapsed FIE–CGA–CA into a constant-prediction saddle point (<code>Inv 100%</code>, <code>Acc ~50%</code>). Adding Stage 1 quantitative SCM pre-training, normalized VICReg, and <code>CEAL=0.05</code> prevented story overfitting and beat Vanilla by <strong>+10.16%</strong> on OOD Unseen Stories (<code>60.80%</code> vs.&nbsp;<code>50.64%</code>) with <code>97.56%</code> invariance. * <strong>Decoupled <span class="math inline">\(K=8\)</span> Orthogonal Slots &amp; Spurious-Correlation Resistance (Runs #8 &amp; #10):</strong> Moving to <span class="math inline">\(K=8\)</span> orthogonal latent causal slots accelerated training by <strong>23x</strong> (<code>29.8s/ep</code>) and prevented shortcut learning under an adversarial 85%-aligned <span class="math inline">\(\rightarrow\)</span> 100%-flipped <code>[Regime: Alpha/Beta]</code> distribution shift (<code>+4.93%</code> to <code>+7.13%</code> ID; <code>+3.85%</code> OOD Spurious-Flip). * <strong>Parameter-to-Sample Sweet Spot (Run #11):</strong> Scaling to <code>36M–42.8M</code> parameters on only <code>4,023</code> rows (<code>~10.6k</code> params/sample) over-parameterized both models, confirming <code>16M–17M</code> parameters as the optimal capacity regime for CLadder while FIE–CGA–CA still preserved a <strong>+27.67%</strong> ID invariance advantage (<code>93.15%</code> vs.&nbsp;<code>65.48%</code>).</p>
 <hr>
