@@ -466,12 +466,9 @@ window.Quarto = {
   <li><a href="#backpropagation" id="toc-backpropagation" class="nav-link" data-scroll-target="#backpropagation">Backpropagation &amp; Credit Assignment</a>
   <ul class="collapse">
   <li><a href="#step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule" id="toc-step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule" class="nav-link" data-scroll-target="#step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule">Step-by-Step Mechanics: Forward Pass <span class="math inline">\(\rightarrow\)</span> Backward Chain Rule</a></li>
+  <li><a href="#training-a-deep-neural-network-relies-on-a-strict-division-of-labor-between-measuring-synaptic-responsibility-routing-that-signal-backward-and-updating-weights" id="toc-training-a-deep-neural-network-relies-on-a-strict-division-of-labor-between-measuring-synaptic-responsibility-routing-that-signal-backward-and-updating-weights" class="nav-link" data-scroll-target="#training-a-deep-neural-network-relies-on-a-strict-division-of-labor-between-measuring-synaptic-responsibility-routing-that-signal-backward-and-updating-weights">Training a deep neural network relies on a strict division of labor between <strong>measuring synaptic responsibility</strong>, <strong>routing that signal backward</strong>, and <strong>updating weights</strong>:</a></li>
   <li><a href="#why-residual-connections-prevent-vanishing-gradients-at-depth" id="toc-why-residual-connections-prevent-vanishing-gradients-at-depth" class="nav-link" data-scroll-target="#why-residual-connections-prevent-vanishing-gradients-at-depth">Why Residual Connections Prevent Vanishing Gradients at Depth</a></li>
   <li><a href="#architectural-limits-of-global-backpropagation" id="toc-architectural-limits-of-global-backpropagation" class="nav-link" data-scroll-target="#architectural-limits-of-global-backpropagation">Architectural Limits of Global Backpropagation</a></li>
-  </ul></li>
-  <li><a href="#backpropagation" id="toc-backpropagation" class="nav-link" data-scroll-target="#backpropagation">Backpropagation &amp; Credit Assignment</a>
-  <ul class="collapse">
-  <li><a href="#step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule-1" id="toc-step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule-1" class="nav-link" data-scroll-target="#step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule-1">Step-by-Step Mechanics: Forward Pass <span class="math inline">\(\rightarrow\)</span> Backward Chain Rule</a></li>
   <li><a href="#why-residual-connections-prevent-vanishing-gradients-at-depth-1" id="toc-why-residual-connections-prevent-vanishing-gradients-at-depth-1" class="nav-link" data-scroll-target="#why-residual-connections-prevent-vanishing-gradients-at-depth-1">Why Residual Connections Prevent Vanishing Gradients at Depth</a></li>
   <li><a href="#architectural-limits-of-global-backpropagation-1" id="toc-architectural-limits-of-global-backpropagation-1" class="nav-link" data-scroll-target="#architectural-limits-of-global-backpropagation-1">Architectural Limits of Global Backpropagation</a></li>
   </ul></li>
@@ -1794,6 +1791,14 @@ window.Quarto = {
 <li><strong>Output Error Initialization:</strong> At the final <code>LM Head + Softmax</code>, cross-entropy differentiates directly into the clean residual error vector <span class="math inline">\(\frac{\partial \mathcal{L}}{\partial z} = p - y\)</span> (predicted probability minus ground-truth one-hot target).</li>
 <li><strong>Layer-by-Layer Chain Rule (Jacobian-Vector Products):</strong> Moving backward from layer <span class="math inline">\(L\)</span> down to layer <span class="math inline">\(1\)</span>, each operation multiplies the incoming upstream gradient by its local Jacobian matrix:</li>
 </ol>
+</section>
+<section id="training-a-deep-neural-network-relies-on-a-strict-division-of-labor-between-measuring-synaptic-responsibility-routing-that-signal-backward-and-updating-weights" class="level3">
+<h3 class="anchored" data-anchor-id="training-a-deep-neural-network-relies-on-a-strict-division-of-labor-between-measuring-synaptic-responsibility-routing-that-signal-backward-and-updating-weights">Training a deep neural network relies on a strict division of labor between <strong>measuring synaptic responsibility</strong>, <strong>routing that signal backward</strong>, and <strong>updating weights</strong>:</h3>
+<ul>
+<li><strong>Gradients (<span class="math inline">\(\frac{\partial \mathcal{L}}{\partial w_{ij}}\)</span>) — The Synaptic Credit-Assignment Signal:</strong> Quantify how strongly each individual connection contributes to the current prediction’s success or failure. The <strong>sign</strong> (<code>+</code> or <code>-</code>) indicates whether strengthening that synapse lowers or raises the loss, while the <strong>magnitude</strong> (<span class="math inline">\(|\frac{\partial \mathcal{L}}{\partial w_{ij}}|\)</span>) measures how responsible that specific pathway is for the output error.</li>
+<li><strong>Backpropagation — The Transport Mechanism:</strong> The reverse-mode automatic differentiation algorithm that efficiently routes those gradient measurements backward from the output layer through the chain rule so every synapse across every layer receives its exact credit score in a single backward sweep.</li>
+<li><strong>Optimizer (<code>AdamW</code>) — The Weight-Update Action:</strong> Consumes the delivered gradients—scaled by the learning rate (<span class="math inline">\(\eta\)</span>) and adaptive momentum—to actually strengthen helpful synapses, weaken harmful ones, and drive loss down toward maximum accuracy.</li>
+</ul>
 <p><span class="math display">\[\frac{\partial \mathcal{L}}{\partial W_\ell} = \frac{\partial \mathcal{L}}{\partial h_{\ell+1}} \cdot \frac{\partial h_{\ell+1}}{\partial W_\ell}\]</span></p>
 <ul>
 <li><strong>Magnitude &amp; Sign Encoding:</strong> Every scalar entry inside <span class="math inline">\(\frac{\partial \mathcal{L}}{\partial W_\ell}\)</span> encodes both <strong>direction</strong> (positive or negative sign, telling the weight whether increasing it raises or lowers the loss) and <strong>sensitivity magnitude</strong> (how strongly perturbing that specific connection shifts the final error).</li>
@@ -1816,24 +1821,6 @@ window.Quarto = {
 <li><strong>Local Linear Approximation:</strong> Because a gradient is a first-order partial derivative evaluated at the current weight coordinates <span class="math inline">\(\theta_t\)</span>, it is only valid within a tiny neighborhood around <span class="math inline">\(\theta_t\)</span>—which is why step sizes must stay small (<code>lr</code> schedules) and why single-step updates cannot jump across disconnected topological basins.</li>
 <li><strong>Global Synchronous Lockstep vs.&nbsp;Continual Plasticity:</strong> Backpropagation updates <em>all</em> weights globally on every batch rather than selectively modifying active causal sub-circuits—driving catastrophic interference when learning sequentially without replay buffers.</li>
 </ul>
-</section>
-</section>
-<section id="backpropagation" class="level2">
-<h2 class="anchored" data-anchor-id="backpropagation">Backpropagation &amp; Credit Assignment</h2>
-<p>Training a deep neural network relies on a strict division of labor between <strong>measuring synaptic responsibility</strong>, <strong>routing that signal backward</strong>, and <strong>updating weights</strong>:</p>
-<ul>
-<li><strong>Gradients (<span class="math inline">\(\frac{\partial \mathcal{L}}{\partial w_{ij}}\)</span>) — The Synaptic Credit-Assignment Signal:</strong> Quantify how strongly each individual connection contributes to the current prediction’s success or failure. The <strong>sign</strong> (<code>+</code> or <code>-</code>) indicates whether strengthening that synapse lowers or raises the loss, while the <strong>magnitude</strong> (<span class="math inline">\(|\frac{\partial \mathcal{L}}{\partial w_{ij}}|\)</span>) measures how responsible that specific pathway is for the output error.</li>
-<li><strong>Backpropagation — The Transport Mechanism:</strong> The reverse-mode automatic differentiation algorithm that efficiently routes those gradient measurements backward from the output layer through the chain rule so every synapse across every layer receives its exact credit score in a single backward sweep.</li>
-<li><strong>Optimizer (<code>AdamW</code>) — The Weight-Update Action:</strong> Consumes the delivered gradients—scaled by the learning rate (<span class="math inline">\(\eta\)</span>) and adaptive momentum—to actually strengthen helpful synapses, weaken harmful ones, and drive loss down toward maximum accuracy.</li>
-</ul>
-<section id="step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule-1" class="level3">
-<h3 class="anchored" data-anchor-id="step-by-step-mechanics-forward-pass-rightarrow-backward-chain-rule-1">Step-by-Step Mechanics: Forward Pass <span class="math inline">\(\rightarrow\)</span> Backward Chain Rule</h3>
-<ol type="1">
-<li><strong>Forward Pass (State &amp; Activation Caching):</strong> Input tokens flow forward through Embeddings, Attention, and <code>SwiGLU</code> MLPs to produce output logits <span class="math inline">\(z\)</span> and scalar loss <span class="math inline">\(\mathcal{L}(z, y)\)</span>. Intermediate activations at every layer are cached in memory because local derivatives depend on them.</li>
-<li><strong>Output Error Initialization:</strong> At the final <code>LM Head + Softmax</code>, cross-entropy differentiates directly into the clean residual error vector <span class="math inline">\(\frac{\partial \mathcal{L}}{\partial z} = p - y\)</span> (predicted probability minus ground-truth one-hot target).</li>
-<li><strong>Layer-by-Layer Chain Rule (Jacobian-Vector Products):</strong> Moving backward from layer <span class="math inline">\(L\)</span> down to layer <span class="math inline">\(1\)</span>, each operation multiplies the incoming upstream gradient by its local Jacobian matrix:</li>
-</ol>
-<p><span class="math display">\[\frac{\partial \mathcal{L}}{\partial W_\ell} = \frac{\partial \mathcal{L}}{\partial h_{\ell+1}} \cdot \frac{\partial h_{\ell+1}}{\partial W_\ell}\]</span></p>
 </section>
 <section id="why-residual-connections-prevent-vanishing-gradients-at-depth-1" class="level3">
 <h3 class="anchored" data-anchor-id="why-residual-connections-prevent-vanishing-gradients-at-depth-1">Why Residual Connections Prevent Vanishing Gradients at Depth</h3>
