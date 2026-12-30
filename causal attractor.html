@@ -302,6 +302,7 @@ window.Quarto = {
   <ul>
   <li><a href="#the-fiecgaca-causal-architecture" id="toc-the-fiecgaca-causal-architecture" class="nav-link active" data-scroll-target="#the-fiecgaca-causal-architecture">The <code>FIE–CGA–CA</code> Causal Architecture</a>
   <ul class="collapse">
+  <li><a href="#architectural-placement-in-the-transformer-forward-pass" id="toc-architectural-placement-in-the-transformer-forward-pass" class="nav-link" data-scroll-target="#architectural-placement-in-the-transformer-forward-pass">Architectural Placement in the Transformer Forward Pass</a></li>
   <li><a href="#fluid-invariant-embedding-fie" id="toc-fluid-invariant-embedding-fie" class="nav-link" data-scroll-target="#fluid-invariant-embedding-fie">1. Fluid Invariant Embedding (<code>FIE</code>)</a></li>
   <li><a href="#causal-geodesic-alignment-cga" id="toc-causal-geodesic-alignment-cga" class="nav-link" data-scroll-target="#causal-geodesic-alignment-cga">2. Causal Geodesic Alignment (<code>CGA</code>)</a></li>
   <li><a href="#causal-attractor-ca" id="toc-causal-attractor-ca" class="nav-link" data-scroll-target="#causal-attractor-ca">3. Causal Attractor (<code>CA</code>)</a></li>
@@ -358,7 +359,17 @@ window.Quarto = {
 <section id="the-fiecgaca-causal-architecture" class="level2">
 <h2 class="anchored" data-anchor-id="the-fiecgaca-causal-architecture">The <code>FIE–CGA–CA</code> Causal Architecture</h2>
 <p>Standard Transformers organize representations around statistical token co-occurrence rather than structural causality. The <strong><code>FIE–CGA–CA</code></strong> framework proposes an end-to-end architectural and training redesign—integrating invariant causal representations, mechanism-aligned latent geometry, and state-conditioned causal computation directly into the Transformer’s forward pass.</p>
+<section id="architectural-placement-in-the-transformer-forward-pass" class="level3">
+<h3 class="anchored" data-anchor-id="architectural-placement-in-the-transformer-forward-pass">Architectural Placement in the Transformer Forward Pass</h3>
+<p>In <strong>FIE–CGA–CA</strong>, the causal reasoning subsystem sits at the top of the Transformer stack—immediately after the final <code>Attention → SwiGLU MLP</code> block and right before <code>Final Norm</code> and the pooling/readout heads:</p>
+<pre class="text"><code>Embedding + RoPE ─► [ Transformer Blocks (Attention ─► SwiGLU MLP) × N ] ─► [ FIE–CGA–CA + Residual Add ] ─► Final Norm ─► Pooling / Readout Heads</code></pre>
+<ul>
+<li><strong>Full Contextualization Before Variable Binding:</strong> Running all (N) Transformer blocks first ensures tokens have resolved syntactic dependencies, coreferences, and local numerical context before <code>CVE</code> extracts the <span class="math inline">\(K\)</span> latent causal variables.</li>
+<li><strong>Single Unified <span class="math inline">\(K \times K\)</span> Causal Graph:</strong> Executing one 4-step fixed-point <code>CausalAttractor</code> at the top of the encoder stack concentrates <code>CEAL</code> interventional gradients and <code>CIEL</code> cycle-impossibility penalties onto one coherent causal state rather than fragmenting graph updates across intermediate layers.</li>
+<li><strong>Clean Residual Integration:</strong> Adding the resolved causal representation back into the residual stream prior to <code>Final Norm</code> preserves the backbone’s learned representational geometry while enforcing structural causal consistency at readout.</li>
+</ul>
 <hr>
+</section>
 <section id="fluid-invariant-embedding-fie" class="level3">
 <h3 class="anchored" data-anchor-id="fluid-invariant-embedding-fie">1. Fluid Invariant Embedding (<code>FIE</code>)</h3>
 <p><strong>Fluid Invariant Embedding (<code>FIE</code>)</strong> is a proposed representation geometry designed to preserve causally relevant entities, states, mechanisms, and constraints across irrelevant variations in surface observation. Rather than acting as a generic compression bottleneck, <code>FIE</code> encodes explicit causal dynamics while stripping away nuisance correlations.</p>
