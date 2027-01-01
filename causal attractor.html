@@ -326,7 +326,7 @@ window.Quarto = {
   <li><a href="#key-architectural-takeaways" id="toc-key-architectural-takeaways" class="nav-link" data-scroll-target="#key-architectural-takeaways">Key Architectural Takeaways</a></li>
   <li><a href="#methodological-mechanics-from-scratch-accuracy-ceilings-gradient-decoupling" id="toc-methodological-mechanics-from-scratch-accuracy-ceilings-gradient-decoupling" class="nav-link" data-scroll-target="#methodological-mechanics-from-scratch-accuracy-ceilings-gradient-decoupling">Methodological Mechanics: From-Scratch Accuracy Ceilings &amp; Gradient Decoupling</a></li>
   </ul></li>
-  <li><a href="#exploratory-mechanisms" id="toc-exploratory-mechanisms" class="nav-link" data-scroll-target="#exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions</a>
+  <li><a href="#exploratory-mechanisms" id="toc-exploratory-mechanisms" class="nav-link" data-scroll-target="#exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions for casuality &amp; deductive reasoning</a>
   <ul class="collapse">
   <li><a href="#vertical-recurrence-confidence-gated-loop-depth" id="toc-vertical-recurrence-confidence-gated-loop-depth" class="nav-link" data-scroll-target="#vertical-recurrence-confidence-gated-loop-depth">1. Vertical Recurrence &amp; Confidence-Gated Loop Depth</a></li>
   <li><a href="#hierarchical-causal-consolidation-forward-pruning-gates" id="toc-hierarchical-causal-consolidation-forward-pruning-gates" class="nav-link" data-scroll-target="#hierarchical-causal-consolidation-forward-pruning-gates">2. Hierarchical Causal Consolidation &amp; Forward Pruning Gates</a></li>
@@ -340,6 +340,7 @@ window.Quarto = {
   <li><a href="#causal-vector-attenuation-attractor-basin-sculpting" id="toc-causal-vector-attenuation-attractor-basin-sculpting" class="nav-link" data-scroll-target="#causal-vector-attenuation-attractor-basin-sculpting">5. Causal Vector Attenuation &amp; Attractor Basin Sculpting</a></li>
   <li><a href="#recursive-causality-meta-prior-refinement" id="toc-recursive-causality-meta-prior-refinement" class="nav-link" data-scroll-target="#recursive-causality-meta-prior-refinement">6. Recursive Causality (Meta-Prior Refinement)</a></li>
   <li><a href="#active-ciel-latent-pruning-energy-barrier-trajectory-suppression" id="toc-active-ciel-latent-pruning-energy-barrier-trajectory-suppression" class="nav-link" data-scroll-target="#active-ciel-latent-pruning-energy-barrier-trajectory-suppression">7. Active CIEL Latent Pruning (Energy-Barrier Trajectory Suppression)</a></li>
+  <li><a href="#prior-perceptrons-iterative-structural-prior-synthesis-over-fie-space" id="toc-prior-perceptrons-iterative-structural-prior-synthesis-over-fie-space" class="nav-link" data-scroll-target="#prior-perceptrons-iterative-structural-prior-synthesis-over-fie-space">8. Prior Perceptrons: Iterative Structural Prior Synthesis Over FIE Space</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -1225,7 +1226,7 @@ Standard deep learning architectures operate almost entirely inside **pattern sp
 </section>
 </section>
 <section id="exploratory-mechanisms" class="level2">
-<h2 class="anchored" data-anchor-id="exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions</h2>
+<h2 class="anchored" data-anchor-id="exploratory-mechanisms">Exploratory Mechanisms &amp; Future Architectural Directions for casuality &amp; deductive reasoning</h2>
 <p>Beyond the core <code>FIE–CGA–CA</code> pipeline, several complementary architectural mechanisms explore how to bring <strong>adaptive latent compute</strong>, <strong>forward-pass causal pruning</strong>, and <strong>hybrid representational geometry</strong> into next-generation reasoning models.</p>
 <hr>
 <section id="vertical-recurrence-confidence-gated-loop-depth" class="level3">
@@ -1389,8 +1390,71 @@ Standard deep learning architectures operate almost entirely inside **pattern sp
 <li><strong>Pre-Output Latent Branch Termination:</strong> During multi-step recurrent refinement (<code>ca_steps</code>) and multi-agent swarm search—across mathematical conjecture proving, building complex software systems, biological drug design,biological hypothesis generation, and long-horizon narrative planning—candidate trajectories exceeding an impossibility threshold <span class="math inline">\(\tau\)</span> are <strong>pruned directly in latent space prior to output generation</strong>.</li>
 <li><strong>Combinatorial Search Compression:</strong> By eliminating dead-end branches early rather than decoding and verifying invalid rollouts token-by-token, Active CIEL Pruning concentrates swarm search bandwidth onto structurally valid, high-probability solution paths.</li>
 </ul>
+</section>
+<section id="prior-perceptrons-iterative-structural-prior-synthesis-over-fie-space" class="level3">
+<h3 class="anchored" data-anchor-id="prior-perceptrons-iterative-structural-prior-synthesis-over-fie-space">8. Prior Perceptrons: Iterative Structural Prior Synthesis Over FIE Space</h3>
+<section id="core-motivation" class="level4">
+<h4 class="anchored" data-anchor-id="core-motivation">Core Motivation</h4>
+<p>In standard Transformer architectures, feed-forward blocks (<code>SwiGLU</code> / <code>GeLU</code> MLPs) function primarily as static, unconstrained key–value memories trained via next-token cross-entropy. Because their weights are sculpted by surface token co-occurrence, standard MLPs inevitably blend causal mechanisms with statistical shortcuts.</p>
+<p><strong>Prior Perceptrons</strong> replace or augment passive MLP lookup with <strong>active, layer-wise structural prior synthesis</strong>. By querying the <strong>Fluid Invariant Embedding (<code>FIE</code>)</strong> manifold—a representation geometry sculpted during pre-training to preserve causally relevant entities, states, and mechanisms while stripping away nuisance correlations—Prior Perceptrons interpolate context-conditioned causal priors iteratively across network depth.</p>
+<pre class="text"><code>Hidden State h^(l) ──┬──► Value Projection (Instance Specifics) ──────────┐
+                     │                                                     ▼
+                     └──► FIE Chart Projection Π_FIE ──► Basis Bank B_FIE ──► Gated Prior Modulation ──► h^(l+1)</code></pre>
+</section>
+<section id="mathematical-formulation" class="level4">
+<h4 class="anchored" data-anchor-id="mathematical-formulation">Mathematical Formulation</h4>
+<p>To ensure Prior Perceptrons synthesize genuine structural constraints rather than collapsing into ordinary dense linear layers, each layer l anchors its computation to a learned <strong>Invariant Basis Bank</strong> (B_{} ^{M d_{}}) sculpted under <code>FIE</code> invariance objectives:</p>
+<ol type="1">
+<li><p><strong>Invariant Coordinate Projection:</strong> Project the incoming residual stream <span class="math inline">\(h^{(l)} \in \mathbb{R}^{d_{\text{model}}}\)</span> into the nuisance-stripped <code>FIE</code> chart: <span class="math display">\[z^{(l)} = \Pi_{\text{FIE}}^{(l)}\!\left(h^{(l)}\right) \in \mathbb{R}^{d_{\text{inv}}}\]</span></p></li>
+<li><p><strong>Geodesic Prior Interpolation:</strong> Compute normalized similarity weights <span class="math inline">\(\alpha^{(l)}\)</span> over the <span class="math inline">\(M\)</span> invariant mechanism prototypes in <span class="math inline">\(B_{\text{FIE}}\)</span> and interpolate a continuous structural prior <span class="math inline">\(p^{(l)}\)</span>: <span class="math display">\[\alpha^{(l)} = \text{softmax}\!\left(\frac{z^{(l)} B_{\text{FIE}}^{\top}}{\sqrt{d_{\text{inv}}}}\right), \qquad p^{(l)} = \sum_{m=1}^{M} \alpha_m^{(l)} B_{\text{FIE}, m}\]</span></p></li>
+<li><p><strong>Prior-Gated Feature Composition:</strong> Use the synthesized prior <span class="math inline">\(p^{(l)}\)</span> as a multiplicative structural gate over the instance-specific value transformation: <span class="math display">\[\text{PriorPerceptron}^{(l)}\!\left(h^{(l)}\right) = W_{\text{out}} \Big( \text{SiLU}\!\left(W_{\text{val}} h^{(l)}\right) \odot \sigma\!\left(W_{\text{prior}} p^{(l)}\right) \Big)\]</span></p></li>
+</ol>
+<p>Here, <span class="math inline">\(W_{\text{val}} h^{(l)}\)</span> preserves fine-grained instance details from the active context, while <span class="math inline">\(\sigma(W_{\text{prior}} p^{(l)})\)</span> acts as an invariant structural filter—amplifying feature compositions that obey learned causal laws and suppressing spurious correlations at every layer.</p>
+</section>
+<section id="hierarchical-deepening-across-depth" class="level4">
+<h4 class="anchored" data-anchor-id="hierarchical-deepening-across-depth">Hierarchical Deepening Across Depth</h4>
+<p>Just as standard MLPs compose increasingly complex patterns across layers, stacking Prior Perceptrons constructs a <strong>multi-scale hierarchy of causal priors</strong> throughout the forward pass:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Depth Stage</th>
+<th style="text-align: left;">Interpolated Prior Regime</th>
+<th style="text-align: left;">Structural Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Early Layers (<span class="math inline">\(1 \dots N/3\)</span>)</strong></td>
+<td style="text-align: left;"><strong>Entity &amp; Conservation Priors</strong></td>
+<td style="text-align: left;">Enforces object permanence, variable identity across renaming (<code>x_inv</code>), and local syntactic symmetries</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Middle Layers (<span class="math inline">\(N/3 \dots 2N/3\)</span>)</strong></td>
+<td style="text-align: left;"><strong>Relational &amp; Mechanistic Priors</strong></td>
+<td style="text-align: left;">Composes directional cause–effect dependencies, variable roles, and local intervention dynamics (<span class="math inline">\(\text{do}(X)\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Upper Layers (<span class="math inline">\(2N/3 \dots N\)</span>)</strong></td>
+<td style="text-align: left;"><strong>Counterfactual &amp; Global Graph Priors</strong></td>
+<td style="text-align: left;">Enforces global DAG consistency, cycle-impossibility pruning (<code>CIEL</code>), and multi-hop deductive constraints ahead of readout</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="key-stabilization-constraints" class="level4">
+<h4 class="anchored" data-anchor-id="key-stabilization-constraints">Key Stabilization Constraints</h4>
+<ul>
+<li><strong>Basis Orthogonality Regularization:</strong> Applying a lightweight cosine-orthogonality penalty across rows of <span class="math inline">\(B_{\text{FIE}}\)</span> prevents attention collapse onto a small subset of prototypes and ensures the basis spans distinct causal mechanisms.</li>
+<li><strong>Nuisance-Invariance Enforcement on <span class="math inline">\(\Pi_{\text{FIE}}\)</span>:</strong> Training the chart projection <span class="math inline">\(\Pi_{\text{FIE}}^{(l)}\)</span> under <code>x_clean</code> vs.&nbsp;<code>x_inv</code> invariance attraction guarantees that prior interpolation routes on underlying causal structure rather than surface token identity.</li>
+</ul>
 
 
+</section>
 </section>
 </section>
 
